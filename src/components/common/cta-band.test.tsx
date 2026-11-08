@@ -7,7 +7,7 @@ describe("CtaBand", () => {
   it("met en avant la première action et passe les suivantes en contour", () => {
     renderWithProviders(
       <CtaBand
-        title="Faites partie de la communauté"
+        title="Envie de nous rejoindre ?"
         description="L'adhésion est gratuite."
         actions={[
           { href: "/rejoindre", label: "Rejoindre" },
@@ -17,10 +17,10 @@ describe("CtaBand", () => {
     );
 
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
-      "Faites partie de la communauté",
+      "Envie de nous rejoindre ?",
     );
     expect(screen.getByText("L'adhésion est gratuite.")).toBeVisible();
-    expect(screen.getByRole("link", { name: "Rejoindre" })).toHaveClass("bg-white");
-    expect(screen.getByRole("link", { name: "Nous contacter" })).toHaveClass("border-white/35");
+    expect(screen.getByRole("link", { name: "Rejoindre" })).toHaveClass("bg-primary");
+    expect(screen.getByRole("link", { name: "Nous contacter" })).toHaveClass("bg-card");
   });
 });

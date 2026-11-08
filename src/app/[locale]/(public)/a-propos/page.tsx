@@ -23,23 +23,17 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader
-        eyebrow={t("header.eyebrow")}
         title={t("header.title")}
         description={t("header.description")}
         breadcrumbs={[{ label: t("metadata.title") }]}
       />
-      <Container className="flex flex-col gap-12 py-16">
+      <Container className="flex flex-col gap-14 py-16">
         <VisionMission />
-        <Section bare eyebrow={t("values.eyebrow")} title={t("values.title")}>
+        <Section bare title={t("values.title")}>
           <Values />
         </Section>
         <GoalsActivities />
-        <Section
-          bare
-          eyebrow={t("team.eyebrow")}
-          title={t("team.title")}
-          description={t("team.description")}
-        >
+        <Section bare title={t("team.title")}>
           <TeamGrid members={mockTeam} />
         </Section>
         <CtaBand

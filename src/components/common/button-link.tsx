@@ -13,8 +13,6 @@ export const buttonLinkVariants = cva(
         primary: "bg-primary text-primary-foreground hover:bg-green-hover",
         outline: "border-line-strong bg-card hover:border-primary hover:text-primary",
         ghost: "text-primary underline-offset-4 hover:underline",
-        "on-dark": "text-green-deep bg-white hover:bg-white/90",
-        "on-dark-outline": "border-white/35 text-white hover:border-white",
       },
       size: {
         default: "h-11 px-[18px] text-[14.5px]",

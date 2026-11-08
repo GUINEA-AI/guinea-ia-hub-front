@@ -27,6 +27,6 @@ test("l'accueil affiche les blocs de données simulées", async ({ page }) => {
     page.getByRole("region", { name: "Événements à venir" }).getByRole("listitem"),
   ).toHaveCount(3);
   await expect(
-    page.getByRole("region", { name: "Dernières nouvelles" }).getByRole("listitem"),
+    page.getByRole("region", { name: "Dernières actualités" }).getByRole("listitem"),
   ).toHaveCount(3);
 });

@@ -15,6 +15,6 @@ export async function gotoHydrated(page: Page, path: string) {
 }
 
 export const PUBLIC_PAGES = [
-  { path: "/fr", title: "Une IA accessible, utile et responsable pour la Guinée." },
+  { path: "/fr", title: "Apprendre l'intelligence artificielle ensemble, en Guinée." },
   { path: "/fr/a-propos", title: "Qui sommes-nous ?" },
 ] as const;

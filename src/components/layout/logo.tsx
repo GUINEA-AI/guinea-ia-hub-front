@@ -46,7 +46,7 @@ export function Logo({ variant = "default", href = "/", className }: Readonly<Lo
         </span>
         <span
           className={cn(
-            "-mt-0.5 block font-mono text-[10px] tracking-widest uppercase",
+            "-mt-0.5 block text-xs",
             onDark ? "text-hero-muted" : "text-muted-foreground",
           )}
         >

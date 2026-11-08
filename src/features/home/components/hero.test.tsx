@@ -1,20 +1,20 @@
-import { screen, within } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { renderWithProviders } from "@/test/render";
 import { Hero, NETWORK_LINKS } from "./hero";
 
 describe("Hero", () => {
-  it("affiche le titre avec sa mise en avant, les CTA et la carte reçue", () => {
+  it("affiche le titre, les CTA et la carte reçue", () => {
     renderWithProviders(
       <Hero>
         <p>carte</p>
       </Hero>,
     );
 
-    const title = screen.getByRole("heading", { level: 1 });
-    expect(title).toHaveTextContent("Une IA accessible, utile et responsable pour la Guinée.");
-    expect(within(title).getByText("accessible, utile et responsable").tagName).toBe("EM");
-    expect(screen.getByRole("link", { name: "Découvrir Guinea IA" })).toHaveAttribute(
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Apprendre l'intelligence artificielle ensemble, en Guinée.",
+    );
+    expect(screen.getByRole("link", { name: "Qui sommes-nous ?" })).toHaveAttribute(
       "href",
       "/fr/a-propos",
     );
@@ -25,17 +25,16 @@ describe("Hero", () => {
     expect(screen.getByText("carte")).toBeVisible();
   });
 
-  it("liste les cinq principes", () => {
-    renderWithProviders(<Hero>{null}</Hero>);
+  it("place la carte avant le prochain rendez-vous, pour l'ordre mobile", () => {
+    renderWithProviders(
+      <Hero>
+        <p>carte</p>
+      </Hero>,
+    );
 
-    const principles = within(screen.getByRole("list", { name: "Nos principes" }));
-    expect(principles.getAllByRole("listitem").map((item) => item.textContent)).toEqual([
-      "Accessible",
-      "Utile",
-      "Éthique",
-      "Responsable",
-      "Performance",
-    ]);
+    const map = screen.getByRole("img", { name: /^Carte de la Guinée/ });
+    const nextEvent = screen.getByText("carte");
+    expect(map.compareDocumentPosition(nextEvent)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
 
   it("dessine un réseau décoratif masqué aux lecteurs d'écran", () => {

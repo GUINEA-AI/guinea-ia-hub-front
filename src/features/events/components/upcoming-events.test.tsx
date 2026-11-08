@@ -31,6 +31,19 @@ describe("UpcomingEvents", () => {
       "Webinaire",
     ]);
   });
+
+  it("alterne le côté du visuel d'une carte à l'autre", async () => {
+    vi.mocked(getUpcomingEvents).mockResolvedValue([makeEvent(), makeEvent(), makeEvent()]);
+
+    renderWithProviders(await UpcomingEvents({ limit: 3 }));
+
+    const covers = screen.getAllByRole("link").map((link) => link.firstElementChild);
+    expect(covers.map((cover) => cover?.classList.contains("sm:order-last"))).toEqual([
+      false,
+      true,
+      false,
+    ]);
+  });
 });
 
 describe("EventListSkeleton", () => {

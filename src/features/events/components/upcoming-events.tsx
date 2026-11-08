@@ -4,17 +4,17 @@ import { EmptyState } from "@/components/common/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getUpcomingEvents } from "../api";
 import type { EventSummary } from "../schema";
-import { EventRow } from "./event-row";
+import { EventCard } from "./event-card";
 
 export function EventList({ events }: Readonly<{ events: readonly EventSummary[] }>) {
   const t = useTranslations("Events");
 
   if (events.length === 0) return <EmptyState icon={CalendarXIcon} title={t("empty")} />;
   return (
-    <ul className="flex flex-col gap-3">
-      {events.map((event) => (
+    <ul className="flex flex-col gap-4">
+      {events.map((event, index) => (
         <li key={event.id}>
-          <EventRow event={event} />
+          <EventCard event={event} reversed={index % 2 === 1} />
         </li>
       ))}
     </ul>
@@ -29,9 +29,9 @@ export async function UpcomingEvents({ limit }: Readonly<{ limit: number }>) {
 
 export function EventListSkeleton({ count }: Readonly<{ count: number }>) {
   return (
-    <div className="flex flex-col gap-3" aria-hidden>
+    <div className="flex flex-col gap-4" aria-hidden>
       {Array.from({ length: count }, (_, index) => (
-        <Skeleton key={`event-${index}`} className="h-[116px] rounded-lg sm:h-[104px]" />
+        <Skeleton key={`event-${index}`} className="h-[380px] rounded-[14px] sm:h-[176px]" />
       ))}
     </div>
   );

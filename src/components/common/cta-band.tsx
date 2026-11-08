@@ -9,19 +9,17 @@ type CtaBandProps = {
 
 export function CtaBand({ title, description, actions }: Readonly<CtaBandProps>) {
   return (
-    <div className="bg-hero text-hero-ink flex flex-wrap items-center justify-between gap-6 rounded-[14px] p-6 sm:p-10">
+    <div className="border-primary flex flex-wrap items-end justify-between gap-6 border-t-2 pt-8">
       <div>
-        <h2 className="text-[clamp(22px,3vw,30px)] leading-tight font-extrabold text-white">
-          {title}
-        </h2>
-        <p className="text-hero-muted mt-2 max-w-[520px]">{description}</p>
+        <h2 className="text-[clamp(22px,3vw,28px)] leading-tight font-extrabold">{title}</h2>
+        <p className="text-muted-foreground mt-2 max-w-[520px]">{description}</p>
       </div>
       <div className="flex flex-wrap gap-2.5">
         {actions.map((action, index) => (
           <ButtonLink
             key={action.href}
             href={action.href}
-            variant={index === 0 ? "on-dark" : "on-dark-outline"}
+            variant={index === 0 ? "primary" : "outline"}
           >
             {action.label}
           </ButtonLink>

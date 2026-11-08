@@ -25,7 +25,7 @@ describe("EventRow", () => {
     expect(screen.getByText("5 décembre 2026")).toHaveClass("sr-only");
     expect(link).toHaveTextContent("déc. 26");
     expect(screen.getByText("En ligne", { selector: "[data-slot=badge]" })).toBeVisible();
-    expect(link).toHaveTextContent("09h30 – 13h00");
+    expect(link).toHaveTextContent("de 09h30 à 13h00");
   });
 
   it("propose de s'inscrire à un événement à venir", () => {
@@ -48,6 +48,6 @@ describe("EventRow", () => {
       />,
     );
 
-    expect(screen.getByRole("link")).toHaveTextContent("2 jours · 08h00");
+    expect(screen.getByRole("link")).toHaveTextContent("2 jours, dès 08h00");
   });
 });

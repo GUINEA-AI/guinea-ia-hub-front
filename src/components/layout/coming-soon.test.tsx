@@ -43,7 +43,7 @@ describe("comingSoonMetadata", () => {
   it("traduit le titre et pointe vers l'URL de la rubrique", async () => {
     const metadata = await comingSoonMetadata("join");
 
-    expect(metadata.title).toBe("Rejoindre Guinea IA");
+    expect(metadata.title).toBe("Devenir membre");
     expect(metadata.alternates?.canonical).toBe("/fr/rejoindre");
   });
 });

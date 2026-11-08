@@ -9,11 +9,12 @@ describe("SiteFooter", () => {
 
     const footer = within(screen.getByRole("contentinfo"));
     expect(footer.getAllByRole("heading").map((heading) => heading.textContent)).toEqual([
+      "Nous suivre",
       "Découvrir",
       "Participer",
       "Contact",
     ]);
-    expect(footer.getByRole("link", { name: "Rejoindre Guinea IA" })).toHaveAttribute(
+    expect(footer.getByRole("link", { name: "Devenir membre" })).toHaveAttribute(
       "href",
       "/fr/rejoindre",
     );
@@ -27,6 +28,6 @@ describe("SiteFooter", () => {
   it("affiche l'année du copyright depuis la configuration", () => {
     renderWithProviders(<SiteFooter />);
 
-    expect(screen.getByText("© 2026 Guinea IA · Conakry, République de Guinée")).toBeVisible();
+    expect(screen.getByText("© 2026 Guinea IA, Conakry (Guinée)")).toBeVisible();
   });
 });

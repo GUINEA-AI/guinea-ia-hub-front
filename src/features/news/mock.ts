@@ -1,14 +1,15 @@
 import type { News } from "./schema";
 
-// Données de la maquette (lignes 495 à 508), dates et hackathon alignés sur les événements simulés.
+// Actualités de la maquette (lignes 495 à 508), textes réécrits sans chiffres non vérifiés.
+// Dates et hackathon alignés sur les événements simulés.
 export const mockNews: News[] = [
   {
     id: "news-hackathon-annonce",
     slug: "hackathon-annonce",
-    title: "Guinea IA lance son premier hackathon consacré à l'agriculture",
+    title: "Notre premier hackathon portera sur l'agriculture",
     excerpt:
-      "Les inscriptions sont ouvertes pour 48 heures de conception de solutions IA avec des producteurs et des experts du secteur.",
-    body: "Guinea IA organise les 23 et 24 janvier 2027 son premier hackathon, consacré aux usages de l'intelligence artificielle dans l'agriculture guinéenne.\n\nLes participants travailleront en équipes pluridisciplinaires, développeurs, data scientists, agronomes et étudiants, sur des défis proposés par des coopératives agricoles : conseil aux producteurs, prévision des récoltes et accès aux marchés.\n\nLes équipes lauréates bénéficieront d'un accompagnement de six mois par la communauté pour transformer leur prototype en projet pilote.",
+      "Les inscriptions sont ouvertes. Les équipes travailleront sur des problèmes soumis par des coopératives agricoles.",
+    body: "Le hackathon aura lieu les 23 et 24 janvier 2027 à Conakry.\n\nLes équipes mêleront développeurs, agronomes et étudiants. Les sujets viennent de coopératives agricoles, par exemple prévoir une récolte ou trouver des acheteurs.\n\nLes équipes primées seront accompagnées par la communauté pour tester leur prototype sur le terrain.",
     publishedAt: "2026-10-28T09:00:00Z",
     category: "Événements",
     author: "Équipe Guinea IA",
@@ -18,10 +19,10 @@ export const mockNews: News[] = [
   {
     id: "news-partenariat-universites",
     slug: "partenariat-universites",
-    title: "Signature de partenariats avec trois établissements d'enseignement supérieur",
+    title: "Des ateliers bientôt sur les campus",
     excerpt:
-      "Ces accords prévoient des ateliers réguliers, l'accès aux ressources de la communauté et l'accompagnement de projets étudiants.",
-    body: "Guinea IA a signé des conventions de partenariat avec trois établissements d'enseignement supérieur.\n\nCes accords prévoient l'organisation d'ateliers mensuels sur les campus, l'ouverture des ressources de la communauté aux étudiants et l'accompagnement de projets de fin d'études utilisant l'IA.",
+      "Guinea IA a signé des conventions avec des établissements d'enseignement supérieur. Les étudiants pourront y suivre des ateliers et être accompagnés sur leurs projets.",
+    body: "Guinea IA a signé des conventions de partenariat avec des établissements d'enseignement supérieur.\n\nDes ateliers auront lieu directement sur les campus. Les étudiants qui utilisent l'IA dans leur projet de fin d'études pourront aussi être suivis par un membre de la communauté.",
     publishedAt: "2026-09-03T09:00:00Z",
     category: "Partenariats",
     author: "Bureau de Guinea IA",
@@ -31,10 +32,10 @@ export const mockNews: News[] = [
   {
     id: "news-appel-projets",
     slug: "appel-projets",
-    title: "Appel à projets : 12 initiatives retenues pour l'accompagnement",
+    title: "Les premiers projets accompagnés sont connus",
     excerpt:
-      "Santé, éducation, environnement : les projets sélectionnés entrent en phase de cadrage avec les mentors de la communauté.",
-    body: "Lancé en juin, le premier appel à projets de Guinea IA a reçu plus de 60 candidatures.\n\nDouze initiatives ont été retenues. Elles bénéficient d'un accompagnement méthodologique, technique et d'une mise en relation avec des partenaires.",
+      "Ils touchent à la santé, à l'éducation et à l'environnement. Chaque équipe travaille maintenant avec un mentor.",
+    body: "Le premier appel à projets de Guinea IA, lancé en juin, est clos.\n\nLes équipes retenues commencent à cadrer leur projet avec un mentor de la communauté.",
     publishedAt: "2026-07-18T09:00:00Z",
     category: "Projets",
     author: "Département Produits et Projets IA",
@@ -44,10 +45,9 @@ export const mockNews: News[] = [
   {
     id: "news-bilan-lancement",
     slug: "bilan-lancement",
-    title: "Retour sur le lancement officiel de Guinea IA",
-    excerpt:
-      "Plus de 300 participants ont assisté à la présentation de la vision et de la feuille de route de la communauté.",
-    body: "Le 14 juin 2026, Guinea IA a présenté publiquement sa vision : faire de l'intelligence artificielle un levier accessible, utile et responsable pour le développement de la Guinée.\n\nLa feuille de route s'articule autour de trois axes : former, accompagner des projets et fédérer les acteurs de l'écosystème.",
+    title: "Retour sur le lancement de Guinea IA",
+    excerpt: "Le 14 juin, la communauté s'est présentée publiquement à Conakry.",
+    body: "Le 14 juin 2026, Guinea IA s'est présentée publiquement à Conakry.\n\nLa feuille de route tient en deux priorités : former aux outils d'IA et aider des projets locaux à aboutir.",
     publishedAt: "2026-06-16T09:00:00Z",
     category: "Activités",
     author: "Équipe Guinea IA",

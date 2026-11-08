@@ -9,7 +9,7 @@ describe("Logo", () => {
 
     // jsdom n'applique pas le CSS : les blocs du nom sont accolés, sans espace.
     const link = screen.getByRole("link", {
-      name: /^Guinea IA ?Communauté IA · Guinée ?\(accueil\)$/,
+      name: /^Guinea IA ?Communauté IA de Guinée ?\(accueil\)$/,
     });
     expect(link).toHaveAttribute("href", "/fr");
     expect(link).not.toHaveAttribute("aria-label");
@@ -22,7 +22,7 @@ describe("Logo", () => {
 
     expect(screen.getByRole("link")).toHaveAttribute("href", "/fr/admin");
     expect(screen.getByText("Guinea IA")).toHaveClass("text-white");
-    expect(screen.getByText("Communauté IA · Guinée")).toHaveClass("text-hero-muted");
+    expect(screen.getByText("Communauté IA de Guinée")).toHaveClass("text-hero-muted");
     expect(container.querySelector("rect")).not.toHaveAttribute("fill", "var(--primary)");
   });
 });

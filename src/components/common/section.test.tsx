@@ -6,13 +6,12 @@ import { Section, SectionHeader } from "./section";
 describe("Section", () => {
   it("nomme la région par son titre et affiche son contenu", () => {
     renderWithProviders(
-      <Section eyebrow="Agenda" title="Événements à venir" description="Les trois prochains.">
+      <Section title="Événements à venir" description="Les trois prochains.">
         <p>contenu</p>
       </Section>,
     );
 
     const region = screen.getByRole("region", { name: "Événements à venir" });
-    expect(region).toHaveTextContent("Agenda");
     expect(region).toHaveTextContent("Les trois prochains.");
     expect(region).toHaveTextContent("contenu");
     expect(region).not.toHaveClass("bg-card");

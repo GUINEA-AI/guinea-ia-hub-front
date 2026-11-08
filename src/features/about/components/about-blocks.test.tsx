@@ -8,12 +8,14 @@ import { Values } from "./values";
 import { VisionMission } from "./vision-mission";
 
 describe("VisionMission", () => {
-  it("présente la vision puis la mission", () => {
+  it("présente la vision puis la mission sous leur titre", () => {
     renderWithProviders(<VisionMission />);
 
-    expect(screen.getByText("Notre vision")).toBeVisible();
-    expect(screen.getByText("Notre mission")).toBeVisible();
-    expect(screen.getByText(/^Former aux usages de l'IA/)).toBeVisible();
+    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual([
+      "Notre vision",
+      "Notre mission",
+    ]);
+    expect(screen.getByText(/^Former les gens aux outils d'IA/)).toBeVisible();
   });
 });
 
@@ -47,12 +49,11 @@ describe("GoalsActivities", () => {
 });
 
 describe("TeamGrid", () => {
-  it("affiche chaque pôle avec ses initiales décoratives", () => {
+  it("liste chaque pôle avec sa fonction", () => {
     renderWithProviders(<TeamGrid members={mockTeam} />);
 
     const members = screen.getAllByRole("listitem");
     expect(members).toHaveLength(8);
-    expect(members[0]).toHaveTextContent("PRPrésidenceBureau exécutif");
-    expect(screen.getByText("PR")).toHaveAttribute("aria-hidden", "true");
+    expect(members[0]).toHaveTextContent("PrésidenceBureau exécutif");
   });
 });

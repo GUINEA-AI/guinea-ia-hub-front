@@ -11,7 +11,6 @@ test("le thème est clair par défaut", async ({ page }) => {
 
 test("le choix du thème sombre survit au rechargement", async ({ page }) => {
   await page.getByRole("button", { name: "Changer de thème" }).click();
-  await page.getByRole("menuitemradio", { name: "Sombre" }).click();
   await expect(page.locator("html")).toHaveClass(/dark/);
 
   await page.reload();

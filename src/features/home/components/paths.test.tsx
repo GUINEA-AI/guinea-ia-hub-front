@@ -17,11 +17,6 @@ describe("Paths", () => {
       "/fr/evenements",
       "/fr/rejoindre",
     ]);
-  });
-
-  it("ne déplace la carte au survol que si les animations sont permises", () => {
-    renderWithProviders(<Paths />);
-
-    expect(screen.getAllByRole("link")[0]).toHaveClass("motion-safe:hover:-translate-y-0.5");
+    expect(screen.getByRole("link", { name: "Devenir membre" })).toBeVisible();
   });
 });

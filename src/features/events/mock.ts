@@ -1,16 +1,15 @@
 import type { Event } from "./schema";
 
-// Données de la maquette (lignes 424 à 443). Les dates sont décalées pour que
+// Événements de la maquette (lignes 424 à 443), textes réécrits. Les dates sont décalées pour que
 // l'agenda de la démo J1 (novembre 2026) contienne des événements à venir.
 export const mockEvents: Event[] = [
   {
     id: "evt-atelier-prompting",
     slug: "atelier-prompting",
-    title: "Atelier : le prompting pour les professionnels",
-    summary:
-      "Formuler des demandes efficaces aux assistants IA et les intégrer au travail quotidien.",
+    title: "Bien formuler ses demandes à un assistant IA",
+    summary: "Un atelier pratique pour obtenir des réponses utiles d'un assistant IA au travail.",
     description:
-      "Un atelier pratique pour apprendre à formuler des demandes efficaces aux assistants IA et les intégrer dans le travail quotidien : rédaction, synthèse, analyse de documents.",
+      "Venez avec vos propres cas, un courrier à rédiger ou un rapport à résumer. Nous verrons ensemble comment formuler la demande pour obtenir un résultat exploitable.",
     startsAt: "2026-12-05T09:30:00Z",
     endsAt: "2026-12-05T13:00:00Z",
     location: "Conakry, Kaloum",
@@ -25,10 +24,10 @@ export const mockEvents: Event[] = [
   {
     id: "evt-webinaire-ia-generative",
     slug: "webinaire-ia-generative",
-    title: "Webinaire : l'IA générative expliquée simplement",
-    summary: "Une introduction ouverte à tous : ce que sait faire l'IA générative, et ses limites.",
+    title: "L'IA générative expliquée simplement",
+    summary: "Ce que l'IA générative sait faire, et là où elle se trompe. Ouvert à tous.",
     description:
-      "Une session d'introduction ouverte à tous : ce qu'est l'IA générative, ce qu'elle sait faire, ses limites et les bons réflexes pour l'utiliser de façon responsable.",
+      "Aucune connaissance technique n'est demandée. Nous expliquerons comment fonctionnent ChatGPT et les outils du même genre, quand on peut s'y fier et quand il faut vérifier.",
     startsAt: "2026-12-17T18:00:00Z",
     endsAt: "2026-12-17T19:30:00Z",
     location: "En ligne",
@@ -43,10 +42,10 @@ export const mockEvents: Event[] = [
   {
     id: "evt-hackathon-agri",
     slug: "hackathon-agri",
-    title: "Hackathon Guinea IA 2027 : IA et agriculture",
-    summary: "48 heures pour concevoir des solutions IA au service des producteurs guinéens.",
+    title: "Hackathon IA et agriculture",
+    summary: "Deux jours pour construire des prototypes avec des producteurs guinéens.",
     description:
-      "48 heures pour concevoir des solutions IA au service des producteurs guinéens : conseil agricole, prévision des récoltes, accès au marché. Équipes pluridisciplinaires, mentors et jury.",
+      "Des équipes de développeurs, d'agronomes et d'étudiants travaillent sur des problèmes soumis par des coopératives. Des mentors les suivent pendant les deux jours, puis un jury départage les prototypes.",
     startsAt: "2027-01-23T08:00:00Z",
     endsAt: "2027-01-24T18:00:00Z",
     location: "Conakry, Dixinn",
@@ -62,9 +61,9 @@ export const mockEvents: Event[] = [
     id: "evt-meetup-kindia",
     slug: "meetup-kindia",
     title: "Meetup développeurs IA à Kindia",
-    summary: "Démonstrations de projets, retours d'expérience et constitution d'équipes.",
+    summary: "Chacun montre ce sur quoi il travaille, puis on forme des équipes pour la suite.",
     description:
-      "Rencontre entre développeurs, étudiants et curieux de la région : démonstrations de projets, retours d'expérience et constitution d'équipes.",
+      "Une soirée entre développeurs, étudiants et curieux de la région. Apportez un projet à montrer, même inachevé.",
     startsAt: "2027-02-13T15:00:00Z",
     endsAt: "2027-02-13T18:00:00Z",
     location: "Kindia",
@@ -80,9 +79,9 @@ export const mockEvents: Event[] = [
     id: "evt-journee-ia-sante",
     slug: "journee-ia-sante",
     title: "Journée IA et santé",
-    summary: "Tables rondes sur les usages de l'IA dans le système de santé guinéen.",
+    summary: "Des soignants et des chercheurs ont discuté de l'IA dans les hôpitaux guinéens.",
     description:
-      "Tables rondes sur les usages de l'IA dans le système de santé guinéen : triage, télé-expertise, gestion des stocks de médicaments.",
+      "Des soignants et des chercheurs ont parlé de ce que l'IA peut déjà apporter aux hôpitaux guinéens, par exemple pour suivre les stocks de médicaments.",
     startsAt: "2026-08-20T10:00:00Z",
     endsAt: "2026-08-20T16:00:00Z",
     location: "En ligne",
@@ -98,9 +97,9 @@ export const mockEvents: Event[] = [
     id: "evt-lancement",
     slug: "lancement",
     title: "Lancement officiel de Guinea IA",
-    summary: "Présentation publique de la communauté, de sa vision et de sa feuille de route.",
+    summary: "La première présentation publique de la communauté et de ses priorités.",
     description:
-      "Présentation publique de la communauté, de sa vision et de sa feuille de route, en présence de partenaires institutionnels, universitaires et privés.",
+      "Le bureau a présenté la communauté et ses premières priorités devant des membres et des partenaires.",
     startsAt: "2026-06-14T10:00:00Z",
     endsAt: "2026-06-14T13:00:00Z",
     location: "Conakry, Kaloum",

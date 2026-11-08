@@ -4,6 +4,7 @@ import { getFooterNav } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 import { Logo } from "./logo";
+import { SocialLinks } from "./social-links";
 
 export function SiteFooter() {
   const t = useTranslations();
@@ -15,12 +16,11 @@ export function SiteFooter() {
           <div className="col-span-2 md:col-span-1">
             <Logo className="w-fit" />
             <p className="text-muted-foreground mt-3 max-w-[320px] text-sm">{t("Footer.about")}</p>
+            <SocialLinks />
           </div>
           {getFooterNav().map((group) => (
             <div key={group.titleKey}>
-              <h2 className="text-muted-foreground mb-3 font-mono text-[13px] font-medium tracking-[0.08em] uppercase">
-                {t(group.titleKey)}
-              </h2>
+              <h2 className="mb-3 text-sm font-semibold">{t(group.titleKey)}</h2>
               <ul>
                 {group.items.map((item) => (
                   <li key={item.href}>

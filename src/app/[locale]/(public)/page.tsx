@@ -8,9 +8,8 @@ import { Section } from "@/components/common/section";
 import { getUpcomingEvents } from "@/features/events/api";
 import { EventListSkeleton, UpcomingEvents } from "@/features/events/components/upcoming-events";
 import { Hero } from "@/features/home/components/hero";
-import { NextEventCard, NextEventCardSkeleton } from "@/features/home/components/next-event-card";
+import { NextEventLink, NextEventLinkSkeleton } from "@/features/home/components/next-event-link";
 import { Paths } from "@/features/home/components/paths";
-import { KeyFigures, StatBandSkeleton } from "@/features/home/components/stat-band";
 import { LatestNews, NewsGridSkeleton } from "@/features/news/components/latest-news";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -23,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 async function NextEvent() {
   const [event] = await getUpcomingEvents({ limit: 1 });
-  return <NextEventCard event={event} />;
+  return <NextEventLink event={event} />;
 }
 
 export default function HomePage() {
@@ -32,18 +31,17 @@ export default function HomePage() {
   return (
     <>
       <Hero>
-        <Suspense fallback={<NextEventCardSkeleton />}>
+        <Suspense fallback={<NextEventLinkSkeleton />}>
           <NextEvent />
         </Suspense>
       </Hero>
 
-      <Section eyebrow={t("paths.eyebrow")} title={t("paths.title")}>
+      <Section title={t("paths.title")}>
         <Paths />
       </Section>
 
       <Section
         alt
-        eyebrow={t("events.eyebrow")}
         title={t("events.title")}
         action={{ href: "/evenements", label: t("events.all") }}
       >
@@ -52,18 +50,7 @@ export default function HomePage() {
         </Suspense>
       </Section>
 
-      <Container className="py-16">
-        <Suspense fallback={<StatBandSkeleton />}>
-          <KeyFigures />
-        </Suspense>
-      </Container>
-
-      <Section
-        alt
-        eyebrow={t("news.eyebrow")}
-        title={t("news.title")}
-        action={{ href: "/actualites", label: t("news.all") }}
-      >
+      <Section title={t("news.title")} action={{ href: "/actualites", label: t("news.all") }}>
         <Suspense fallback={<NewsGridSkeleton count={LIST_SIZE} />}>
           <LatestNews limit={LIST_SIZE} />
         </Suspense>
