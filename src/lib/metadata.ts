@@ -14,7 +14,8 @@ type PageMetadataOptions = {
 export function pageMetadata({ title, description, href }: PageMetadataOptions): Metadata {
   const url = getPathname({ href, locale: routing.defaultLocale });
   return {
-    title,
+    // Une clé `title: undefined` effacerait le titre par défaut du layout.
+    ...(title && { title }),
     description,
     alternates: { canonical: url },
     openGraph: {

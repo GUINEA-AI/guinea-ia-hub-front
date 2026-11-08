@@ -23,7 +23,7 @@ describe("pageMetadata", () => {
   it("garde le titre par défaut pour l'accueil", () => {
     const metadata = pageMetadata({ description: "Accueil", href: "/" });
 
-    expect(metadata.title).toBeUndefined();
+    expect(metadata).not.toHaveProperty("title");
     expect(metadata.alternates?.canonical).toBe("/fr");
     expect(metadata.openGraph?.title).toBe("Guinea IA");
   });

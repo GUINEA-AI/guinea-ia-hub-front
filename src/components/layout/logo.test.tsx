@@ -4,12 +4,15 @@ import { renderWithProviders } from "@/test/render";
 import { Logo } from "./logo";
 
 describe("Logo", () => {
-  it("renvoie vers l'accueil, avec le nom et le slogan", () => {
+  it("renvoie vers l'accueil ; son nom accessible reprend le texte visible", () => {
     const { container } = renderWithProviders(<Logo />);
 
-    const link = screen.getByRole("link", { name: "Guinea IA, retour à l'accueil" });
+    // jsdom n'applique pas le CSS : les blocs du nom sont accolés, sans espace.
+    const link = screen.getByRole("link", {
+      name: /^Guinea IA ?Communauté IA · Guinée ?\(accueil\)$/,
+    });
     expect(link).toHaveAttribute("href", "/fr");
-    expect(link).toHaveTextContent("Guinea IACommunauté IA · Guinée");
+    expect(link).not.toHaveAttribute("aria-label");
     expect(container.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
     expect(container.querySelector("rect")).toHaveAttribute("fill", "var(--primary)");
   });

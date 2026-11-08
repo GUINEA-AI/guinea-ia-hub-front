@@ -18,7 +18,7 @@ export function SiteFooter() {
           </div>
           {getFooterNav().map((group) => (
             <div key={group.titleKey}>
-              <h2 className="text-faint mb-3 font-mono text-[13px] font-medium tracking-[0.08em] uppercase">
+              <h2 className="text-muted-foreground mb-3 font-mono text-[13px] font-medium tracking-[0.08em] uppercase">
                 {t(group.titleKey)}
               </h2>
               <ul>
@@ -36,7 +36,7 @@ export function SiteFooter() {
             </div>
           ))}
         </div>
-        <p className="text-faint border-t py-[18px] text-[13px]">
+        <p className="text-muted-foreground border-t py-[18px] text-[13px]">
           {t("Footer.copyright", { year: siteConfig.copyrightYear })}
         </p>
       </Container>

@@ -14,11 +14,8 @@ export function Logo({ variant = "default", href = "/", className }: Readonly<Lo
   const onDark = variant === "on-dark";
 
   return (
-    <Link
-      href={href}
-      aria-label={t("homeLabel")}
-      className={cn("flex shrink-0 items-center gap-2.5 rounded-sm", className)}
-    >
+    // Pas d'aria-label : le nom accessible doit contenir le texte visible (WCAG 2.5.3).
+    <Link href={href} className={cn("flex shrink-0 items-center gap-2.5 rounded-sm", className)}>
       <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden>
         <rect
           width="40"
@@ -55,6 +52,7 @@ export function Logo({ variant = "default", href = "/", className }: Readonly<Lo
         >
           {t("tagline")}
         </span>
+        <span className="sr-only"> {t("homeLabel")}</span>
       </span>
     </Link>
   );

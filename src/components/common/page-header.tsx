@@ -27,7 +27,7 @@ export function PageHeader({
     <div className="bg-card border-b">
       <Container className="pt-11 pb-9">
         <nav aria-label={t("breadcrumb")} className="mb-3.5">
-          <ol className="text-faint flex flex-wrap gap-1.5 text-[13px]">
+          <ol className="text-muted-foreground flex flex-wrap gap-1.5 text-[13px]">
             {crumbs.map((crumb, index) => {
               const isCurrent = index === crumbs.length - 1;
               return (
