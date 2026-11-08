@@ -20,7 +20,7 @@ export function SiteHeader() {
     <header className="bg-card/95 sticky top-0 z-40 border-b backdrop-blur-md">
       <Container className="flex h-[68px] items-center gap-5">
         <Logo />
-        <nav aria-label={t("Nav.main")} className="ml-2 hidden gap-0.5 lg:flex">
+        <nav aria-label={t("Nav.main")} className="ml-2 hidden gap-1 lg:flex">
           {items.map((item) => (
             <NavLink
               key={item.href}

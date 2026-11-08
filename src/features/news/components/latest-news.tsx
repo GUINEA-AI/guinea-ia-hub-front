@@ -6,7 +6,8 @@ import { getLatestNews } from "../api";
 import type { NewsSummary } from "../schema";
 import { NewsCard } from "./news-card";
 
-const GRID = "grid gap-5 sm:grid-cols-2 lg:grid-cols-3";
+// Trois colonnes dès la tablette : en deux colonnes, la troisième carte resterait seule.
+const GRID = "grid gap-5 md:grid-cols-3";
 
 export function NewsGrid({ news }: Readonly<{ news: readonly NewsSummary[] }>) {
   const t = useTranslations("News");
