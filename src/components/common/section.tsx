@@ -43,22 +43,33 @@ export function SectionHeader({
 type SectionProps = Omit<SectionHeaderProps, "id"> & {
   /** Fond carte et bordures, pour alterner avec les sections voisines. */
   alt?: boolean;
+  /** Sans conteneur ni marges, pour une section imbriquée dans une page déjà mise en page. */
+  bare?: boolean;
   className?: string;
   children: React.ReactNode;
 };
 
-export function Section({ alt = false, className, children, ...header }: Readonly<SectionProps>) {
+export function Section({
+  alt = false,
+  bare = false,
+  className,
+  children,
+  ...header
+}: Readonly<SectionProps>) {
   const headingId = useId();
+  const content = (
+    <>
+      <SectionHeader id={headingId} {...header} />
+      {children}
+    </>
+  );
 
   return (
     <section
       aria-labelledby={headingId}
-      className={cn("py-16", alt && "bg-card border-y", className)}
+      className={cn(!bare && "py-16", alt && "bg-card border-y", className)}
     >
-      <Container>
-        <SectionHeader id={headingId} {...header} />
-        {children}
-      </Container>
+      {bare ? content : <Container>{content}</Container>}
     </section>
   );
 }

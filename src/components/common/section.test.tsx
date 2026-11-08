@@ -27,6 +27,18 @@ describe("Section", () => {
 
     expect(screen.getByRole("region", { name: "Actualités" })).toHaveClass("bg-card");
   });
+
+  it("se passe de conteneur et de marges en version nue", () => {
+    renderWithProviders(
+      <Section title="Nos valeurs" bare>
+        <p>valeurs</p>
+      </Section>,
+    );
+
+    const region = screen.getByRole("region", { name: "Nos valeurs" });
+    expect(region).not.toHaveClass("py-16");
+    expect(region.firstElementChild).not.toHaveClass("max-w-[1180px]");
+  });
 });
 
 describe("SectionHeader", () => {

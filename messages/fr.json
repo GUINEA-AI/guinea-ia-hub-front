@@ -77,6 +77,58 @@
       "description": "L'IA doit améliorer concrètement les résultats des personnes et des organisations."
     }
   },
+  "About": {
+    "metadata": {
+      "title": "À propos",
+      "description": "Qui sommes-nous ? La vision, la mission, les valeurs et l'équipe de Guinea IA, la communauté guinéenne de l'intelligence artificielle."
+    },
+    "header": {
+      "eyebrow": "À propos",
+      "title": "Qui sommes-nous ?",
+      "description": "Guinea IA est une communauté dédiée à l'intelligence artificielle en Guinée. Nous voulons que l'IA soit un outil au service de tous : accessible, utile, éthique et responsable."
+    },
+    "vision": {
+      "eyebrow": "Notre vision",
+      "text": "Une Guinée où chaque citoyen, entreprise et institution peut comprendre et utiliser l'intelligence artificielle pour améliorer son travail, ses services et sa qualité de vie."
+    },
+    "mission": {
+      "eyebrow": "Notre mission",
+      "text": "Former aux usages de l'IA, accompagner des projets à fort impact local et fédérer les acteurs de l'écosystème : talents, entreprises, universités, pouvoirs publics et partenaires."
+    },
+    "values": {
+      "eyebrow": "Nos valeurs",
+      "title": "Cinq principes guident notre action"
+    },
+    "goals": {
+      "title": "Nos objectifs",
+      "items": {
+        "train": "Former 10 000 personnes aux usages de l'IA d'ici 2028",
+        "projects": "Accompagner 50 projets à impact local",
+        "regions": "Créer des antennes dans les 8 régions administratives",
+        "languages": "Développer des ressources en langues nationales"
+      }
+    },
+    "activities": {
+      "title": "Nos activités",
+      "items": {
+        "workshops": "Ateliers, webinaires et formations",
+        "hackathons": "Hackathons et appels à projets",
+        "support": "Accompagnement technique et méthodologique",
+        "outreach": "Veille, publications et sensibilisation"
+      }
+    },
+    "team": {
+      "eyebrow": "Notre équipe",
+      "title": "Les responsables de Guinea IA",
+      "description": "Les noms et photos seront renseignés depuis le back-office."
+    },
+    "cta": {
+      "title": "Travaillons ensemble",
+      "description": "Entreprise, institution, université ou ONG : proposez une collaboration à Guinea IA.",
+      "contact": "Nous contacter",
+      "join": "Rejoindre Guinea IA"
+    }
+  },
   "Home": {
     "hero": {
       "eyebrow": "Communauté de l'intelligence artificielle en Guinée",
