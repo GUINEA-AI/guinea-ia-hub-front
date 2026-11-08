@@ -1,0 +1,27 @@
+{
+  "Metadata": {
+    "title": "Guinea IA Hub",
+    "description": "La communauté guinéenne de l'intelligence artificielle : événements, actualités et adhésion."
+  },
+  "Nav": {
+    "home": "Accueil",
+    "about": "À propos",
+    "events": "Événements",
+    "news": "Actualités",
+    "projects": "Projets",
+    "resources": "Ressources",
+    "membership": "Adhésion",
+    "contact": "Contact"
+  },
+  "Theme": {
+    "toggle": "Changer de thème",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système"
+  },
+  "Home": {
+    "eyebrow": "Bientôt en ligne",
+    "title": "Guinea IA Hub",
+    "description": "La plateforme de la communauté guinéenne de l'intelligence artificielle arrive bientôt."
+  }
+}
