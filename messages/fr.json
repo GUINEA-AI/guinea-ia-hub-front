@@ -3,6 +3,9 @@
     "title": "Guinea IA Hub",
     "description": "La communauté guinéenne de l'intelligence artificielle : événements, actualités et adhésion."
   },
+  "Common": {
+    "breadcrumb": "Fil d'Ariane"
+  },
   "Nav": {
     "home": "Accueil",
     "about": "À propos",
