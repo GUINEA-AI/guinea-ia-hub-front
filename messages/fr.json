@@ -4,17 +4,36 @@
     "description": "La communauté guinéenne de l'intelligence artificielle : événements, actualités et adhésion."
   },
   "Common": {
-    "breadcrumb": "Fil d'Ariane"
+    "breadcrumb": "Fil d'Ariane",
+    "skipToContent": "Aller au contenu"
+  },
+  "Logo": {
+    "name": "Guinea IA",
+    "tagline": "Communauté IA · Guinée",
+    "homeLabel": "Guinea IA, retour à l'accueil"
   },
   "Nav": {
+    "main": "Navigation principale",
+    "menu": "Menu",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
     "home": "Accueil",
     "about": "À propos",
     "events": "Événements",
     "news": "Actualités",
     "projects": "Projets",
     "resources": "Ressources",
-    "membership": "Adhésion",
-    "contact": "Contact"
+    "join": "Rejoindre",
+    "joinCommunity": "Rejoindre Guinea IA",
+    "contact": "Contact",
+    "writeUs": "Nous écrire"
+  },
+  "Footer": {
+    "about": "Communauté dédiée à une intelligence artificielle accessible, utile, éthique et responsable en Guinée.",
+    "discover": "Découvrir",
+    "participate": "Participer",
+    "contact": "Contact",
+    "copyright": "© {year} Guinea IA · Conakry, République de Guinée"
   },
   "Theme": {
     "toggle": "Changer de thème",

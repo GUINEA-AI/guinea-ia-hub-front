@@ -1,6 +1,15 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
 import { afterEach, vi } from "vitest";
+import { resetPathname } from "./src/test/pathname";
+
+vi.mock("next/navigation", async (importOriginal) => {
+  const { currentPathname } = await import("./src/test/pathname");
+  return {
+    ...(await importOriginal<typeof import("next/navigation")>()),
+    usePathname: currentPathname,
+  };
+});
 
 Object.defineProperty(globalThis, "matchMedia", {
   writable: true,
@@ -18,6 +27,7 @@ Object.defineProperty(globalThis, "matchMedia", {
 
 afterEach(() => {
   cleanup();
+  resetPathname();
   localStorage.clear();
   document.documentElement.className = "";
 });

@@ -24,7 +24,11 @@ export function ThemeToggle() {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="ghost" size="icon" aria-label={t("toggle")} />}>
+      <DropdownMenuTrigger
+        render={
+          <Button variant="outline" size="icon-lg" className="size-10" aria-label={t("toggle")} />
+        }
+      >
         <SunIcon className="dark:hidden" aria-hidden />
         <MoonIcon className="hidden dark:block" aria-hidden />
       </DropdownMenuTrigger>
