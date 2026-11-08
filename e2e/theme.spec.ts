@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { gotoHydrated } from "./helpers";
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/fr");
+  await gotoHydrated(page, "/fr");
 });
 
 test("le thème est clair par défaut", async ({ page }) => {

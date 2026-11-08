@@ -1,0 +1,20 @@
+import type { Page } from "@playwright/test";
+
+export const THEMES = ["light", "dark"] as const;
+export type Theme = (typeof THEMES)[number];
+
+/** Ouvre la page avec le thème déjà mémorisé, comme après un choix de l'utilisateur. */
+export async function gotoWithTheme(page: Page, path: string, theme: Theme) {
+  await page.addInitScript((value) => localStorage.setItem("theme", value), theme);
+  await page.goto(path);
+}
+
+/** Ouvre la page et attend l'hydratation : avant, les boutons (menu, thème) ne réagissent pas. */
+export async function gotoHydrated(page: Page, path: string) {
+  await page.goto(path, { waitUntil: "networkidle" });
+}
+
+export const PUBLIC_PAGES = [
+  { path: "/fr", title: "Une IA accessible, utile et responsable pour la Guinée." },
+  { path: "/fr/a-propos", title: "Qui sommes-nous ?" },
+] as const;
