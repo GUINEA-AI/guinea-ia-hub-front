@@ -6,6 +6,8 @@ type EmptyStateProps = {
   description?: string;
   icon?: LucideIcon;
   action?: { href: string; label: string };
+  /** Action qui n'est pas un lien, par exemple un bouton « Réessayer ». */
+  children?: React.ReactNode;
 };
 
 export function EmptyState({
@@ -13,6 +15,7 @@ export function EmptyState({
   description,
   icon: Icon = InboxIcon,
   action,
+  children,
 }: Readonly<EmptyStateProps>) {
   return (
     <div className="border-line-strong bg-card flex flex-col items-center gap-3 rounded-lg border border-dashed px-6 py-12 text-center">
@@ -26,6 +29,7 @@ export function EmptyState({
           {action.label}
         </ButtonLink>
       )}
+      {children}
     </div>
   );
 }

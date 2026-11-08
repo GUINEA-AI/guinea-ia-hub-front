@@ -5,7 +5,40 @@
   },
   "Common": {
     "breadcrumb": "Fil d'Ariane",
-    "skipToContent": "Aller au contenu"
+    "skipToContent": "Aller au contenu",
+    "backHome": "Retour à l'accueil",
+    "loading": "Chargement…"
+  },
+  "ComingSoon": {
+    "title": "Bientôt disponible",
+    "description": "Cette rubrique est en préparation. Elle sera en ligne dans les prochaines semaines.",
+    "itemDescription": "La fiche complète sera en ligne dans les prochaines semaines.",
+    "backToSection": "Voir la rubrique {section}",
+    "sections": {
+      "events": {
+        "title": "Événements",
+        "description": "Ateliers, webinaires, meetups et hackathons organisés par Guinea IA."
+      },
+      "news": {
+        "title": "Actualités",
+        "description": "Les nouvelles de la communauté Guinea IA et de ses projets."
+      },
+      "join": {
+        "title": "Rejoindre Guinea IA",
+        "description": "L'adhésion est gratuite et ouverte à toutes les personnes intéressées par l'IA en Guinée."
+      },
+      "contact": {
+        "title": "Contact",
+        "description": "Une question, une proposition ? Écrivez à l'équipe de Guinea IA."
+      }
+    }
+  },
+  "Errors": {
+    "notFoundTitle": "Page introuvable",
+    "notFoundDescription": "Cette page n'existe pas ou a été déplacée.",
+    "title": "Une erreur est survenue",
+    "description": "Le contenu n'a pas pu être chargé. Réessayez dans un instant.",
+    "retry": "Réessayer"
   },
   "Logo": {
     "name": "Guinea IA",

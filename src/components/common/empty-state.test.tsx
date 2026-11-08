@@ -18,6 +18,16 @@ describe("EmptyState", () => {
     expect(screen.getByRole("link", { name: "Retour à l'accueil" })).toHaveAttribute("href", "/fr");
   });
 
+  it("accepte une action qui n'est pas un lien", () => {
+    renderWithProviders(
+      <EmptyState title="Erreur">
+        <button type="button">Réessayer</button>
+      </EmptyState>,
+    );
+
+    expect(screen.getByRole("button", { name: "Réessayer" })).toBeVisible();
+  });
+
   it("se limite au titre", () => {
     const { container } = renderWithProviders(<EmptyState title="Aucun événement" />);
 
