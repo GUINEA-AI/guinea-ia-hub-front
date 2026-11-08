@@ -38,7 +38,8 @@
   "Events": {
     "register": "S'inscrire",
     "report": "Voir le compte rendu",
-    "multiDay": "{days} jours · {time}",
+    "schedule": "{days, plural, =1 {{start} – {end}} other {# jours · {start}}}",
+    "empty": "Aucun événement à venir pour le moment.",
     "formats": {
       "onsite": "Présentiel",
       "online": "En ligne",
@@ -51,9 +52,90 @@
     "dark": "Sombre",
     "system": "Système"
   },
+  "News": {
+    "empty": "Aucune actualité pour le moment."
+  },
+  "Values": {
+    "accessible": {
+      "title": "Accessible",
+      "description": "L'IA doit être compréhensible et utilisable par tous, pas seulement par les spécialistes."
+    },
+    "useful": {
+      "title": "Utile",
+      "description": "Chaque initiative répond à un besoin concret du terrain guinéen."
+    },
+    "ethical": {
+      "title": "Éthique",
+      "description": "Respect des personnes, des données et de la diversité culturelle."
+    },
+    "responsible": {
+      "title": "Responsable",
+      "description": "Transparence sur les limites et les risques des outils utilisés."
+    },
+    "performance": {
+      "title": "Performance",
+      "description": "L'IA doit améliorer concrètement les résultats des personnes et des organisations."
+    }
+  },
   "Home": {
-    "eyebrow": "Bientôt en ligne",
-    "title": "Guinea IA Hub",
-    "description": "La plateforme de la communauté guinéenne de l'intelligence artificielle arrive bientôt."
+    "hero": {
+      "eyebrow": "Communauté de l'intelligence artificielle en Guinée",
+      "title": "Une IA <em>accessible, utile et responsable</em> pour la Guinée.",
+      "lead": "Guinea IA réunit étudiants, professionnels, entrepreneurs, développeurs et organisations pour apprendre, construire des projets et faire de l'IA un levier de développement.",
+      "discover": "Découvrir Guinea IA",
+      "agenda": "Voir l'agenda",
+      "principles": "Nos principes"
+    },
+    "nextEvent": {
+      "eyebrow": "Prochain rendez-vous",
+      "date": "Date",
+      "schedule": "Horaire",
+      "place": "Lieu",
+      "format": "Format",
+      "register": "S'inscrire",
+      "agenda": "Tout l'agenda",
+      "empty": "Aucun rendez-vous n'est programmé pour le moment."
+    },
+    "paths": {
+      "eyebrow": "Par où commencer ?",
+      "title": "Choisissez votre parcours",
+      "discover": {
+        "title": "Découvrir",
+        "description": "Comprendre qui nous sommes, notre vision, nos activités et l'équipe qui anime la communauté.",
+        "cta": "À propos de Guinea IA"
+      },
+      "learn": {
+        "title": "Apprendre",
+        "description": "Ateliers, webinaires et formations pour progresser, du premier pas aux sujets avancés.",
+        "cta": "Voir les prochains ateliers"
+      },
+      "participate": {
+        "title": "Participer",
+        "description": "Rejoindre la communauté, prendre part aux événements et contribuer aux projets.",
+        "cta": "Rejoindre Guinea IA"
+      }
+    },
+    "events": {
+      "eyebrow": "Agenda",
+      "title": "Événements à venir",
+      "all": "Tous les événements"
+    },
+    "stats": {
+      "title": "Guinea IA en chiffres",
+      "members": "membres inscrits",
+      "events": "événements organisés",
+      "projects": "projets accompagnés",
+      "regions": "régions représentées"
+    },
+    "news": {
+      "eyebrow": "Actualités",
+      "title": "Dernières nouvelles",
+      "all": "Toutes les actualités"
+    },
+    "cta": {
+      "title": "Faites partie de la communauté",
+      "description": "L'adhésion est gratuite. Vous serez informé des événements, des formations et des appels à projets.",
+      "join": "Rejoindre Guinea IA"
+    }
   }
 }

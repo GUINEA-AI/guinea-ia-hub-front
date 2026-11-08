@@ -3,7 +3,7 @@ import { useTranslations } from "next-intl";
 import { buttonLinkVariants } from "@/components/common/button-link";
 import { ToneBadge } from "@/components/common/tone-badge";
 import { Link } from "@/i18n/navigation";
-import { countCalendarDays, formatDate, formatDateParts, formatTime } from "@/lib/dates";
+import { formatDate, formatDateParts, scheduleValues } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import type { EventSummary } from "../schema";
 
@@ -16,16 +16,12 @@ type EventRowProps = {
 export function EventRow({ event, isPast = false }: Readonly<EventRowProps>) {
   const t = useTranslations("Events");
   const { day, month, year } = formatDateParts(event.startsAt);
-  const days = countCalendarDays(event.startsAt, event.endsAt);
-  const schedule =
-    days > 1
-      ? t("multiDay", { days, time: formatTime(event.startsAt) })
-      : `${formatTime(event.startsAt)} – ${formatTime(event.endsAt)}`;
+  const schedule = t("schedule", scheduleValues(event.startsAt, event.endsAt));
 
   return (
     <Link
       href={`/evenements/${event.slug}`}
-      className="bg-card hover:border-primary grid grid-cols-[64px_1fr] items-center gap-5 rounded-lg border px-5 py-[18px] transition-colors sm:grid-cols-[78px_1fr_auto]"
+      className="bg-card hover:border-primary grid grid-cols-[72px_1fr] items-center gap-4 rounded-lg border px-5 py-[18px] transition-colors sm:grid-cols-[78px_1fr_auto] sm:gap-5"
     >
       <time
         dateTime={event.startsAt}
@@ -36,7 +32,7 @@ export function EventRow({ event, isPast = false }: Readonly<EventRowProps>) {
           <span className="font-heading text-primary block text-[26px] leading-none font-extrabold tabular-nums">
             {day}
           </span>
-          <span className="text-muted-foreground font-mono text-[11px] tracking-[0.08em] uppercase">
+          <span className="text-muted-foreground font-mono text-[11px] tracking-[0.04em] whitespace-nowrap uppercase">
             {month} {year}
           </span>
         </span>

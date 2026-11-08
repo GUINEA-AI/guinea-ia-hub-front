@@ -15,7 +15,7 @@ export function NewsCard({ news }: Readonly<{ news: NewsSummary }>) {
   return (
     <Link
       href={`/actualites/${news.slug}`}
-      className="bg-card hover:border-line-strong hover:shadow-card flex flex-col overflow-hidden rounded-lg border transition-shadow"
+      className="bg-card hover:border-line-strong hover:shadow-card flex w-full flex-col overflow-hidden rounded-lg border transition-shadow"
     >
       <GeneratedCover hue={hash % 360} seed={(hash % COVER_VARIANTS) + 1} label={news.category} />
       <div className="flex flex-1 flex-col gap-2 px-5 pt-[18px] pb-5">

@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { countCalendarDays, formatDate, formatDateParts, formatTime } from "./dates";
+import {
+  countCalendarDays,
+  formatDate,
+  formatDateParts,
+  formatTime,
+  scheduleValues,
+} from "./dates";
 
 describe("dates", () => {
   it("formate une date longue en français", () => {
@@ -23,5 +29,13 @@ describe("dates", () => {
     expect(countCalendarDays("2026-12-05T09:30:00Z", "2026-12-05T13:00:00Z")).toBe(1);
     expect(countCalendarDays("2027-01-23T08:00:00Z", "2027-01-24T18:00:00Z")).toBe(2);
     expect(countCalendarDays("2026-12-31T23:00:00Z", "2027-01-01T01:00:00Z")).toBe(2);
+  });
+
+  it("prépare les valeurs de l'horaire", () => {
+    expect(scheduleValues("2027-01-23T08:00:00Z", "2027-01-24T18:00:00Z")).toEqual({
+      days: 2,
+      start: "08h00",
+      end: "18h00",
+    });
   });
 });

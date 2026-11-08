@@ -40,3 +40,12 @@ export function countCalendarDays(startIso: string, endIso: string): number {
   const DAY_MS = 86_400_000;
   return Math.round((toUtcMidnight(endIso) - toUtcMidnight(startIso)) / DAY_MS) + 1;
 }
+
+/** Valeurs du message `Events.schedule` : « 09h30 – 13h00 », ou « 2 jours · 08h00 ». */
+export function scheduleValues(startIso: string, endIso: string) {
+  return {
+    days: countCalendarDays(startIso, endIso),
+    start: formatTime(startIso),
+    end: formatTime(endIso),
+  };
+}

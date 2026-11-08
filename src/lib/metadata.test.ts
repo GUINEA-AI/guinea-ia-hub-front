@@ -1,0 +1,30 @@
+import { describe, expect, it } from "vitest";
+import { pageMetadata } from "./metadata";
+
+describe("pageMetadata", () => {
+  it("pose le titre, la description et l'URL canonique en /fr", () => {
+    expect(
+      pageMetadata({ title: "À propos", description: "Qui sommes-nous ?", href: "/a-propos" }),
+    ).toEqual({
+      title: "À propos",
+      description: "Qui sommes-nous ?",
+      alternates: { canonical: "/fr/a-propos" },
+      openGraph: {
+        title: "À propos",
+        description: "Qui sommes-nous ?",
+        url: "/fr/a-propos",
+        siteName: "Guinea IA",
+        locale: "fr_FR",
+        type: "website",
+      },
+    });
+  });
+
+  it("garde le titre par défaut pour l'accueil", () => {
+    const metadata = pageMetadata({ description: "Accueil", href: "/" });
+
+    expect(metadata.title).toBeUndefined();
+    expect(metadata.alternates?.canonical).toBe("/fr");
+    expect(metadata.openGraph?.title).toBe("Guinea IA");
+  });
+});
