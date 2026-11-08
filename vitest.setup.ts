@@ -11,6 +11,9 @@ vi.mock("next/navigation", async (importOriginal) => {
   };
 });
 
+// "use cache" n'a pas d'effet hors de Next : on neutralise seulement ses réglages.
+vi.mock("next/cache", () => ({ cacheLife: vi.fn(), cacheTag: vi.fn() }));
+
 Object.defineProperty(globalThis, "matchMedia", {
   writable: true,
   value: vi.fn((query: string) => ({
@@ -28,6 +31,8 @@ Object.defineProperty(globalThis, "matchMedia", {
 afterEach(() => {
   cleanup();
   resetPathname();
+  vi.unstubAllGlobals();
+  vi.useRealTimers();
   localStorage.clear();
   document.documentElement.className = "";
 });

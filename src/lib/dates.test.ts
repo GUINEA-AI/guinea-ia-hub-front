@@ -1,0 +1,27 @@
+import { describe, expect, it } from "vitest";
+import { countCalendarDays, formatDate, formatDateParts, formatTime } from "./dates";
+
+describe("dates", () => {
+  it("formate une date longue en français", () => {
+    expect(formatDate("2026-12-05T09:30:00Z")).toBe("5 décembre 2026");
+  });
+
+  it("formate l'heure à la française, à l'heure de Conakry", () => {
+    expect(formatTime("2026-12-05T09:30:00Z")).toBe("09h30");
+    expect(formatTime("2026-12-05T09:30:00+01:00")).toBe("08h30");
+  });
+
+  it("découpe la date pour le bloc date", () => {
+    expect(formatDateParts("2027-01-23T08:00:00Z")).toEqual({
+      day: "23",
+      month: "janv.",
+      year: "27",
+    });
+  });
+
+  it("compte les jours calendaires couverts", () => {
+    expect(countCalendarDays("2026-12-05T09:30:00Z", "2026-12-05T13:00:00Z")).toBe(1);
+    expect(countCalendarDays("2027-01-23T08:00:00Z", "2027-01-24T18:00:00Z")).toBe(2);
+    expect(countCalendarDays("2026-12-31T23:00:00Z", "2027-01-01T01:00:00Z")).toBe(2);
+  });
+});

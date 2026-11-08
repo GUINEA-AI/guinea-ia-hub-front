@@ -35,6 +35,16 @@
     "contact": "Contact",
     "copyright": "© {year} Guinea IA · Conakry, République de Guinée"
   },
+  "Events": {
+    "register": "S'inscrire",
+    "report": "Voir le compte rendu",
+    "multiDay": "{days} jours · {time}",
+    "formats": {
+      "onsite": "Présentiel",
+      "online": "En ligne",
+      "hybrid": "Hybride"
+    }
+  },
   "Theme": {
     "toggle": "Changer de thème",
     "light": "Clair",
