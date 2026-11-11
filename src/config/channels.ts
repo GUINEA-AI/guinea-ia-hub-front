@@ -17,8 +17,8 @@ export const channels: Record<ChannelId, Channel> = {
   huggingface: { enabled: true, href: "https://huggingface.co/GUINEA-AI" },
   zindi: { enabled: true, href: "https://zindi.world/users/GUINEA-AI" },
   facebook: { enabled: true, href: "https://www.facebook.com/guineai.224/" },
-  whatsapp: { enabled: true, href: "https://www.whatsapp.com/" },
-  youtube: { enabled: true, href: "https://www.youtube.com/" },
+  whatsapp: { enabled: false, href: "https://www.whatsapp.com/" },
+  youtube: { enabled: false, href: "https://www.youtube.com/" },
 };
 
 /** Canaux activés, dans l'ordre de CHANNEL_IDS. */
