@@ -13,7 +13,7 @@ describe("pageMetadata", () => {
         title: "À propos",
         description: "Qui sommes-nous ?",
         url: "/fr/a-propos",
-        siteName: "Guinea IA",
+        siteName: "Guinea AI",
         locale: "fr_FR",
         type: "website",
       },
@@ -25,6 +25,6 @@ describe("pageMetadata", () => {
 
     expect(metadata).not.toHaveProperty("title");
     expect(metadata.alternates?.canonical).toBe("/fr");
-    expect(metadata.openGraph?.title).toBe("Guinea IA");
+    expect(metadata.openGraph?.title).toBe("Guinea AI");
   });
 });

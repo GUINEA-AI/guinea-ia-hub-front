@@ -28,6 +28,6 @@ describe("SiteFooter", () => {
   it("affiche l'année du copyright depuis la configuration", () => {
     renderWithProviders(<SiteFooter />);
 
-    expect(screen.getByText("© 2026 Guinea IA, Conakry (Guinée)")).toBeVisible();
+    expect(screen.getByText("© 2026 Guinea AI, Conakry (Guinée)")).toBeVisible();
   });
 });

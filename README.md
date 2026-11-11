@@ -1,6 +1,6 @@
-# Guinea IA Hub — Frontend
+# Guinea AI Hub — Frontend
 
-Plateforme web de la communauté Guinea IA. Next.js 16 (App Router), TypeScript, Tailwind CSS, shadcn/ui.
+Plateforme web de la communauté Guinea AI. Next.js 16 (App Router), TypeScript, Tailwind CSS, shadcn/ui.
 
 ## Démarrer
 

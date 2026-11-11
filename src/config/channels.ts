@@ -1,15 +1,23 @@
-export const CHANNEL_IDS = ["whatsapp", "linkedin", "facebook", "youtube"] as const;
+export const CHANNEL_IDS = [
+  "linkedin",
+  "huggingface",
+  "zindi",
+  "facebook",
+  "whatsapp",
+  "youtube",
+] as const;
 export type ChannelId = (typeof CHANNEL_IDS)[number];
 
 type Channel = { enabled: boolean; href: string };
 
 // Canaux de la communauté : false les masque, true les affiche avec leur lien.
-// Liens provisoires vers l'accueil de chaque plateforme, pour la présentation :
-// à remplacer par les pages de Guinea IA.
+// WhatsApp et YouTube n'ont pas encore de page Guinea AI.
 export const channels: Record<ChannelId, Channel> = {
+  linkedin: { enabled: true, href: "https://linkedin.com/company/guinea-ai" },
+  huggingface: { enabled: true, href: "https://huggingface.co/GUINEA-AI" },
+  zindi: { enabled: true, href: "https://zindi.world/users/GUINEA-AI" },
+  facebook: { enabled: true, href: "https://www.facebook.com/guineai.224/" },
   whatsapp: { enabled: true, href: "https://www.whatsapp.com/" },
-  linkedin: { enabled: true, href: "https://www.linkedin.com/" },
-  facebook: { enabled: true, href: "https://www.facebook.com/" },
   youtube: { enabled: true, href: "https://www.youtube.com/" },
 };
 

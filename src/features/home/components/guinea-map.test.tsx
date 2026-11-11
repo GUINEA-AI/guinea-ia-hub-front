@@ -15,7 +15,7 @@ describe("GuineaMap", () => {
 
     expect(
       screen.getByRole("img", {
-        name: "Carte de la Guinée. Guinea IA est présente à Conakry, Kindia.",
+        name: "Carte de la Guinée. Guinea AI est présente à Conakry, Kindia.",
       }),
     ).toBeVisible();
     expect([...container.querySelectorAll("text")].map((text) => text.textContent)).toEqual([

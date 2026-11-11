@@ -34,7 +34,7 @@ describe("SiteHeader", () => {
     renderHeader();
 
     expect(screen.getByRole("banner")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /^Guinea IA.*\(accueil\)$/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /^Guinea AI.*\(accueil\)$/ })).toHaveAttribute(
       "href",
       "/fr",
     );

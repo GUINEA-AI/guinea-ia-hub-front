@@ -1,6 +1,6 @@
 {
   "Metadata": {
-    "title": "Guinea IA Hub",
+    "title": "Guinea AI Hub",
     "description": "La communauté guinéenne de l'intelligence artificielle : événements, actualités et adhésion."
   },
   "Common": {
@@ -11,9 +11,11 @@
     "newTab": "(nouvel onglet)"
   },
   "Channels": {
-    "whatsapp": "WhatsApp",
     "linkedin": "LinkedIn",
+    "huggingface": "Hugging Face",
+    "zindi": "Zindi",
     "facebook": "Facebook",
+    "whatsapp": "WhatsApp",
     "youtube": "YouTube"
   },
   "ComingSoon": {
@@ -24,7 +26,7 @@
     "sections": {
       "events": {
         "title": "Événements",
-        "description": "Le calendrier des rencontres organisées par Guinea IA."
+        "description": "Le calendrier des rencontres organisées par Guinea AI."
       },
       "news": {
         "title": "Actualités",
@@ -48,8 +50,8 @@
     "retry": "Réessayer"
   },
   "Logo": {
-    "name": "Guinea IA",
-    "tagline": "Communauté IA de Guinée",
+    "name": "Guinea AI",
+    "tagline": "Communauté guinéenne d'intelligence artificielle",
     "homeLabel": "(accueil)"
   },
   "Nav": {
@@ -74,7 +76,7 @@
     "participate": "Participer",
     "contact": "Contact",
     "follow": "Nous suivre",
-    "copyright": "© {year} Guinea IA, Conakry (Guinée)"
+    "copyright": "© {year} Guinea AI, Conakry (Guinée)"
   },
   "Events": {
     "register": "S'inscrire",
@@ -118,11 +120,11 @@
   "About": {
     "metadata": {
       "title": "À propos",
-      "description": "Qui est Guinea IA, ce que nous voulons faire et comment nous sommes organisés."
+      "description": "Qui est Guinea AI, ce que nous voulons faire et comment nous sommes organisés."
     },
     "header": {
       "title": "Qui sommes-nous ?",
-      "description": "Guinea IA est une communauté de personnes qui s'intéressent à l'intelligence artificielle en Guinée, débutants comme spécialistes. Nous nous retrouvons pour apprendre et pour monter des projets."
+      "description": "Guinea AI est une communauté de personnes qui s'intéressent à l'intelligence artificielle en Guinée, débutants comme spécialistes. Nous nous retrouvons pour apprendre et pour monter des projets."
     },
     "vision": {
       "title": "Notre vision",
@@ -166,7 +168,7 @@
   "Home": {
     "hero": {
       "title": "Apprendre l'intelligence artificielle ensemble, en Guinée.",
-      "lead": "Guinea IA est ouverte à tous, que vous débutiez ou que vous codiez déjà. Nous organisons des ateliers et des rencontres, et nous aidons ceux qui ont un projet à le faire avancer.",
+      "lead": "Guinea AI est ouverte à tous, que vous débutiez ou que vous codiez déjà. Nous organisons des ateliers et des rencontres, et nous aidons ceux qui ont un projet à le faire avancer.",
       "discover": "Qui sommes-nous ?",
       "agenda": "Voir l'agenda"
     },
@@ -174,7 +176,7 @@
       "label": "Prochain rendez-vous"
     },
     "map": {
-      "label": "Carte de la Guinée. Guinea IA est présente à {places}."
+      "label": "Carte de la Guinée. Guinea AI est présente à {places}."
     },
     "paths": {
       "title": "Par où commencer ?",

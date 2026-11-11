@@ -26,9 +26,9 @@ describe("apiGet", () => {
   });
 
   it("appelle l'API et renvoie la réponse validée", async () => {
-    fetchMock.mockResolvedValue(jsonResponse({ name: "Guinea IA", extra: true }));
+    fetchMock.mockResolvedValue(jsonResponse({ name: "Guinea AI", extra: true }));
 
-    await expect(apiGet("/v1/events", schema)).resolves.toEqual({ name: "Guinea IA" });
+    await expect(apiGet("/v1/events", schema)).resolves.toEqual({ name: "Guinea AI" });
     expect(fetchMock).toHaveBeenCalledWith("https://api.guinea-ia.org/api/v1/events", {
       headers: { Accept: "application/json" },
     });
@@ -36,7 +36,7 @@ describe("apiGet", () => {
 
   it("ne double pas la barre oblique de l'URL de base", async () => {
     env.NEXT_PUBLIC_API_URL = "https://api.guinea-ia.org/api/";
-    fetchMock.mockResolvedValue(jsonResponse({ name: "Guinea IA" }));
+    fetchMock.mockResolvedValue(jsonResponse({ name: "Guinea AI" }));
 
     await apiGet("/v1/news", schema);
 

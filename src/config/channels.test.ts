@@ -4,12 +4,12 @@ import { channels, getEnabledChannels } from "./channels";
 describe("getEnabledChannels", () => {
   it("renvoie les canaux activés avec leur lien, dans l'ordre", () => {
     expect(getEnabledChannels().map(({ id }) => id)).toEqual([
-      "whatsapp",
       "linkedin",
+      "huggingface",
+      "zindi",
       "facebook",
-      "youtube",
     ]);
-    expect(getEnabledChannels()[0]).toEqual({ id: "whatsapp", href: channels.whatsapp.href });
+    expect(getEnabledChannels()[0]).toEqual({ id: "linkedin", href: channels.linkedin.href });
   });
 
   it("masque un canal désactivé", () => {

@@ -3,26 +3,29 @@ import { describe, expect, it } from "vitest";
 import { renderWithProviders } from "@/test/render";
 import { Logo } from "./logo";
 
+const sources = (container: HTMLElement) =>
+  [...container.querySelectorAll("img")].map((img) => [img.getAttribute("src"), img.className]);
+
 describe("Logo", () => {
-  it("renvoie vers l'accueil ; son nom accessible reprend le texte visible", () => {
+  it("renvoie vers l'accueil ; son nom accessible reprend le texte du logo", () => {
     const { container } = renderWithProviders(<Logo />);
 
-    // jsdom n'applique pas le CSS : les blocs du nom sont accolés, sans espace.
     const link = screen.getByRole("link", {
-      name: /^Guinea IA ?Communauté IA de Guinée ?\(accueil\)$/,
+      name: "Guinea AI, Communauté guinéenne d'intelligence artificielle (accueil)",
     });
     expect(link).toHaveAttribute("href", "/fr");
-    expect(link).not.toHaveAttribute("aria-label");
-    expect(container.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
-    expect(container.querySelector("rect")).toHaveAttribute("fill", "var(--primary)");
+    // Une image par thème, décoratives toutes les deux.
+    expect(sources(container)).toEqual([
+      ["/logo-horizontal.svg", expect.stringContaining("dark:hidden")],
+      ["/logo-horizontal-dark.svg", expect.stringContaining("hidden dark:block")],
+    ]);
+    container.querySelectorAll("img").forEach((img) => expect(img).toHaveAttribute("alt", ""));
   });
 
-  it("s'adapte aux fonds sombres et accepte une autre destination", () => {
+  it("n'affiche que la version claire du texte sur fond sombre, et accepte une autre destination", () => {
     const { container } = renderWithProviders(<Logo variant="on-dark" href="/admin" />);
 
     expect(screen.getByRole("link")).toHaveAttribute("href", "/fr/admin");
-    expect(screen.getByText("Guinea IA")).toHaveClass("text-white");
-    expect(screen.getByText("Communauté IA de Guinée")).toHaveClass("text-hero-muted");
-    expect(container.querySelector("rect")).not.toHaveAttribute("fill", "var(--primary)");
+    expect(sources(container)).toEqual([["/logo-horizontal-dark.svg", "h-full w-auto"]]);
   });
 });

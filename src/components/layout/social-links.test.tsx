@@ -16,17 +16,21 @@ describe("SocialLinks", () => {
     expect(screen.getByRole("heading", { name: "Nous suivre" })).toBeVisible();
     const links = screen.getAllByRole("link");
     expect(links.map((link) => link.textContent)).toEqual([
-      "WhatsApp (nouvel onglet)",
       "LinkedIn (nouvel onglet)",
+      "Hugging Face (nouvel onglet)",
+      "Zindi (nouvel onglet)",
       "Facebook (nouvel onglet)",
-      "YouTube (nouvel onglet)",
     ]);
-    expect(links[0]).toHaveAttribute("href", "https://www.whatsapp.com/");
+    expect(links[0]).toHaveAttribute("href", "https://linkedin.com/company/guinea-ai");
     expect(links[0]).toHaveAttribute("target", "_blank");
     expect(links[0]).toHaveAttribute("rel", "noopener noreferrer");
-    expect(links[0].querySelector("svg path")?.getAttribute("d")).toBeTruthy();
-    expect(links[0]).toHaveClass("hover:bg-[#25d366]", "hover:text-white");
-    expect(links[3]).toHaveClass("hover:bg-[#ff0000]");
+    expect(links[0]).toHaveClass("hover:bg-[#0a66c2]", "hover:text-white");
+    // Fond jaune : l'icône reste sombre au survol.
+    expect(links[1]).toHaveClass("hover:bg-[#ffd21e]", "hover:text-[#1f2937]");
+    for (const link of links) {
+      expect(link.querySelector("svg path")?.getAttribute("d")).toBeTruthy();
+    }
+    expect(links[2].querySelector("svg")).toHaveAttribute("viewBox", "0 0 79 64");
   });
 
   it("n'affiche rien sans canal activé", () => {

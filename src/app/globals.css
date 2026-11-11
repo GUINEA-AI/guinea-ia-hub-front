@@ -48,7 +48,6 @@
   --color-blue-soft: var(--blue-soft);
   --color-red-soft: var(--red-soft);
   --color-hero: var(--hero-bg);
-  --color-hero-muted: var(--hero-muted);
   --color-faint: var(--faint);
   --color-line-strong: var(--line-2);
   --shadow-card: var(--shadow);
@@ -105,14 +104,9 @@
   --red-soft: #f8dee2;
   /* Fond vert pâle du hero de l'accueil. */
   --hero-bg: #eef6f1;
-  /* Texte secondaire sur fond vert foncé (logo de la barre latérale de l'admin). */
-  --hero-muted: #a9c9b7;
   --faint: #7c8c84;
   --line-2: #c7d5cb;
   --shadow: 0 1px 2px rgb(10 40 25 / 0.06), 0 8px 24px rgb(10 40 25 / 0.06);
-  /* Points du logo. */
-  --flag-red: #ce1126;
-  --flag-yellow: #fcd116;
 }
 
 .dark {
@@ -157,7 +151,6 @@
   --blue-soft: #18283b;
   --red-soft: #3d1d24;
   --hero-bg: #0f1d17;
-  --hero-muted: #93b8a4;
   --faint: #71847a;
   --line-2: #2d4337;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
