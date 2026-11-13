@@ -23,18 +23,18 @@ describe("ComingSoon", () => {
   it("présente une fiche de la rubrique et renvoie vers la rubrique", () => {
     renderWithProviders(
       <ComingSoon
-        section="events"
-        item={{ title: "Atelier prompting", eyebrow: "Atelier", description: "Résumé" }}
+        section="news"
+        item={{ title: "Bilan du hackathon", eyebrow: "Activités", description: "Résumé" }}
       />,
     );
 
-    expect(screen.getByRole("heading", { level: 1, name: "Atelier prompting" })).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "Bilan du hackathon" })).toBeVisible();
     const trail = within(screen.getByRole("navigation", { name: "Fil d'Ariane" }));
-    expect(trail.getByRole("link", { name: "Événements" })).toHaveAttribute(
+    expect(trail.getByRole("link", { name: "Actualités" })).toHaveAttribute(
       "href",
-      "/fr/evenements",
+      "/fr/actualites",
     );
-    expect(screen.getByRole("link", { name: "Voir la rubrique Événements" })).toBeVisible();
+    expect(screen.getByRole("link", { name: "Voir la rubrique Actualités" })).toBeVisible();
     expect(screen.getByText(/La fiche complète/)).toBeVisible();
   });
 });

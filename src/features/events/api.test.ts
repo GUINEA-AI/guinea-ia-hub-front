@@ -2,7 +2,14 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiError } from "@/core/api/client";
 import { freezeToday, stubFetch } from "@/test/api";
 import { jsonResponse, makeEvent } from "@/test/factories";
-import { getEventBySlug, getPastEvents, getUpcomingEvents } from "./api";
+import {
+  getEventBySlug,
+  getEventCounts,
+  getEvents,
+  getPastEvents,
+  getRelatedEvents,
+  getUpcomingEvents,
+} from "./api";
 import type { Event } from "./schema";
 
 const state = vi.hoisted(() => ({ mockMode: true, events: [] as Event[] }));
@@ -73,9 +80,37 @@ describe("events api, données simulées", () => {
     expect(event).not.toHaveProperty("status");
   });
 
-  it("trouve un événement publié par son slug", async () => {
-    const slug = state.events[0].slug;
-    await expect(getEventBySlug(slug)).resolves.toMatchObject({ title: "Lointain" });
+  it("pagine une période et donne son total", async () => {
+    const page = await getEvents("upcoming", { page: 2, pageSize: 2 });
+
+    expect(titles(page.items)).toEqual(["Lointain"]);
+    expect(page).toMatchObject({ page: 2, pageSize: 2, total: 3 });
+  });
+
+  it("renvoie une page vide au-delà de la dernière", async () => {
+    await expect(getEvents("past", { page: 5 })).resolves.toMatchObject({ items: [], total: 2 });
+  });
+
+  it("compte les événements de chaque période", async () => {
+    await expect(getEventCounts()).resolves.toEqual({ upcoming: 3, past: 2 });
+  });
+
+  it("propose les prochains événements sans celui de la fiche", async () => {
+    const current = state.events[2].slug;
+
+    expect(titles(await getRelatedEvents(current, 2))).toEqual(["Proche", "Lointain"]);
+    expect(titles(await getRelatedEvents("autre", 2))).toEqual(["En cours", "Proche"]);
+  });
+
+  it("trouve un événement publié par son slug et indique s'il est passé", async () => {
+    await expect(getEventBySlug(state.events[0].slug)).resolves.toMatchObject({
+      title: "Lointain",
+      isPast: false,
+    });
+    await expect(getEventBySlug(state.events[1].slug)).resolves.toMatchObject({
+      title: "Ancien",
+      isPast: true,
+    });
   });
 
   it("renvoie null pour un slug inconnu ou un brouillon", async () => {
@@ -98,6 +133,24 @@ describe("events api, mode API", () => {
     expect(fetchMock.mock.calls[0][0]).toBe(
       "http://localhost:8000/api/v1/events?when=upcoming&page=1&pageSize=3",
     );
+  });
+
+  it("demande la page voulue d'une période", async () => {
+    const fetchMock = stubFetch();
+    fetchMock.mockResolvedValue(jsonResponse({ items: [], page: 2, pageSize: 10, total: 12 }));
+
+    await expect(getEvents("past", { page: 2 })).resolves.toMatchObject({ total: 12 });
+    expect(fetchMock.mock.calls[0][0]).toBe(
+      "http://localhost:8000/api/v1/events?when=past&page=2&pageSize=10",
+    );
+  });
+
+  it("calcule l'état de la fiche reçue", async () => {
+    freezeToday("2026-11-08T12:00:00Z");
+    const event = makeEvent({ startsAt: "2026-06-14T10:00:00Z", endsAt: "2026-06-14T13:00:00Z" });
+    stubFetch().mockResolvedValue(jsonResponse(event));
+
+    await expect(getEventBySlug(event.slug)).resolves.toEqual({ ...event, isPast: true });
   });
 
   it("lève une ApiError si la réponse est invalide", async () => {
