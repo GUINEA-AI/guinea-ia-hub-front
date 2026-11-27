@@ -41,7 +41,7 @@ export async function getEvents(
   "use cache";
   cacheLife("hours");
   cacheTag(CACHE_TAG);
-  if (isMockMode()) return mockEventPage(when, page, pageSize);
+  if (isMockMode("events")) return mockEventPage(when, page, pageSize);
   return apiGet(
     `/v1/events?when=${when}&page=${page}&pageSize=${pageSize}`,
     paginatedSchema(eventSummarySchema),
@@ -78,7 +78,7 @@ export async function getEventBySlug(slug: string): Promise<EventDetails | null>
   "use cache";
   cacheLife("hours");
   cacheTag(CACHE_TAG);
-  const event = isMockMode()
+  const event = isMockMode("events")
     ? (mockEvents.find((item) => item.slug === slug && item.status === "published") ?? null)
     : await apiGetOrNull(`/v1/events/${encodeURIComponent(slug)}`, eventSchema);
   return event && { ...event, isPast: isEventPast(event) };

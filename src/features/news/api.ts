@@ -18,7 +18,7 @@ export async function getLatestNews({ limit = 3 }: { limit?: number } = {}): Pro
   "use cache";
   cacheLife("hours");
   cacheTag(CACHE_TAG);
-  if (isMockMode()) {
+  if (isMockMode("news")) {
     const news = mockNews
       .filter((item) => item.status === "published")
       .map((item) => newsSummarySchema.parse(item))
@@ -37,7 +37,7 @@ export async function getNewsBySlug(slug: string): Promise<News | null> {
   "use cache";
   cacheLife("hours");
   cacheTag(CACHE_TAG);
-  if (isMockMode()) {
+  if (isMockMode("news")) {
     return mockNews.find((item) => item.slug === slug && item.status === "published") ?? null;
   }
   return apiGetOrNull(`/v1/news/${encodeURIComponent(slug)}`, newsSchema);

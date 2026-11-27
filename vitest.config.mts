@@ -13,7 +13,7 @@ export default defineConfig({
     env: {
       NEXT_PUBLIC_SITE_URL: "http://localhost:3000",
       NEXT_PUBLIC_API_URL: "http://localhost:8000/api",
-      USE_MOCKS: "true",
+      MOCK_MODULES: "*",
     },
     include: ["src/**/*.test.{ts,tsx}"],
     server: {
