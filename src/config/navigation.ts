@@ -7,17 +7,61 @@ export type NavItem = {
   module: ModuleId;
 };
 
-export const navItems: readonly NavItem[] = [
-  { href: "/", labelKey: "Nav.home", module: "home" },
-  { href: "/a-propos", labelKey: "Nav.about", module: "about" },
-  { href: "/evenements", labelKey: "Nav.events", module: "events" },
-  { href: "/actualites", labelKey: "Nav.news", module: "news" },
-  { href: "/projets", labelKey: "Nav.projects", module: "projects" },
-  { href: "/ressources", labelKey: "Nav.resources", module: "resources" },
-  { href: "/adhesion", labelKey: "Nav.membership", module: "membership" },
-  { href: "/contact", labelKey: "Nav.contact", module: "contact" },
+export type NavGroup = {
+  titleKey: `Footer.${keyof Messages["Footer"]}`;
+  items: readonly NavItem[];
+};
+
+const routes = {
+  home: { href: "/", labelKey: "Nav.home", module: "home" },
+  about: { href: "/a-propos", labelKey: "Nav.about", module: "about" },
+  events: { href: "/evenements", labelKey: "Nav.events", module: "events" },
+  news: { href: "/actualites", labelKey: "Nav.news", module: "news" },
+  projects: { href: "/projets", labelKey: "Nav.projects", module: "projects" },
+  resources: { href: "/ressources", labelKey: "Nav.resources", module: "resources" },
+  join: { href: "/rejoindre", labelKey: "Nav.join", module: "membership" },
+  contact: { href: "/contact", labelKey: "Nav.contact", module: "contact" },
+} as const satisfies Record<string, NavItem>;
+
+/** Navigation principale, dans l'ordre de la maquette. */
+export const mainNav: readonly NavItem[] = [
+  routes.home,
+  routes.about,
+  routes.events,
+  routes.projects,
+  routes.resources,
+  routes.news,
 ];
 
-export function getNavItems(items: readonly NavItem[] = navItems): NavItem[] {
+/** Bouton « Rejoindre » du header et du menu mobile. */
+export const joinItem: NavItem = routes.join;
+
+export const footerNav: readonly NavGroup[] = [
+  {
+    titleKey: "Footer.discover",
+    items: [routes.about, routes.events, routes.projects, routes.news],
+  },
+  {
+    titleKey: "Footer.participate",
+    items: [{ ...routes.join, labelKey: "Nav.joinCommunity" }, routes.resources],
+  },
+  {
+    titleKey: "Footer.contact",
+    items: [{ ...routes.contact, labelKey: "Nav.writeUs" }],
+  },
+];
+
+export function getNavItems(items: readonly NavItem[] = mainNav): NavItem[] {
   return items.filter((item) => isModuleEnabled(item.module));
+}
+
+/** Les groupes du footer, sans les liens des modules inactifs ni les groupes vides. */
+export function getFooterNav(groups: readonly NavGroup[] = footerNav): NavGroup[] {
+  return groups
+    .map((group) => ({ ...group, items: getNavItems(group.items) }))
+    .filter((group) => group.items.length > 0);
+}
+
+export function getJoinItem(item: NavItem = joinItem): NavItem | undefined {
+  return isModuleEnabled(item.module) ? item : undefined;
 }

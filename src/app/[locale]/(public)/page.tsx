@@ -1,19 +1,68 @@
-import Image from "next/image";
+import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
-import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { getTranslations } from "next-intl/server";
+import { Suspense } from "react";
+import { Container } from "@/components/common/container";
+import { CtaBand } from "@/components/common/cta-band";
+import { Section } from "@/components/common/section";
+import { getUpcomingEvents } from "@/features/events/api";
+import { EventListSkeleton, UpcomingEvents } from "@/features/events/components/upcoming-events";
+import { Hero } from "@/features/home/components/hero";
+import { NextEventLink, NextEventLinkSkeleton } from "@/features/home/components/next-event-link";
+import { Paths } from "@/features/home/components/paths";
+import { LatestNews, NewsGridSkeleton } from "@/features/news/components/latest-news";
+import { pageMetadata } from "@/lib/metadata";
+
+const LIST_SIZE = 3;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Metadata");
+  return pageMetadata({ description: t("description"), href: "/" });
+}
+
+async function NextEvent() {
+  const [event] = await getUpcomingEvents({ limit: 1 });
+  return <NextEventLink event={event} />;
+}
 
 export default function HomePage() {
   const t = useTranslations("Home");
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center gap-6 px-5 py-16">
-      <div className="flex items-center justify-between">
-        <Image src="/logo.svg" alt="" width={40} height={40} priority />
-        <ThemeToggle />
-      </div>
-      <p className="text-primary font-mono text-xs tracking-widest uppercase">{t("eyebrow")}</p>
-      <h1 className="text-4xl font-extrabold tracking-tight text-balance">{t("title")}</h1>
-      <p className="text-muted-foreground max-w-xl text-lg">{t("description")}</p>
-    </main>
+    <>
+      <Hero>
+        <Suspense fallback={<NextEventLinkSkeleton />}>
+          <NextEvent />
+        </Suspense>
+      </Hero>
+
+      <Section title={t("paths.title")}>
+        <Paths />
+      </Section>
+
+      <Section
+        alt
+        title={t("events.title")}
+        action={{ href: "/evenements", label: t("events.all") }}
+      >
+        <Suspense fallback={<EventListSkeleton count={LIST_SIZE} />}>
+          <UpcomingEvents limit={LIST_SIZE} />
+        </Suspense>
+      </Section>
+
+      <Section title={t("news.title")} action={{ href: "/actualites", label: t("news.all") }}>
+        <Suspense fallback={<NewsGridSkeleton count={LIST_SIZE} />}>
+          <LatestNews limit={LIST_SIZE} />
+        </Suspense>
+      </Section>
+
+      <Container className="py-16">
+        <CtaBand
+          title={t("cta.title")}
+          description={t("cta.description")}
+          actions={[{ href: "/rejoindre", label: t("cta.join") }]}
+        />
+      </Container>
+    </>
   );
 }

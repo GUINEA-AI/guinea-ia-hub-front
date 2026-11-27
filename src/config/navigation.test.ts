@@ -1,9 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { getPathname } from "@/i18n/navigation";
 import { isModuleEnabled, modules, type ModuleId } from "./modules";
-import { getNavItems, navItems } from "./navigation";
+import {
+  footerNav,
+  getFooterNav,
+  getJoinItem,
+  getNavItems,
+  joinItem,
+  mainNav,
+  type NavItem,
+} from "./navigation";
 
 const PHASE_1_MODULES = ["home", "about", "events", "news", "membership", "contact"];
+const projectsItem: NavItem = { href: "/projets", labelKey: "Nav.projects", module: "projects" };
 
 describe("isModuleEnabled", () => {
   it("active les modules de la Phase 1 et masque Projets et Ressources", () => {
@@ -13,17 +22,50 @@ describe("isModuleEnabled", () => {
 });
 
 describe("getNavItems", () => {
-  it("ne garde que les entrées des modules actifs", () => {
-    expect(getNavItems().map((item) => item.module)).toEqual(PHASE_1_MODULES);
+  it("garde Accueil, À propos, Événements et Actualités dans la navigation principale", () => {
+    expect(getNavItems().map((item) => item.labelKey)).toEqual([
+      "Nav.home",
+      "Nav.about",
+      "Nav.events",
+      "Nav.news",
+    ]);
   });
 
   it("renvoie une liste vide si aucun module n'est actif", () => {
-    expect(getNavItems(navItems.filter((item) => item.module === "projects"))).toEqual([]);
+    expect(getNavItems([projectsItem])).toEqual([]);
   });
 
   it("préfixe les liens avec /fr", () => {
-    const paths = getNavItems().map((item) => getPathname({ href: item.href, locale: "fr" }));
+    const paths = mainNav.map((item) => getPathname({ href: item.href, locale: "fr" }));
     expect(paths).toContain("/fr/evenements");
     expect(paths).toContain("/fr/a-propos");
+  });
+});
+
+describe("getFooterNav", () => {
+  it("retire les liens et les groupes des modules inactifs", () => {
+    const groups = getFooterNav([
+      ...footerNav,
+      { titleKey: "Footer.discover", items: [projectsItem] },
+    ]);
+
+    expect(groups).toHaveLength(footerNav.length);
+    expect(groups.flatMap((group) => group.items.map((item) => item.href))).toEqual([
+      "/a-propos",
+      "/evenements",
+      "/actualites",
+      "/rejoindre",
+      "/contact",
+    ]);
+  });
+});
+
+describe("getJoinItem", () => {
+  it("renvoie le lien d'adhésion si le module est actif", () => {
+    expect(getJoinItem()).toEqual(joinItem);
+  });
+
+  it("ne renvoie rien si le module est inactif", () => {
+    expect(getJoinItem(projectsItem)).toBeUndefined();
   });
 });

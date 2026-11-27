@@ -1,27 +1,213 @@
 {
   "Metadata": {
-    "title": "Guinea IA Hub",
+    "title": "Guinea AI Hub",
     "description": "La communauté guinéenne de l'intelligence artificielle : événements, actualités et adhésion."
   },
+  "Common": {
+    "breadcrumb": "Fil d'Ariane",
+    "skipToContent": "Aller au contenu",
+    "backHome": "Retour à l'accueil",
+    "loading": "Chargement…",
+    "newTab": "(nouvel onglet)"
+  },
+  "Channels": {
+    "linkedin": "LinkedIn",
+    "huggingface": "Hugging Face",
+    "zindi": "Zindi",
+    "facebook": "Facebook",
+    "whatsapp": "WhatsApp",
+    "youtube": "YouTube"
+  },
+  "ComingSoon": {
+    "title": "Bientôt disponible",
+    "description": "Cette rubrique est en préparation. Elle sera en ligne dans les prochaines semaines.",
+    "itemDescription": "La fiche complète sera en ligne dans les prochaines semaines.",
+    "backToSection": "Voir la rubrique {section}",
+    "sections": {
+      "events": {
+        "title": "Événements",
+        "description": "Le calendrier des rencontres organisées par Guinea AI."
+      },
+      "news": {
+        "title": "Actualités",
+        "description": "Ce qui se passe dans la communauté."
+      },
+      "join": {
+        "title": "Devenir membre",
+        "description": "L'adhésion est gratuite et ouverte à toute personne qui s'intéresse à l'IA en Guinée."
+      },
+      "contact": {
+        "title": "Contact",
+        "description": "Une question ou une idée ? Écrivez-nous."
+      }
+    }
+  },
+  "Errors": {
+    "notFoundTitle": "Page introuvable",
+    "notFoundDescription": "Cette page n'existe pas ou a été déplacée.",
+    "title": "Une erreur est survenue",
+    "description": "Le contenu n'a pas pu être chargé. Réessayez dans un instant.",
+    "retry": "Réessayer"
+  },
+  "Logo": {
+    "name": "Guinea AI",
+    "tagline": "Communauté guinéenne d'intelligence artificielle",
+    "homeLabel": "(accueil)"
+  },
   "Nav": {
+    "main": "Navigation principale",
+    "menu": "Menu",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
     "home": "Accueil",
     "about": "À propos",
     "events": "Événements",
     "news": "Actualités",
     "projects": "Projets",
     "resources": "Ressources",
-    "membership": "Adhésion",
-    "contact": "Contact"
+    "join": "Rejoindre",
+    "joinCommunity": "Devenir membre",
+    "contact": "Contact",
+    "writeUs": "Nous écrire"
+  },
+  "Footer": {
+    "about": "Nous apprenons l'IA ensemble et nous l'utilisons sur des projets concrets, en Guinée.",
+    "discover": "Découvrir",
+    "participate": "Participer",
+    "contact": "Contact",
+    "follow": "Nous suivre",
+    "copyright": "© {year} Guinea AI, Conakry (Guinée)"
+  },
+  "Events": {
+    "register": "S'inscrire",
+    "report": "Voir le compte rendu",
+    "schedule": "{days, plural, =1 {de {start} à {end}} other {# jours, dès {start}}}",
+    "empty": "Aucun événement à venir pour le moment.",
+    "formats": {
+      "onsite": "Présentiel",
+      "online": "En ligne",
+      "hybrid": "Hybride"
+    }
   },
   "Theme": {
-    "toggle": "Changer de thème",
-    "light": "Clair",
-    "dark": "Sombre",
-    "system": "Système"
+    "toggle": "Changer de thème"
+  },
+  "News": {
+    "empty": "Aucune actualité pour le moment."
+  },
+  "Values": {
+    "accessible": {
+      "title": "Accessible",
+      "description": "Expliquer l'IA sans jargon, pour que chacun puisse s'en servir."
+    },
+    "useful": {
+      "title": "Utile",
+      "description": "Partir d'un besoin réel, rencontré ici, avant de choisir un outil."
+    },
+    "ethical": {
+      "title": "Éthique",
+      "description": "Respecter les personnes et leurs données."
+    },
+    "responsible": {
+      "title": "Responsable",
+      "description": "Être honnête sur les limites et les risques des outils."
+    },
+    "performance": {
+      "title": "Performance",
+      "description": "Un projet compte s'il améliore vraiment le travail de quelqu'un."
+    }
+  },
+  "About": {
+    "metadata": {
+      "title": "À propos",
+      "description": "Qui est Guinea AI, ce que nous voulons faire et comment nous sommes organisés."
+    },
+    "header": {
+      "title": "Qui sommes-nous ?",
+      "description": "Guinea AI est une communauté de personnes qui s'intéressent à l'intelligence artificielle en Guinée, débutants comme spécialistes. Nous nous retrouvons pour apprendre et pour monter des projets."
+    },
+    "vision": {
+      "title": "Notre vision",
+      "text": "L'IA ne doit pas rester l'affaire de quelques spécialistes. En Guinée, n'importe qui devrait pouvoir la comprendre et s'en servir dans son travail."
+    },
+    "mission": {
+      "title": "Notre mission",
+      "text": "Former les gens aux outils d'IA et aider ceux qui ont un projet à le mener jusqu'au bout. Pour y arriver, nous mettons en contact étudiants, entreprises et universités."
+    },
+    "values": {
+      "title": "Nos valeurs"
+    },
+    "goals": {
+      "title": "Nos objectifs",
+      "items": {
+        "train": "Former le plus de monde possible aux outils d'IA",
+        "projects": "Accompagner des projets qui répondent à des besoins locaux",
+        "regions": "Ouvrir des antennes hors de Conakry",
+        "languages": "Produire des ressources en langues nationales"
+      }
+    },
+    "activities": {
+      "title": "Nos activités",
+      "items": {
+        "workshops": "Ateliers et formations, en salle ou en ligne",
+        "hackathons": "Hackathons et appels à projets",
+        "support": "Aide technique aux porteurs de projets",
+        "outreach": "Articles et séances de sensibilisation"
+      }
+    },
+    "team": {
+      "title": "Notre organisation"
+    },
+    "cta": {
+      "title": "Vous voulez travailler avec nous ?",
+      "description": "Entreprises, écoles, associations : écrivez-nous si vous avez une idée de partenariat.",
+      "contact": "Nous écrire",
+      "join": "Devenir membre"
+    }
   },
   "Home": {
-    "eyebrow": "Bientôt en ligne",
-    "title": "Guinea IA Hub",
-    "description": "La plateforme de la communauté guinéenne de l'intelligence artificielle arrive bientôt."
+    "hero": {
+      "title": "Apprendre l'intelligence artificielle ensemble, en Guinée.",
+      "lead": "Guinea AI est ouverte à tous, que vous débutiez ou que vous codiez déjà. Nous organisons des ateliers et des rencontres, et nous aidons ceux qui ont un projet à le faire avancer.",
+      "discover": "Qui sommes-nous ?",
+      "agenda": "Voir l'agenda"
+    },
+    "nextEvent": {
+      "label": "Prochain rendez-vous"
+    },
+    "map": {
+      "label": "Carte de la Guinée. Guinea AI est présente à {places}."
+    },
+    "paths": {
+      "title": "Par où commencer ?",
+      "discover": {
+        "title": "Découvrir",
+        "description": "Qui nous sommes et ce que nous faisons.",
+        "cta": "Lire la présentation"
+      },
+      "learn": {
+        "title": "Apprendre",
+        "description": "Des ateliers pour débuter, d'autres pour aller plus loin.",
+        "cta": "Voir les prochains ateliers"
+      },
+      "participate": {
+        "title": "Participer",
+        "description": "L'adhésion est gratuite. Ensuite, venez aux événements ou proposez un projet.",
+        "cta": "Devenir membre"
+      }
+    },
+    "events": {
+      "title": "Événements à venir",
+      "all": "Tous les événements"
+    },
+    "news": {
+      "title": "Dernières actualités",
+      "all": "Toutes les actualités"
+    },
+    "cta": {
+      "title": "Envie de nous rejoindre ?",
+      "description": "C'est gratuit. Vous recevrez les dates des prochains ateliers et les appels à projets.",
+      "join": "Devenir membre"
+    }
   }
 }

@@ -28,7 +28,18 @@ jobs:
           name: coverage
           path: coverage/lcov.info
       - run: npm run dup
-      - run: npx playwright install --with-deps chromium
+      - name: Version de Playwright
+        id: playwright
+        run: echo "version=$(npx playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: playwright-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      # Sans --with-deps : les bibliothèques système de Chromium sont déjà sur ubuntu-latest, et apt
+      # dépend de miroirs Ubuntu parfois injoignables depuis le runner (échec du 11 novembre).
+      - if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install chromium
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v4
         if: failure()

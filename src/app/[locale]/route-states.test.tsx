@@ -1,0 +1,43 @@
+import { screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { renderWithProviders } from "@/test/render";
+import PublicError from "./(public)/error";
+import Loading from "./(public)/loading";
+import NotFound from "./not-found";
+
+describe("Loading", () => {
+  it("annonce le chargement et masque les squelettes", () => {
+    const { container } = renderWithProviders(<Loading />);
+
+    expect(screen.getByRole("status")).toHaveTextContent("Chargement…");
+    expect(container.querySelectorAll("[aria-hidden=true] [data-slot=skeleton]")).toHaveLength(6);
+  });
+});
+
+describe("PublicError", () => {
+  it("journalise l'erreur et propose de réessayer", async () => {
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const retry = vi.fn();
+    const error = new Error("API injoignable");
+    renderWithProviders(<PublicError error={error} retry={retry} />);
+
+    expect(screen.getByText("Une erreur est survenue")).toBeVisible();
+    expect(consoleError).toHaveBeenCalledWith(error);
+
+    await userEvent.click(screen.getByRole("button", { name: "Réessayer" }));
+    expect(retry).toHaveBeenCalledOnce();
+    consoleError.mockRestore();
+  });
+});
+
+describe("NotFound", () => {
+  it("garde l'habillage du site et renvoie vers l'accueil", () => {
+    renderWithProviders(<NotFound />);
+
+    expect(screen.getByRole("banner")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Page introuvable" })).toBeVisible();
+    expect(screen.getByRole("link", { name: "Retour à l'accueil" })).toHaveAttribute("href", "/fr");
+    expect(screen.getByRole("contentinfo")).toBeInTheDocument();
+  });
+});
