@@ -1,0 +1,7 @@
+{
+  "threshold": 1,
+  "path": ["src"],
+  "ignore": ["src/components/ui/**", "**/mock.ts", "**/*.d.ts"],
+  "reporters": ["console"],
+  "minTokens": 50
+}
