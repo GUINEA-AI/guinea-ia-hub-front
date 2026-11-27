@@ -53,4 +53,13 @@ describe("dates", () => {
       end: "18h00",
     });
   });
+
+  it("sans date de fin, donne une journée et l'heure de début seule", () => {
+    expect(formatDateRange("2026-12-05T09:30:00Z", null)).toBe("5 décembre 2026");
+    expect(scheduleValues("2026-12-05T09:30:00Z", null)).toEqual({
+      days: 0,
+      start: "09h30",
+      end: "",
+    });
+  });
 });

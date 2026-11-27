@@ -4,8 +4,8 @@ import { GeneratedCover } from "@/components/common/generated-cover";
 import { PageHeader } from "@/components/common/page-header";
 import { PageSkeleton } from "@/components/layout/page-skeleton";
 import { Skeleton } from "@/components/ui/skeleton";
-import type { EventDetails } from "../api";
 import { eventCover } from "../cover";
+import type { Event, Speaker } from "../schema";
 import { EventDescription } from "./event-description";
 import { EventInfoPanel } from "./event-info-panel";
 import { EventJsonLd } from "./event-json-ld";
@@ -25,8 +25,13 @@ function DetailBlock({ title, children }: Readonly<{ title: string; children: Re
   );
 }
 
+/** « Awa Camara, Guinea IA », ou le nom seul sans fonction. */
+export function speakerLabel({ name, role }: Speaker): string {
+  return role ? `${name}, ${role}` : name;
+}
+
 /** Fiche d'un événement. */
-export function EventDetailsView({ event }: Readonly<{ event: EventDetails }>) {
+export function EventDetailsView({ event }: Readonly<{ event: Event }>) {
   const t = useTranslations("Events");
 
   return (
@@ -48,14 +53,16 @@ export function EventDetailsView({ event }: Readonly<{ event: EventDetails }>) {
             {...eventCover(event.slug)}
             className="aspect-[21/9] overflow-hidden rounded-[14px]"
           />
-          <DetailBlock title={t("details.presentation")}>
-            <EventDescription text={event.description} />
-          </DetailBlock>
+          {event.description && (
+            <DetailBlock title={t("details.presentation")}>
+              <EventDescription html={event.description} />
+            </DetailBlock>
+          )}
           {event.speakers.length > 0 && (
             <DetailBlock title={t("details.speakers")}>
               <ul className="list-disc pl-[18px] leading-[1.9]">
                 {event.speakers.map((speaker) => (
-                  <li key={speaker}>{speaker}</li>
+                  <li key={speaker.name}>{speakerLabel(speaker)}</li>
                 ))}
               </ul>
             </DetailBlock>

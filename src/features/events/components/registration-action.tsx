@@ -2,21 +2,29 @@ import { ExternalLinkIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { buttonLinkVariants } from "@/components/common/button-link";
 import { cn } from "@/lib/utils";
+import type { Event } from "../schema";
 
-type RegistrationActionProps = { isPast: boolean; registrationUrl: string | null };
+type RegistrationActionProps = {
+  event: Pick<Event, "isPast" | "canRegister" | "registrationMode" | "registrationUrl">;
+};
 
-// En Phase 1, l'inscription se fait sur le formulaire de l'organisateur (registrationUrl).
-// Sans lien, un texte plutôt qu'un bouton désactivé, mal annoncé par les lecteurs d'écran.
-export function RegistrationAction({ isPast, registrationUrl }: Readonly<RegistrationActionProps>) {
+// Le backend décide si l'on peut s'inscrire (`canRegister`) et comment (`registrationMode`).
+// Lien externe : le formulaire de l'organisateur. Formulaire interne : il arrive avec le module
+// d'inscription, d'ici là un texte. Sans bouton actif, un texte plutôt qu'un bouton désactivé,
+// mal annoncé par les lecteurs d'écran.
+export function RegistrationAction({ event }: Readonly<RegistrationActionProps>) {
   const t = useTranslations();
 
-  if (isPast) return <p className="font-semibold">{t("Events.registration.ended")}</p>;
-  if (!registrationUrl) {
+  if (event.isPast) return <p className="font-semibold">{t("Events.registration.ended")}</p>;
+  if (event.registrationMode === "none") {
+    return <p className="text-muted-foreground">{t("Events.registration.none")}</p>;
+  }
+  if (!event.canRegister || event.registrationMode !== "external" || !event.registrationUrl) {
     return <p className="text-muted-foreground">{t("Events.registration.soon")}</p>;
   }
   return (
     <a
-      href={registrationUrl}
+      href={event.registrationUrl}
       target="_blank"
       rel="noopener noreferrer"
       className={cn(buttonLinkVariants({ variant: "primary" }), "w-full")}

@@ -89,7 +89,7 @@
       "past": "Passés ({count})"
     },
     "register": "S'inscrire",
-    "schedule": "{days, plural, =1 {de {start} à {end}} other {# jours, dès {start}}}",
+    "schedule": "{days, plural, =0 {à {start}} =1 {de {start} à {end}} other {# jours, dès {start}}}",
     "empty": "Aucun événement à venir pour le moment.",
     "emptyPast": "Aucun événement passé pour le moment.",
     "seePast": "Voir les événements passés",
@@ -105,6 +105,7 @@
     },
     "registration": {
       "soon": "Les inscriptions ne sont pas encore ouvertes.",
+      "none": "Aucune inscription n'est demandée pour cet événement.",
       "ended": "Cet événement a déjà eu lieu."
     },
     "related": "Prochains rendez-vous",

@@ -21,6 +21,26 @@ describe("eventJsonLd", () => {
     });
   });
 
+  it("omet ce que l'API laisse vide, et ajoute l'image quand elle existe", () => {
+    const json = eventJsonLd(
+      makeEvent({ summary: null, endsAt: null, coverImageUrl: "https://x.gn/a.webp" }),
+      URL_FICHE,
+    );
+
+    expect(JSON.parse(JSON.stringify(json))).not.toHaveProperty("description");
+    expect(JSON.parse(JSON.stringify(json))).not.toHaveProperty("endDate");
+    expect(json.image).toBe("https://x.gn/a.webp");
+  });
+
+  it("sans lieu connu, n'indique un lieu que pour l'accès en ligne", () => {
+    expect(
+      eventJsonLd(makeEvent({ format: "onsite", location: null }), URL_FICHE).location,
+    ).toBeUndefined();
+    expect(
+      eventJsonLd(makeEvent({ format: "hybrid", location: null }), URL_FICHE).location,
+    ).toEqual({ "@type": "VirtualLocation", url: URL_FICHE });
+  });
+
   it("décrit un lieu virtuel en ligne, et les deux en hybride", () => {
     const online = eventJsonLd(makeEvent({ format: "online" }), URL_FICHE);
     const hybrid = eventJsonLd(makeEvent({ format: "hybrid" }), URL_FICHE);

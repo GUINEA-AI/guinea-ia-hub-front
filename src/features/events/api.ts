@@ -2,8 +2,8 @@ import { cacheLife, cacheTag } from "next/cache";
 import { apiGet, apiGetOrNull } from "@/core/api/client";
 import { paginate } from "@/core/api/paginate";
 import { isMockMode } from "@/core/api/source";
-import { paginatedSchema, type Paginated } from "@/core/api/types";
-import { mockEvents } from "./mock";
+import { pageQuery, paginatedSchema, type Paginated } from "@/core/api/types";
+import { mockEvents, type MockEvent } from "./mock";
 import { isEventPast, type EventPeriod } from "./period";
 import { eventSchema, eventSummarySchema, type Event, type EventSummary } from "./schema";
 
@@ -13,17 +13,21 @@ const DEFAULT_LIMIT = 10;
 type ListOptions = { limit?: number };
 type PageOptions = { page?: number; pageSize?: number };
 
-/** Fiche complète, avec l'état calculé au moment de la mise en cache. */
-export type EventDetails = Event & { isPast: boolean };
+// Données simulées : ce que l'API enverrait, avec les champs qu'elle calcule.
+function toPayload(event: MockEvent, now: number) {
+  const isPast = isEventPast(event, now);
+  return { ...event, isPast, canRegister: !isPast && event.registrationMode !== "Aucune" };
+}
+
+const publishedMocks = (now: number) =>
+  mockEvents.filter((event) => event.status === "published").map((event) => toPayload(event, now));
 
 const byStartDate = (a: EventSummary, b: EventSummary) =>
   Date.parse(a.startsAt) - Date.parse(b.startsAt);
 
 function mockEventPage(when: EventPeriod, page: number, pageSize: number) {
-  const now = Date.now();
-  const events = mockEvents
-    .filter((event) => event.status === "published")
-    .filter((event) => isEventPast(event, now) === (when === "past"))
+  const events = publishedMocks(Date.now())
+    .filter((event) => event.isPast === (when === "past"))
     .map((event) => eventSummarySchema.parse(event))
     .sort(byStartDate);
   if (when === "past") events.reverse();
@@ -43,7 +47,7 @@ export async function getEvents(
   cacheTag(CACHE_TAG);
   if (isMockMode("events")) return mockEventPage(when, page, pageSize);
   return apiGet(
-    `/v1/events?when=${when}&page=${page}&pageSize=${pageSize}`,
+    `/v1/events?when=${when}&${pageQuery(page, pageSize)}`,
     paginatedSchema(eventSummarySchema),
   );
 }
@@ -74,12 +78,13 @@ export async function getRelatedEvents(slug: string, limit: number) {
 }
 
 /** Fiche d'un événement publié, ou `null` si le slug est inconnu. */
-export async function getEventBySlug(slug: string): Promise<EventDetails | null> {
+export async function getEventBySlug(slug: string): Promise<Event | null> {
   "use cache";
   cacheLife("hours");
   cacheTag(CACHE_TAG);
-  const event = isMockMode("events")
-    ? (mockEvents.find((item) => item.slug === slug && item.status === "published") ?? null)
-    : await apiGetOrNull(`/v1/events/${encodeURIComponent(slug)}`, eventSchema);
-  return event && { ...event, isPast: isEventPast(event) };
+  if (isMockMode("events")) {
+    const event = publishedMocks(Date.now()).find((item) => item.slug === slug);
+    return event ? eventSchema.parse(event) : null;
+  }
+  return apiGetOrNull(`/v1/events/${encodeURIComponent(slug)}`, eventSchema);
 }

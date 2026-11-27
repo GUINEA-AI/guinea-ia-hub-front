@@ -2,7 +2,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { apiGet, apiGetOrNull } from "@/core/api/client";
 import { paginate } from "@/core/api/paginate";
 import { isMockMode } from "@/core/api/source";
-import { paginatedSchema } from "@/core/api/types";
+import { pageQuery, paginatedSchema } from "@/core/api/types";
 import { mockNews } from "./mock";
 import { newsSchema, newsSummarySchema, type News, type NewsSummary } from "./schema";
 
@@ -25,10 +25,7 @@ export async function getLatestNews({ limit = 3 }: { limit?: number } = {}): Pro
       .sort(byMostRecent);
     return paginate(news, 1, limit).items;
   }
-  const page = await apiGet(
-    `/v1/news?page=1&pageSize=${limit}`,
-    paginatedSchema(newsSummarySchema),
-  );
+  const page = await apiGet(`/v1/news?${pageQuery(1, limit)}`, paginatedSchema(newsSummarySchema));
   return page.items;
 }
 

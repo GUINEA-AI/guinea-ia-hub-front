@@ -1,22 +1,14 @@
-// Le format riche de `description` (Markdown ou HTML assaini) n'est pas encore tranché avec le backend.
-// En attendant, texte brut : une ligne vide sépare deux paragraphes.
+// Présentation de l'événement : HTML déjà nettoyé par le backend (nh3, liste blanche de balises),
+// affiché tel quel. Styles des balises courantes de l'éditeur riche du back-office.
 // Le composant passera dans components/common/ en S5, avec l'article d'actualité (règle n° 3).
-const PARAGRAPH_BREAK = /\n[\t ]*\n/;
+const RICH_TEXT = [
+  "flex flex-col gap-4",
+  "[&_a]:text-primary [&_a]:underline [&_a]:underline-offset-2",
+  "[&_strong]:text-foreground [&_strong]:font-semibold",
+  "[&_ul]:list-disc [&_ul]:pl-[18px] [&_ol]:list-decimal [&_ol]:pl-[18px] [&_li]:leading-[1.9]",
+  "[&_h3]:text-foreground [&_h3]:font-bold",
+].join(" ");
 
-export function toParagraphs(text: string): string[] {
-  return text
-    .replaceAll("\r\n", "\n")
-    .split(PARAGRAPH_BREAK)
-    .map((paragraph) => paragraph.trim())
-    .filter(Boolean);
-}
-
-export function EventDescription({ text }: Readonly<{ text: string }>) {
-  return (
-    <div className="flex flex-col gap-4">
-      {toParagraphs(text).map((paragraph, index) => (
-        <p key={`paragraph-${index}`}>{paragraph}</p>
-      ))}
-    </div>
-  );
+export function EventDescription({ html }: Readonly<{ html: string }>) {
+  return <div className={RICH_TEXT} dangerouslySetInnerHTML={{ __html: html }} />;
 }

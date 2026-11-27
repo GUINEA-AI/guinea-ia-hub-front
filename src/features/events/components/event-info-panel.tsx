@@ -2,10 +2,10 @@ import { useTranslations } from "next-intl";
 import { useId } from "react";
 import { formatDateRange, scheduleValues } from "@/lib/dates";
 import { cn } from "@/lib/utils";
-import type { EventDetails } from "../api";
+import type { Event } from "../schema";
 import { RegistrationAction } from "./registration-action";
 
-type EventInfoPanelProps = { event: EventDetails; className?: string };
+type EventInfoPanelProps = { event: Event; className?: string };
 
 // « En pratique » : date, horaire, lieu, format et inscription. Pas d'encadré, comme ailleurs
 // sur le site : un filet vert en tête, comme les parcours de l'accueil, puis un filet par ligne.
@@ -21,7 +21,7 @@ export function EventInfoPanel({ event, className }: Readonly<EventInfoPanelProp
       label: t("details.schedule"),
       value: t("schedule", scheduleValues(event.startsAt, event.endsAt)),
     },
-    { label: t("details.location"), value: event.location },
+    ...(event.location ? [{ label: t("details.location"), value: event.location }] : []),
     { label: t("details.format"), value: t(`formats.${event.format}`) },
   ];
 
@@ -42,7 +42,7 @@ export function EventInfoPanel({ event, className }: Readonly<EventInfoPanelProp
         ))}
       </dl>
       <div className="border-t pt-5">
-        <RegistrationAction isPast={event.isPast} registrationUrl={event.registrationUrl} />
+        <RegistrationAction event={event} />
       </div>
     </section>
   );
