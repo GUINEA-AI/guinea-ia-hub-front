@@ -17,4 +17,10 @@ export async function gotoHydrated(page: Page, path: string) {
 export const PUBLIC_PAGES = [
   { path: "/fr", title: "Apprendre l'intelligence artificielle ensemble, en Guinée." },
   { path: "/fr/a-propos", title: "Qui sommes-nous ?" },
+  { path: "/fr/evenements", title: "Événements" },
+  { path: "/fr/evenements?periode=passes", title: "Événements" },
+  {
+    path: "/fr/evenements/atelier-prompting",
+    title: "Bien formuler ses demandes à un assistant IA",
+  },
 ] as const;

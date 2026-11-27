@@ -7,9 +7,8 @@ import { EmptyState } from "@/components/common/empty-state";
 import { PageHeader } from "@/components/common/page-header";
 import { pageMetadata } from "@/lib/metadata";
 
-// Rubriques livrées plus tard : événements (S3), actualités (S5), adhésion et contact (S6).
+// Rubriques livrées plus tard : actualités (S5), adhésion et contact (S6).
 const SECTIONS = {
-  events: "/evenements",
   news: "/actualites",
   join: "/rejoindre",
   contact: "/contact",

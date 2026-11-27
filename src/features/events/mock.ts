@@ -1,7 +1,8 @@
 import type { Event } from "./schema";
 
 // Événements de la maquette (lignes 424 à 443), textes réécrits. Les dates sont décalées pour que
-// l'agenda de la démo J1 (novembre 2026) contienne des événements à venir.
+// l'agenda de la démo J1 (novembre 2026) contienne des événements à venir. Les liens d'inscription
+// sont fictifs (example.com) : ils montrent l'état « inscriptions ouvertes » de la fiche.
 export const mockEvents: Event[] = [
   {
     id: "evt-atelier-prompting",
@@ -9,7 +10,7 @@ export const mockEvents: Event[] = [
     title: "Bien formuler ses demandes à un assistant IA",
     summary: "Un atelier pratique pour obtenir des réponses utiles d'un assistant IA au travail.",
     description:
-      "Venez avec vos propres cas, un courrier à rédiger ou un rapport à résumer. Nous verrons ensemble comment formuler la demande pour obtenir un résultat exploitable.",
+      "Venez avec vos propres cas, un courrier à rédiger ou un rapport à résumer. Nous verrons ensemble comment formuler la demande pour obtenir un résultat exploitable.\n\nLa seconde partie de l'atelier porte sur la vérification : relire une réponse, repérer une erreur et savoir quand ne pas utiliser l'outil.",
     startsAt: "2026-12-05T09:30:00Z",
     endsAt: "2026-12-05T13:00:00Z",
     location: "Conakry, Kaloum",
@@ -17,7 +18,7 @@ export const mockEvents: Event[] = [
     category: "Atelier",
     speakers: ["Responsable Formation, Guinea AI", "Consultante en transformation numérique"],
     organizer: "Guinea AI, Pôle Formation",
-    registrationUrl: null,
+    registrationUrl: "https://example.com/inscriptions/atelier-prompting",
     cover: null,
     status: "published",
   },
@@ -53,7 +54,7 @@ export const mockEvents: Event[] = [
     category: "Hackathon",
     speakers: ["Mentors data et développement", "Experts du secteur agricole"],
     organizer: "Guinea AI et partenaires",
-    registrationUrl: null,
+    registrationUrl: "https://example.com/inscriptions/hackathon-agri",
     cover: null,
     status: "published",
   },
@@ -67,7 +68,7 @@ export const mockEvents: Event[] = [
     startsAt: "2027-02-13T15:00:00Z",
     endsAt: "2027-02-13T18:00:00Z",
     location: "Kindia",
-    format: "onsite",
+    format: "hybrid",
     category: "Meetup",
     speakers: ["Membres de la communauté Guinea AI"],
     organizer: "Guinea AI, antenne de Kindia",

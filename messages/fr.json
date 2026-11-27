@@ -8,7 +8,13 @@
     "skipToContent": "Aller au contenu",
     "backHome": "Retour à l'accueil",
     "loading": "Chargement…",
-    "newTab": "(nouvel onglet)"
+    "newTab": "(nouvel onglet)",
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Page précédente",
+      "next": "Page suivante",
+      "status": "Page {page} sur {total}"
+    }
   },
   "Channels": {
     "linkedin": "LinkedIn",
@@ -24,10 +30,6 @@
     "itemDescription": "La fiche complète sera en ligne dans les prochaines semaines.",
     "backToSection": "Voir la rubrique {section}",
     "sections": {
-      "events": {
-        "title": "Événements",
-        "description": "Le calendrier des rencontres organisées par Guinea AI."
-      },
       "news": {
         "title": "Actualités",
         "description": "Ce qui se passe dans la communauté."
@@ -79,10 +81,34 @@
     "copyright": "© {year} Guinea AI, Conakry (Guinée)"
   },
   "Events": {
+    "title": "Événements",
+    "description": "Nos ateliers, webinaires et rencontres. Inscrivez-vous aux prochains, ou revoyez ceux qui ont déjà eu lieu.",
+    "periods": {
+      "label": "Période",
+      "upcoming": "À venir ({count})",
+      "past": "Passés ({count})"
+    },
     "register": "S'inscrire",
-    "report": "Voir le compte rendu",
     "schedule": "{days, plural, =1 {de {start} à {end}} other {# jours, dès {start}}}",
     "empty": "Aucun événement à venir pour le moment.",
+    "emptyPast": "Aucun événement passé pour le moment.",
+    "seePast": "Voir les événements passés",
+    "details": {
+      "practical": "En pratique",
+      "date": "Date",
+      "schedule": "Horaire",
+      "location": "Lieu",
+      "format": "Format",
+      "presentation": "Présentation",
+      "speakers": "Intervenants",
+      "organizer": "Organisateur"
+    },
+    "registration": {
+      "soon": "Les inscriptions ne sont pas encore ouvertes.",
+      "ended": "Cet événement a déjà eu lieu."
+    },
+    "related": "Prochains rendez-vous",
+    "all": "Tous les événements",
     "formats": {
       "onsite": "Présentiel",
       "online": "En ligne",

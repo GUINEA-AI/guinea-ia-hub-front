@@ -21,6 +21,11 @@ export function formatDate(iso: string): string {
   return longDate.format(new Date(iso));
 }
 
+/** « 5 décembre 2026 » sur une journée, « 23–24 janvier 2027 » sur plusieurs. */
+export function formatDateRange(startIso: string, endIso: string): string {
+  return longDate.formatRange(new Date(startIso), new Date(endIso));
+}
+
 /** « 09h30 » */
 export function formatTime(iso: string): string {
   return time.format(new Date(iso)).replace(":", "h");

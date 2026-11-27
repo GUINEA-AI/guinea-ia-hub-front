@@ -4,8 +4,11 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 const CARDS = ["first", "second", "third"] as const;
 
-/** Squelette d'une page : en-tête puis trois blocs. Sert à loading.tsx et aux fiches en Suspense. */
-export function PageSkeleton() {
+/**
+ * Squelette d'une page : en-tête puis trois blocs. Sert à loading.tsx et aux fiches en Suspense.
+ * `children` remplace les trois blocs par la forme propre à une fiche.
+ */
+export function PageSkeleton({ children }: Readonly<{ children?: React.ReactNode }>) {
   const t = useTranslations("Common");
 
   return (
@@ -18,11 +21,13 @@ export function PageSkeleton() {
           <Skeleton className="mt-4 h-5 w-1/2" />
         </Container>
       </div>
-      <Container aria-hidden className="grid gap-5 py-16 md:grid-cols-3">
-        {CARDS.map((card) => (
-          <Skeleton key={card} className="h-48 rounded-lg" />
-        ))}
-      </Container>
+      {children ?? (
+        <Container aria-hidden className="grid gap-5 py-16 md:grid-cols-3">
+          {CARDS.map((card) => (
+            <Skeleton key={card} className="h-48 rounded-lg" />
+          ))}
+        </Container>
+      )}
     </div>
   );
 }

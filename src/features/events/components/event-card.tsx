@@ -4,11 +4,9 @@ import { GeneratedCover } from "@/components/common/generated-cover";
 import { ToneBadge } from "@/components/common/tone-badge";
 import { Link } from "@/i18n/navigation";
 import { formatDate, scheduleValues } from "@/lib/dates";
-import { hashString } from "@/lib/hash";
 import { cn } from "@/lib/utils";
+import { eventCover } from "../cover";
 import type { EventSummary } from "../schema";
-
-const COVER_VARIANTS = 7;
 
 type EventCardProps = {
   event: EventSummary;
@@ -20,7 +18,6 @@ type EventCardProps = {
 // Couverture toujours générée, comme pour les actualités, tant que l'hôte des médias n'est pas connu.
 export function EventCard({ event, reversed = false }: Readonly<EventCardProps>) {
   const t = useTranslations("Events");
-  const hash = hashString(event.slug);
   const schedule = t("schedule", scheduleValues(event.startsAt, event.endsAt));
 
   return (
@@ -34,8 +31,7 @@ export function EventCard({ event, reversed = false }: Readonly<EventCardProps>)
       )}
     >
       <GeneratedCover
-        hue={hash % 360}
-        seed={(hash % COVER_VARIANTS) + 1}
+        {...eventCover(event.slug)}
         label={event.category}
         className={cn("sm:aspect-auto", reversed && "sm:order-last")}
       />

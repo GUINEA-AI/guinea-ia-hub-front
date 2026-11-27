@@ -3,6 +3,7 @@ import {
   countCalendarDays,
   formatDate,
   formatDateParts,
+  formatDateRange,
   formatTime,
   scheduleValues,
 } from "./dates";
@@ -10,6 +11,20 @@ import {
 describe("dates", () => {
   it("formate une date longue en français", () => {
     expect(formatDate("2026-12-05T09:30:00Z")).toBe("5 décembre 2026");
+  });
+
+  it("formate une période sans répéter le mois ni l'année en commun", () => {
+    expect(formatDateRange("2026-12-05T09:30:00Z", "2026-12-05T13:00:00Z")).toBe("5 décembre 2026");
+    expect(formatDateRange("2027-01-23T08:00:00Z", "2027-01-24T18:00:00Z")).toBe(
+      "23–24 janvier 2027",
+    );
+    // Intl entoure le tiret d'espaces fines (U+2009).
+    expect(formatDateRange("2026-11-30T08:00:00Z", "2026-12-02T18:00:00Z")).toBe(
+      "30 novembre – 2 décembre 2026",
+    );
+    expect(formatDateRange("2026-12-31T08:00:00Z", "2027-01-02T18:00:00Z")).toBe(
+      "31 décembre 2026 – 2 janvier 2027",
+    );
   });
 
   it("formate l'heure à la française, à l'heure de Conakry", () => {
