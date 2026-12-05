@@ -14,6 +14,7 @@ export default defineConfig({
       NEXT_PUBLIC_SITE_URL: "http://localhost:3000",
       NEXT_PUBLIC_API_URL: "http://localhost:8000/api",
       MOCK_MODULES: "*",
+      TRUSTED_PROXY_COUNT: "1",
     },
     include: ["src/**/*.test.{ts,tsx}"],
     server: {

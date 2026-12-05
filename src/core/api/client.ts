@@ -1,13 +1,24 @@
-import type { z } from "zod";
+import { z } from "zod";
 import { env } from "@/lib/env";
+
+/** Messages d'erreur par champ, `{ startsAt: "La fin doit être postérieure au début." }`. */
+export type FieldErrors = Record<string, string>;
+
+type ApiErrorOptions = ErrorOptions & { code?: string; fieldErrors?: FieldErrors };
 
 export class ApiError extends Error {
   readonly status?: number;
+  /** Code stable du backend (`authentification_requise`, `conflit`…), quand il en envoie un. */
+  readonly code?: string;
+  readonly fieldErrors: FieldErrors;
 
-  constructor(message: string, status?: number, options?: ErrorOptions) {
-    super(message, options);
+  constructor(message: string, status?: number, options: ApiErrorOptions = {}) {
+    const { code, fieldErrors = {}, ...errorOptions } = options;
+    super(message, errorOptions);
     this.name = "ApiError";
     this.status = status;
+    this.code = code;
+    this.fieldErrors = fieldErrors;
   }
 }
 
@@ -41,6 +52,97 @@ export async function apiGet<T extends z.ZodType>(path: string, schema: T): Prom
   const result = schema.safeParse(body);
   if (!result.success) {
     throw new ApiError(`GET ${path} : réponse invalide`, response.status, { cause: result.error });
+  }
+  return result.data;
+}
+
+// Enveloppe d'erreur du backend : { error: { code, message, details } }. Les règles métier mettent
+// leurs champs dans `details.fields`, la validation Pydantic dans `details.errors`.
+const errorEnvelopeSchema = z.object({
+  error: z.object({
+    code: z.string(),
+    message: z.string(),
+    details: z
+      .object({
+        fields: z.record(z.string(), z.string()).optional(),
+        errors: z
+          .array(z.object({ field: z.string().nullable().optional(), msg: z.string() }))
+          .optional(),
+      })
+      .optional(),
+  }),
+});
+
+function fieldErrorsOf(details: z.infer<typeof errorEnvelopeSchema>["error"]["details"]) {
+  const fieldErrors: FieldErrors = { ...details?.fields };
+  for (const { field, msg } of details?.errors ?? []) {
+    if (field && !(field in fieldErrors)) fieldErrors[field] = msg;
+  }
+  return fieldErrors;
+}
+
+async function errorFromResponse(label: string, response: Response): Promise<ApiError> {
+  const body: unknown = await response.json().catch(() => null);
+  const envelope = errorEnvelopeSchema.safeParse(body);
+  if (!envelope.success) return new ApiError(`${label} : HTTP ${response.status}`, response.status);
+  const { code, message, details } = envelope.data.error;
+  return new ApiError(message, response.status, { code, fieldErrors: fieldErrorsOf(details) });
+}
+
+export type HttpMethod = "GET" | "POST" | "PATCH" | "DELETE";
+
+type RequestOptions = {
+  body?: unknown;
+  /** Jeton d'accès du back-office, envoyé en `Authorization: Bearer`. */
+  token?: string;
+  /** IP du visiteur : le backend s'en sert pour ses quotas et son journal d'audit. */
+  clientIp?: string;
+};
+
+/**
+ * Appel non mis en cache, pour le back-office. Une erreur HTTP devient une ApiError qui porte le
+ * message et le code du backend, et les erreurs par champ. Sans `schema`, la réponse est ignorée
+ * (204 d'une suppression).
+ */
+export async function apiRequest<T extends z.ZodType>(
+  method: HttpMethod,
+  path: string,
+  options: RequestOptions & { schema: T },
+): Promise<z.infer<T>>;
+export async function apiRequest(
+  method: HttpMethod,
+  path: string,
+  options?: RequestOptions,
+): Promise<void>;
+export async function apiRequest(
+  method: HttpMethod,
+  path: string,
+  { schema, body, token, clientIp }: RequestOptions & { schema?: z.ZodType } = {},
+): Promise<unknown> {
+  const label = `${method} ${path}`;
+  const headers: Record<string, string> = { Accept: "application/json" };
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+  if (token) headers.Authorization = `Bearer ${token}`;
+  if (clientIp) headers["X-Forwarded-For"] = clientIp;
+
+  let response: Response;
+  try {
+    response = await fetch(apiUrl(path), {
+      method,
+      headers,
+      body: body === undefined ? undefined : JSON.stringify(body),
+      cache: "no-store",
+    });
+  } catch (error) {
+    throw new ApiError(`${label} : API injoignable`, undefined, { cause: error });
+  }
+
+  if (!response.ok) throw await errorFromResponse(label, response);
+  if (!schema) return;
+
+  const result = schema.safeParse(await response.json().catch(() => undefined));
+  if (!result.success) {
+    throw new ApiError(`${label} : réponse invalide`, response.status, { cause: result.error });
   }
   return result.data;
 }

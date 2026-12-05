@@ -5,6 +5,7 @@ const validSource = {
   NEXT_PUBLIC_SITE_URL: "https://guinea-ia.org",
   NEXT_PUBLIC_API_URL: "https://api.guinea-ia.org",
   MOCK_MODULES: "news,home",
+  TRUSTED_PROXY_COUNT: "1",
 };
 
 describe("parseEnv", () => {
@@ -13,7 +14,17 @@ describe("parseEnv", () => {
       NEXT_PUBLIC_SITE_URL: "https://guinea-ia.org",
       NEXT_PUBLIC_API_URL: "https://api.guinea-ia.org",
       MOCK_MODULES: ["news", "home"],
+      TRUSTED_PROXY_COUNT: 1,
     });
+  });
+
+  it("exige un nombre explicite de proxys de confiance", () => {
+    expect(parseEnv({ ...validSource, TRUSTED_PROXY_COUNT: "0" }).TRUSTED_PROXY_COUNT).toBe(0);
+    for (const value of [undefined, "", "-1", "1.5", "un", "6"]) {
+      expect(() => parseEnv({ ...validSource, TRUSTED_PROXY_COUNT: value })).toThrow(
+        /TRUSTED_PROXY_COUNT/,
+      );
+    }
   });
 
   it("lit MOCK_MODULES comme une liste, espaces et virgules en trop compris", () => {

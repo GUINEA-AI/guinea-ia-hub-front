@@ -22,11 +22,18 @@ Les modules passent des données simulées à l'API un par un, dès que le backe
 de retirer le module de `MOCK_MODULES`. Les événements sont déjà branchés sur l'API ; sans backend
 lancé en local, mettre `MOCK_MODULES=*`.
 
-| Variable               | Rôle                                                                              |
-| ---------------------- | --------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL` | URL publique du site (métadonnées, liens)                                         |
-| `NEXT_PUBLIC_API_URL`  | URL de l'API backend                                                              |
-| `MOCK_MODULES`         | Modules encore sur données simulées : `news,home`, `*` pour tous, vide pour aucun |
+| Variable               | Rôle                                                                                       |
+| ---------------------- | ------------------------------------------------------------------------------------------ |
+| `NEXT_PUBLIC_SITE_URL` | URL publique du site (métadonnées, liens)                                                  |
+| `NEXT_PUBLIC_API_URL`  | URL de l'API backend                                                                       |
+| `MOCK_MODULES`         | Modules encore sur données simulées : `news,home`, `*` pour tous, vide pour aucun          |
+| `TRUSTED_PROXY_COUNT`  | Proxys de confiance devant Next (voir plus bas) : `0` en local, `1` derrière un seul Nginx |
+
+`TRUSTED_PROXY_COUNT` protège les quotas du backend (10 connexions par minute et par IP). Next transmet
+au backend l'IP du visiteur lue dans `X-Forwarded-For`. Or le début de cet en-tête est écrit par le
+client, qui peut y mettre n'importe quoi. Seules les adresses ajoutées à la fin par nos propres proxys
+sont fiables, d'où ce nombre. Avec `0`, aucune IP n'est transmise. Une valeur trop grande rend le quota
+contournable ; une valeur trop petite fait partager un même quota à tous les visiteurs.
 
 ## Scripts
 
