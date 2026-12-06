@@ -294,9 +294,41 @@
       "description": "Votre compte n'a pas accès à cette page. Demandez à un administrateur si vous en avez besoin.",
       "back": "Retour au tableau de bord"
     },
+    "events": {
+      "errors": {
+        "invalid": "Valeur invalide.",
+        "required": "Ce champ est obligatoire.",
+        "titleLength": "Le titre doit faire entre 3 et 160 caractères.",
+        "titleText": "Le titre doit contenir au moins une lettre ou un chiffre.",
+        "summaryLength": "Le résumé fait 300 caractères au plus.",
+        "organizerLength": "L'organisateur doit faire entre 2 et 160 caractères.",
+        "dateInvalid": "Saisissez une date et une heure valides.",
+        "endsBeforeStart": "La fin doit être postérieure au début.",
+        "tooLong": "Un événement dure 31 jours au plus.",
+        "locationLength": "Le lieu fait 200 caractères au plus.",
+        "locationRequired": "Indiquez le lieu : il est obligatoire en présentiel et en hybride.",
+        "registrationUrlRequired": "Indiquez le lien d'inscription.",
+        "urlInvalid": "Saisissez une adresse complète, qui commence par https://.",
+        "capacityRange": "La capacité va de 1 à 100 000 places.",
+        "speakerName": "Le nom doit faire entre 2 et 120 caractères.",
+        "speakerRole": "La fonction fait 160 caractères au plus.",
+        "speakersCount": "30 intervenants au plus.",
+        "descriptionLength": "La présentation fait 50 000 caractères au plus.",
+        "coverImageUrl": "Saisissez une adresse qui commence par https:// ou par /media/.",
+        "metaTitleLength": "Le titre de référencement fait 70 caractères au plus.",
+        "metaDescriptionLength": "La description de référencement fait 170 caractères au plus."
+      }
+    },
     "feedback": {
       "forbidden": "Votre compte n'a pas le droit de faire cette action.",
-      "unavailable": "L'action n'a pas abouti. Réessayez dans un instant."
+      "unavailable": "L'action n'a pas abouti. Réessayez dans un instant.",
+      "invalid": "Certains champs sont à corriger.",
+      "saved": "Modifications enregistrées.",
+      "unchanged": "Aucune modification à enregistrer.",
+      "publish": "Événement publié : il est en ligne.",
+      "unpublish": "Événement dépublié : il n'est plus sur le site.",
+      "archive": "Événement archivé.",
+      "restore": "Événement remis en brouillon."
     }
   }
 }

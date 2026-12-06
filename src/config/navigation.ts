@@ -73,6 +73,7 @@ export const adminRoutes = {
   dashboard: ADMIN_HOME,
   events: `${ADMIN_HOME}/evenements`,
   newEvent: `${ADMIN_HOME}/evenements/nouveau`,
+  event: (id: string) => `${ADMIN_HOME}/evenements/${encodeURIComponent(id)}`,
 } as const;
 
 /**

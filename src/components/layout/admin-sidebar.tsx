@@ -66,7 +66,7 @@ function useCollapsed() {
 }
 
 const LINK_CLASS =
-  "text-muted-foreground hover:bg-secondary hover:text-foreground aria-[current=page]:bg-secondary aria-[current=page]:text-foreground before:bg-primary relative flex h-10 items-center gap-3 rounded-md px-3 text-sm font-medium before:absolute before:-left-3 before:h-6 before:w-[3px] before:rounded-r-full before:opacity-0 aria-[current=page]:font-semibold aria-[current=page]:before:opacity-100";
+  "text-muted-foreground hover:bg-secondary hover:text-foreground aria-[current=page]:bg-secondary aria-[current=page]:text-foreground flex h-10 items-center gap-3 rounded-md px-3 text-sm font-medium aria-[current=page]:font-semibold";
 
 function SidebarLink({ item, collapsed }: Readonly<{ item: AdminNavEntry; collapsed: boolean }>) {
   const Icon = ICONS[item.icon];

@@ -5,7 +5,10 @@ import {
   formatDateParts,
   formatDateRange,
   formatTime,
+  fromDateTimeLocal,
   scheduleValues,
+  TIME_ZONE,
+  toDateTimeLocal,
 } from "./dates";
 
 describe("dates", () => {
@@ -62,4 +65,36 @@ describe("dates", () => {
       end: "",
     });
   });
+});
+
+describe("champs datetime-local", () => {
+  it("repose sur un fuseau de Conakry à UTC+0, en hiver comme en été", () => {
+    const offset = new Intl.DateTimeFormat("en", { timeZone: TIME_ZONE, timeZoneName: "short" });
+    const zoneOf = (iso: string) =>
+      offset.formatToParts(new Date(iso)).find((part) => part.type === "timeZoneName")?.value;
+
+    expect(zoneOf("2026-01-15T12:00:00Z")).toBe("GMT");
+    expect(zoneOf("2026-07-15T12:00:00Z")).toBe("GMT");
+  });
+
+  it("affiche une date de l'API à l'heure de Conakry", () => {
+    expect(toDateTimeLocal("2026-12-05T09:30:00Z")).toBe("2026-12-05T09:30");
+    expect(toDateTimeLocal("2026-12-05T09:30:00+01:00")).toBe("2026-12-05T08:30");
+  });
+
+  it("envoie la saisie en UTC", () => {
+    expect(fromDateTimeLocal("2026-12-05T09:30")).toBe("2026-12-05T09:30:00Z");
+    expect(fromDateTimeLocal("2026-12-05T09:30:15")).toBe("2026-12-05T09:30:15Z");
+  });
+
+  it("fait l'aller-retour sans décalage", () => {
+    expect(fromDateTimeLocal(toDateTimeLocal("2027-01-23T08:00:00Z"))).toBe("2027-01-23T08:00:00Z");
+  });
+
+  it.each(["", "2026-12-05", "05/12/2026 09:30", "2026-13-05T09:30", "2026-12-05T09:30Z"])(
+    "refuse « %s »",
+    (value) => {
+      expect(fromDateTimeLocal(value)).toBeNull();
+    },
+  );
 });

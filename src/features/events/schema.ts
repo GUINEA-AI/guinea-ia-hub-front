@@ -26,6 +26,7 @@ export const eventCategorySchema = z.enum([
   "Conférence",
   "Formation",
 ]);
+export type EventCategory = z.output<typeof eventCategorySchema>;
 
 /** Élément des listes : `GET /api/v1/events?when=upcoming|past`. */
 export const eventSummarySchema = z.object({

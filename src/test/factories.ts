@@ -1,3 +1,4 @@
+import type { EventAdminPayload } from "@/features/events/admin/schema";
 import type { MockEvent } from "@/features/events/mock";
 import { eventSchema, type Event, type EventPayload } from "@/features/events/schema";
 import type { News } from "@/features/news/schema";
@@ -31,6 +32,19 @@ export function makeEventPayload(overrides: Partial<EventPayload> = {}): EventPa
     publishedAt: "2026-11-02T09:00:00Z",
     metaTitle: null,
     metaDescription: null,
+    ...overrides,
+  };
+}
+
+/** Événement du back-office tel que l'API l'envoie : brouillon jamais publié par défaut. */
+export function makeEventAdminPayload(
+  overrides: Partial<EventAdminPayload> = {},
+): EventAdminPayload {
+  return {
+    ...makeEventPayload({ publishedAt: null }),
+    status: "Brouillon",
+    createdAt: "2026-11-01T10:00:00Z",
+    updatedAt: "2026-11-02T10:00:00Z",
     ...overrides,
   };
 }
