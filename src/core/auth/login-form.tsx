@@ -12,7 +12,16 @@ import { NEXT_PARAM } from "./paths";
 
 const ERROR_ID = "login-error";
 const INITIAL_STATE: LoginState = {};
-const LABEL_CLASS = "text-xs font-semibold tracking-[0.12em] uppercase";
+const LABEL_CLASS = "text-sm font-medium";
+
+/** Astérisque des champs obligatoires, pour l'œil : le champ porte déjà `required`. */
+function RequiredMark() {
+  return (
+    <span aria-hidden className="text-destructive -ml-1.5">
+      *
+    </span>
+  );
+}
 
 type LoginFormProps = {
   /** La page demandée avant la connexion (`?suite=`), vérifiée par l'action. */
@@ -28,7 +37,7 @@ export function LoginForm({ next, sessionEnded = false }: Readonly<LoginFormProp
   const invalid = state.error !== undefined;
   const fieldProps = {
     required: true,
-    className: "bg-card h-10 px-3",
+    className: "bg-card h-12 px-4 md:text-base",
     "aria-invalid": invalid || undefined,
     "aria-describedby": invalid ? ERROR_ID : undefined,
   };
@@ -46,6 +55,7 @@ export function LoginForm({ next, sessionEnded = false }: Readonly<LoginFormProp
         <Field data-invalid={invalid || undefined}>
           <FieldLabel htmlFor="email" className={LABEL_CLASS}>
             {t("email")}
+            <RequiredMark />
           </FieldLabel>
           <Input
             id="email"
@@ -60,6 +70,7 @@ export function LoginForm({ next, sessionEnded = false }: Readonly<LoginFormProp
         <Field data-invalid={invalid || undefined}>
           <FieldLabel htmlFor="password" className={LABEL_CLASS}>
             {t("password")}
+            <RequiredMark />
           </FieldLabel>
           <div className="relative">
             <Input
@@ -68,7 +79,7 @@ export function LoginForm({ next, sessionEnded = false }: Readonly<LoginFormProp
               type={passwordVisible ? "text" : "password"}
               autoComplete="current-password"
               {...fieldProps}
-              className={cn(fieldProps.className, "pr-11")}
+              className={cn(fieldProps.className, "pr-12")}
             />
             <button
               type="button"
@@ -76,7 +87,7 @@ export function LoginForm({ next, sessionEnded = false }: Readonly<LoginFormProp
               aria-pressed={passwordVisible}
               aria-controls="password"
               onClick={() => setPasswordVisible(!passwordVisible)}
-              className="text-muted-foreground hover:text-foreground absolute inset-y-0 right-0 flex w-10 items-center justify-center rounded-r-lg"
+              className="text-muted-foreground hover:text-foreground absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-lg"
             >
               <EyeToggleIcon aria-hidden className="size-[18px]" />
             </button>
@@ -87,7 +98,7 @@ export function LoginForm({ next, sessionEnded = false }: Readonly<LoginFormProp
       <button
         type="submit"
         disabled={pending}
-        className={cn(buttonLinkVariants(), "h-10 w-full rounded-full")}
+        className={cn(buttonLinkVariants(), "h-12 w-full rounded-lg text-base")}
       >
         {pending ? t("submitting") : t("submit")}
       </button>

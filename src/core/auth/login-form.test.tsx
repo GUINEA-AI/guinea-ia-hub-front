@@ -9,11 +9,14 @@ import { LoginPage } from "./login-page";
 vi.mock("./actions", () => ({ login: vi.fn() }));
 
 const loginMock = vi.mocked(login);
+// Le libellé se termine par l'astérisque des champs obligatoires.
+const EMAIL = /^Adresse e-mail/;
+const PASSWORD = /^Mot de passe/;
 
 async function submit(email = "editeur@guinea-ia.org") {
   const user = userEvent.setup();
-  await user.type(screen.getByLabelText("E-mail"), email);
-  await user.type(screen.getByLabelText("Mot de passe"), "secret");
+  await user.type(screen.getByLabelText(EMAIL), email);
+  await user.type(screen.getByLabelText(PASSWORD), "secret");
   await user.click(screen.getByRole("button", { name: "Se connecter" }));
 }
 
@@ -25,21 +28,15 @@ describe("LoginForm", () => {
   it("relie les libellés aux champs et propose la saisie automatique", () => {
     renderWithProviders(<LoginForm />);
 
-    expect(screen.getByLabelText("E-mail")).toHaveAttribute("autocomplete", "username");
-    expect(screen.getByLabelText("Mot de passe")).toHaveAttribute(
-      "autocomplete",
-      "current-password",
-    );
-    expect(screen.getByLabelText("E-mail")).not.toHaveAttribute("aria-invalid");
-    expect(screen.getByLabelText("E-mail")).toHaveAttribute(
-      "placeholder",
-      "prenom.nom@guinea-ia.org",
-    );
+    expect(screen.getByLabelText(EMAIL)).toHaveAttribute("autocomplete", "username");
+    expect(screen.getByLabelText(PASSWORD)).toHaveAttribute("autocomplete", "current-password");
+    expect(screen.getByLabelText(EMAIL)).not.toHaveAttribute("aria-invalid");
+    expect(screen.getByLabelText(EMAIL)).toHaveAttribute("placeholder", "prenom.nom@guinea-ia.org");
   });
 
   it("affiche et masque le mot de passe", async () => {
     renderWithProviders(<LoginForm />);
-    const password = screen.getByLabelText("Mot de passe");
+    const password = screen.getByLabelText(PASSWORD);
     const toggle = screen.getByRole("button", { name: "Afficher le mot de passe" });
 
     expect(password).toHaveAttribute("type", "password");
@@ -88,7 +85,7 @@ describe("LoginForm", () => {
 
     const alert = await screen.findByRole("alert");
     expect(alert).toHaveTextContent("Identifiants incorrects.");
-    const email = screen.getByLabelText("E-mail");
+    const email = screen.getByLabelText(EMAIL);
     expect(email).toHaveAttribute("aria-invalid", "true");
     expect(email).toHaveAttribute("aria-describedby", alert.id);
     expect(email).toHaveValue("editeur@guinea-ia.org");

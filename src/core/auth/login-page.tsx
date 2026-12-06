@@ -64,7 +64,7 @@ export function LoginPage({ children }: Readonly<{ children: React.ReactNode }>)
             tabIndex={-1}
             className="flex flex-1 items-center justify-center py-12 outline-none"
           >
-            <div className="w-full max-w-[380px]">
+            <div className="w-full max-w-[448px]">
               <p className="text-muted-foreground text-xs font-semibold tracking-[0.25em] uppercase">
                 {t("eyebrow")}
               </p>

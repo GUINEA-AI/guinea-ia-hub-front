@@ -245,7 +245,7 @@
       "title": "Connexion",
       "eyebrow": "Espace d'administration",
       "description": "Entrez vos identifiants pour gérer les contenus du site.",
-      "email": "E-mail",
+      "email": "Adresse e-mail",
       "emailPlaceholder": "prenom.nom@guinea-ia.org",
       "password": "Mot de passe",
       "showPassword": "Afficher le mot de passe",
