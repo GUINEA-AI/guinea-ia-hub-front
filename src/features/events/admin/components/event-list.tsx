@@ -42,16 +42,19 @@ function PublicLink({ event }: Readonly<{ event: EventAdmin }>) {
 }
 
 /**
- * Les événements d'une page : un tableau à partir de `md`, des lignes empilées en dessous (pas de
- * défilement horizontal à 360 px). Le titre mène à la page de l'événement.
+ * Les événements d'une page : un tableau quand la liste dispose d'au moins 56rem (896 px), des
+ * lignes empilées en dessous. Le seuil suit la largeur de la liste, pas celle de l'écran : à 1024 px,
+ * la barre latérale ne laisse qu'environ 700 px, et les colonnes écrasaient le titre et coupaient
+ * « Voir sur le site ». Pas de défilement horizontal, même à 360 px. Le titre mène à la page de
+ * l'événement.
  */
 export function EventList({ events, page }: Readonly<EventListProps>) {
   const t = useTranslations("Admin.events.list");
   const dateOf = useEventDate();
 
   return (
-    <div className="bg-card overflow-hidden rounded-lg border">
-      <table className="hidden w-full text-sm md:table">
+    <div className="bg-card @container overflow-hidden rounded-lg border">
+      <table className="hidden w-full text-sm @4xl:table">
         <caption className="sr-only">{t("caption", { page })}</caption>
         <thead>
           <tr className="text-muted-foreground text-left text-xs tracking-wider uppercase">
@@ -93,7 +96,7 @@ export function EventList({ events, page }: Readonly<EventListProps>) {
         </tbody>
       </table>
 
-      <ul aria-label={t("caption", { page })} className="divide-y md:hidden">
+      <ul aria-label={t("caption", { page })} className="divide-y @4xl:hidden">
         {events.map((event) => (
           <li key={event.id} className="flex flex-col gap-2 p-4">
             <Link href={adminRoutes.event(event.id)} className={TITLE_LINK}>

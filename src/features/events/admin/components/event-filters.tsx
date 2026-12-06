@@ -30,8 +30,10 @@ export function EventFilters({ query }: Readonly<{ query: AdminEventsQuery }>) {
 
   return (
     <div className="mb-6 flex flex-col gap-4">
+      {/* Sur mobile, les cinq onglets se répartissent la largeur : ils tiennent à 360 px. Plus
+          étroit, la bande défile. */}
       <nav aria-label={t("status")} className="-mx-1 overflow-x-auto px-1">
-        <ul className="flex gap-6 border-b">
+        <ul className="flex justify-between gap-3 border-b sm:justify-start sm:gap-6">
           {[undefined, ...STATUSES].map((value) => (
             <li key={value ?? "all"}>
               <Link
