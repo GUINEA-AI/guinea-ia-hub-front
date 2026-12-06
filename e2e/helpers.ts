@@ -24,3 +24,6 @@ export const PUBLIC_PAGES = [
     title: "Bien formuler ses demandes à un assistant IA",
   },
 ] as const;
+
+/** Pages du back-office accessibles sans session. */
+export const ADMIN_PUBLIC_PAGES = [{ path: "/fr/admin/connexion", title: "Connexion" }] as const;

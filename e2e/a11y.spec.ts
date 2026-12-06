@@ -1,9 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { gotoWithTheme, PUBLIC_PAGES, THEMES } from "./helpers";
+import { ADMIN_PUBLIC_PAGES, gotoWithTheme, PUBLIC_PAGES, THEMES } from "./helpers";
 
 for (const theme of THEMES) {
-  for (const { path } of PUBLIC_PAGES) {
+  for (const { path } of [...PUBLIC_PAGES, ...ADMIN_PUBLIC_PAGES]) {
     test(`${path} n'a aucune violation sérieuse en thème ${theme}`, async ({ page }) => {
       await gotoWithTheme(page, path, theme);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
