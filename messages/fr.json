@@ -294,7 +294,53 @@
       "description": "Votre compte n'a pas accès à cette page. Demandez à un administrateur si vous en avez besoin.",
       "back": "Retour au tableau de bord"
     },
+    "status": {
+      "draft": "Brouillon",
+      "published": "Publié",
+      "unpublished": "Dépublié",
+      "archived": "Archivé"
+    },
     "events": {
+      "title": "Événements",
+      "description": "Créez les événements, complétez-les, puis publiez-les sur le site.",
+      "new": "Nouvel événement",
+      "filters": {
+        "status": "Filtrer par statut",
+        "allStatuses": "Tous",
+        "statuses": {
+          "draft": "Brouillons",
+          "published": "Publiés",
+          "unpublished": "Dépubliés",
+          "archived": "Archivés"
+        },
+        "period": "Période",
+        "allPeriods": "Toutes les dates",
+        "upcoming": "À venir",
+        "past": "Passés",
+        "search": "Rechercher",
+        "searchPlaceholder": "Titre, lieu ou organisateur"
+      },
+      "list": {
+        "caption": "Événements, page {page}",
+        "results": "{count, plural, =1 {# événement} other {# événements}}",
+        "title": "Titre",
+        "date": "Date",
+        "category": "Catégorie",
+        "status": "Statut",
+        "actions": "Actions",
+        "viewOnSite": "Voir sur le site",
+        "viewOnSiteLabel": "Voir sur le site : {title} (nouvel onglet)",
+        "dateTime": "{date} à {time}"
+      },
+      "empty": {
+        "filteredTitle": "Aucun événement pour ces filtres.",
+        "filteredDescription": "Changez de statut ou de période, ou effacez la recherche.",
+        "clearFilters": "Effacer les filtres",
+        "firstTitle": "Créez votre premier événement.",
+        "firstDescription": "Il sera enregistré en brouillon : vous le publierez quand il sera prêt.",
+        "noneTitle": "Aucun événement pour le moment.",
+        "noneDescription": "Les événements créés par l'équipe apparaîtront ici."
+      },
       "errors": {
         "invalid": "Valeur invalide.",
         "required": "Ce champ est obligatoire.",

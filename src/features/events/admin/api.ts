@@ -10,12 +10,12 @@ import {
 import { authorizedRequest } from "@/core/auth/dal";
 import type { EventPeriod } from "../period";
 import type { EventCategory } from "../schema";
+import { ADMIN_PAGE_SIZE } from "./query";
 import { eventAdminSchema, type EventAdmin, type EventInput, type StatusAction } from "./schema";
 
 // Événements du back-office : appels authentifiés, jamais mis en cache, depuis le serveur Next.
 
 const BASE_PATH = "/v1/admin/events";
-export const ADMIN_PAGE_SIZE = 20;
 
 const eventPath = (id: string) => `${BASE_PATH}/${encodeURIComponent(id)}`;
 

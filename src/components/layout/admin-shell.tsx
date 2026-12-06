@@ -34,7 +34,7 @@ export function AdminShell({
           <main
             id={MAIN_CONTENT_ID}
             tabIndex={-1}
-            className="w-full max-w-[1180px] flex-1 px-5 py-8 outline-none lg:px-8"
+            className="w-full flex-1 px-5 py-8 outline-none lg:px-8"
           >
             {children}
           </main>
