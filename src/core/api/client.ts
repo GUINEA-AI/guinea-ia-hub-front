@@ -121,7 +121,9 @@ export async function apiRequest(
 ): Promise<unknown> {
   const label = `${method} ${path}`;
   const headers: Record<string, string> = { Accept: "application/json" };
-  if (body !== undefined) headers["Content-Type"] = "application/json";
+  // Un FormData (envoi de fichier) part tel quel : fetch pose lui-même l'en-tête multipart.
+  const isForm = body instanceof FormData;
+  if (body !== undefined && !isForm) headers["Content-Type"] = "application/json";
   if (token) headers.Authorization = `Bearer ${token}`;
   if (clientIp) headers["X-Forwarded-For"] = clientIp;
 
@@ -130,7 +132,7 @@ export async function apiRequest(
     response = await fetch(apiUrl(path), {
       method,
       headers,
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: isForm || body === undefined ? body : JSON.stringify(body),
       cache: "no-store",
     });
   } catch (error) {

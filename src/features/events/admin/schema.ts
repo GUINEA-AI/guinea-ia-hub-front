@@ -45,9 +45,17 @@ export type EventErrorKey = keyof Messages["Admin"]["events"]["errors"];
 export const DEFAULT_ORGANIZER = "Guinea AI";
 const MAX_DURATION_MS = 31 * 86_400_000;
 const MAX_CAPACITY = 100_000;
+export const MAX_SPEAKERS = 30;
+/** Longueurs maximales affichées par les compteurs du formulaire. */
+export const MAX_LENGTHS = { summary: 300, metaTitle: 70, metaDescription: 170 } as const;
 // Même règle que `ImageUrl` du backend : image téléversée (/media/…) ou adresse http(s).
 const IMAGE_URL = /^(https?:\/\/[^\s"'<>()\\]+|\/media\/[^\s"'<>()\\]+)$/;
 const HTTP_URL = z.url({ protocol: /^https?$/ });
+
+/** L'adresse de couverture est acceptée par l'API (sert aussi à afficher l'aperçu). */
+export function isImageUrl(url: string): boolean {
+  return IMAGE_URL.test(url);
+}
 
 const issue = (message: EventErrorKey, path?: string) => ({
   code: "custom" as const,
@@ -124,7 +132,7 @@ function checkConsistency(draft: Draft, ctx: z.RefinementCtx) {
 export const eventInputSchema = z
   .object({
     title: requiredText(3, 160, "titleLength").regex(/[\p{L}\p{N}]/u, "titleText"),
-    summary: optionalText(300, "summaryLength"),
+    summary: optionalText(MAX_LENGTHS.summary, "summaryLength"),
     category: z.string().pipe(z.enum(eventCategorySchema.options, "required")),
     isFeatured: z.boolean(),
     organizer: requiredText(2, 160, "organizerLength"),
@@ -135,16 +143,16 @@ export const eventInputSchema = z
     registrationMode: z.enum(registrationModeSchema.codes),
     registrationUrl: z.string().trim(),
     capacity: capacitySchema,
-    speakers: z.array(speakerInputSchema).max(30, "speakersCount"),
+    speakers: z.array(speakerInputSchema).max(MAX_SPEAKERS, "speakersCount"),
     description: optionalText(50_000, "descriptionLength"),
     coverImageUrl: z
       .string()
       .trim()
       .max(500, "coverImageUrl")
-      .refine((url) => !url || IMAGE_URL.test(url), "coverImageUrl")
+      .refine((url) => !url || isImageUrl(url), "coverImageUrl")
       .transform(nullIfEmpty),
-    metaTitle: optionalText(70, "metaTitleLength"),
-    metaDescription: optionalText(170, "metaDescriptionLength"),
+    metaTitle: optionalText(MAX_LENGTHS.metaTitle, "metaTitleLength"),
+    metaDescription: optionalText(MAX_LENGTHS.metaDescription, "metaDescriptionLength"),
   })
   .superRefine(checkConsistency)
   .transform(({ format, registrationMode, registrationUrl, capacity, ...event }) => ({

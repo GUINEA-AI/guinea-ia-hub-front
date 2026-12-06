@@ -34,12 +34,15 @@ function endSession(locale: Locale): never {
  *   quel s'il vient du backend, sinon un message générique (API injoignable, réponse illisible).
  *
  * Les autres exceptions, dont `redirect` et `notFound`, remontent à Next.
+ *
+ * `run` peut renvoyer un état enrichi (l'adresse d'une image envoyée, par exemple) : les échecs
+ * gérés ici restent de simples `ActionState`.
  */
-export async function adminAction(
+export async function adminAction<State extends ActionState = ActionState>(
   rawLocale: string,
   permission: Permission,
-  run: (context: AdminActionContext) => Promise<ActionState>,
-): Promise<ActionState> {
+  run: (context: AdminActionContext) => Promise<State>,
+): Promise<State | ActionState> {
   const locale = toLocale(rawLocale);
   const t = await getTranslations({ locale, namespace: "Admin.feedback" });
 

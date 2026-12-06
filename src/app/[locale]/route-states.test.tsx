@@ -5,6 +5,7 @@ import { renderWithProviders } from "@/test/render";
 import PublicError from "./(public)/error";
 import Loading from "./(public)/loading";
 import AdminSpaceError from "./admin/(espace)/error";
+import EventNotFound from "./admin/(espace)/evenements/[id]/not-found";
 import AdminLoading from "./admin/(espace)/loading";
 import AdminRootError from "./admin/error";
 import NotFound from "./not-found";
@@ -55,5 +56,17 @@ describe("NotFound", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Page introuvable" })).toBeVisible();
     expect(screen.getByRole("link", { name: "Retour à l'accueil" })).toHaveAttribute("href", "/fr");
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
+  });
+});
+
+describe("EventNotFound", () => {
+  it("reste dans le back-office et renvoie vers la liste", () => {
+    renderWithProviders(<EventNotFound />);
+
+    expect(screen.getByRole("heading", { level: 1, name: "Événement introuvable." })).toBeVisible();
+    expect(screen.getByRole("link", { name: "Tous les événements" })).toHaveAttribute(
+      "href",
+      "/fr/admin/evenements",
+    );
   });
 });

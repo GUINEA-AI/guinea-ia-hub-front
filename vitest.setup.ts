@@ -28,6 +28,16 @@ Object.defineProperty(globalThis, "matchMedia", {
   })),
 });
 
+// ProseMirror (éditeur riche) mesure la sélection pour la faire défiler : jsdom n'a pas de mise en
+// page, ces mesures renvoient des rectangles vides.
+const emptyRect = () => new DOMRect(0, 0, 0, 0);
+const emptyRects = () => Object.assign([], { item: () => null }) as unknown as DOMRectList;
+for (const prototype of [Range.prototype, Element.prototype]) {
+  prototype.getClientRects ??= emptyRects;
+  prototype.getBoundingClientRect ??= emptyRect;
+}
+document.elementFromPoint ??= () => null;
+
 afterEach(() => {
   cleanup();
   resetPathname();
