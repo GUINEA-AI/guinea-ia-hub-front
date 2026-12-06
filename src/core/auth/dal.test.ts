@@ -4,7 +4,7 @@ import { stubFetch } from "@/test/api";
 import { makeUser, VISITOR_IP } from "@/test/auth";
 import { jsonResponse } from "@/test/factories";
 import { fakeRequest } from "@/test/request";
-import { authorizedRequest, getCurrentUser, hasPermission, requireUser } from "./dal";
+import { authorizedRequest, getCurrentUser, requirePermission, requireUser } from "./dal";
 import { ACCESS_COOKIE } from "./tokens";
 
 vi.mock("next/headers", () => import("@/test/request").then((m) => m.nextHeaders));
@@ -78,21 +78,26 @@ describe("DAL du back-office", () => {
     await expect(requireUser()).resolves.toEqual(user);
   });
 
-  it("hasPermission suit les permissions de l'utilisateur connecté", async () => {
-    await expect(hasPermission("events:read")).resolves.toBe(false);
+  it("requirePermission renvoie l'utilisateur s'il a la permission, sinon null", async () => {
+    await expect(requirePermission("events:read")).rejects.toMatchObject({
+      href: "/admin/connexion?session=expiree",
+    });
 
     signIn();
-    fetchMock.mockResolvedValue(jsonResponse(makeUser({ permissions: ["events:read"] })));
-    await expect(hasPermission("events:read")).resolves.toBe(true);
-    fetchMock.mockResolvedValue(jsonResponse(makeUser({ permissions: ["events:read"] })));
-    await expect(hasPermission("events:publish")).resolves.toBe(false);
+    const manager = makeUser({ permissions: ["events:read"] });
+    fetchMock.mockImplementation(async () => jsonResponse(manager));
+    await expect(requirePermission("events:read")).resolves.toEqual(manager);
+    await expect(requirePermission("events:publish")).resolves.toBeNull();
   });
 
   describe("authorizedRequest", () => {
-    it("redirige vers la connexion sans session", async () => {
+    it("lève une ApiError 401 sans session, sans appeler l'API", async () => {
       await expect(authorizedRequest("DELETE", "/v1/admin/events/1")).rejects.toMatchObject({
-        href: "/admin/connexion",
+        name: "ApiError",
+        status: 401,
+        code: "authentification_requise",
       });
+      expect(fetchMock).not.toHaveBeenCalled();
     });
 
     it("ajoute le jeton et l'IP, avec ou sans schéma", async () => {

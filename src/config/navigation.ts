@@ -75,30 +75,60 @@ export const adminRoutes = {
   newEvent: `${ADMIN_HOME}/evenements/nouveau`,
 } as const;
 
+/**
+ * Icône d'une entrée, par son nom : la barre latérale est un composant client, qui ne peut pas
+ * recevoir de composant React en prop depuis le serveur.
+ */
+export type AdminNavIcon = "dashboard" | "events";
+
 export type AdminNavItem = {
   href: string;
-  labelKey: `Admin.nav.${Exclude<keyof Messages["Admin"]["nav"], "label">}`;
+  labelKey: `Admin.nav.items.${keyof Messages["Admin"]["nav"]["items"]}`;
+  icon: AdminNavIcon;
   /** L'entrée n'apparaît qu'avec cette permission. */
   permission: Permission;
   /** Actif seulement sur ce chemin exact, pas sur ses sous-pages. */
   exact?: boolean;
 };
 
-/** Barre latérale du back-office. */
-export const adminNav: readonly AdminNavItem[] = [
+export type AdminNavGroup = {
+  titleKey: `Admin.nav.groups.${keyof Messages["Admin"]["nav"]["groups"]}`;
+  items: readonly AdminNavItem[];
+};
+
+/** Barre latérale du back-office, par rubriques. Les actualités rejoindront « Contenus » en S5. */
+export const adminNav: readonly AdminNavGroup[] = [
   {
-    href: adminRoutes.dashboard,
-    labelKey: "Admin.nav.dashboard",
-    permission: "dashboard:read",
-    exact: true,
+    titleKey: "Admin.nav.groups.overview",
+    items: [
+      {
+        href: adminRoutes.dashboard,
+        labelKey: "Admin.nav.items.dashboard",
+        icon: "dashboard",
+        permission: "dashboard:read",
+        exact: true,
+      },
+    ],
   },
-  { href: adminRoutes.events, labelKey: "Admin.nav.events", permission: "events:read" },
+  {
+    titleKey: "Admin.nav.groups.content",
+    items: [
+      {
+        href: adminRoutes.events,
+        labelKey: "Admin.nav.items.events",
+        icon: "events",
+        permission: "events:read",
+      },
+    ],
+  },
 ];
 
-/** Les entrées que l'utilisateur a le droit de voir. */
+/** Les entrées que l'utilisateur a le droit de voir, sans les rubriques devenues vides. */
 export function getAdminNav(
   user: Pick<CurrentUser, "permissions">,
-  items: readonly AdminNavItem[] = adminNav,
-): AdminNavItem[] {
-  return items.filter((item) => can(user, item.permission));
+  groups: readonly AdminNavGroup[] = adminNav,
+): AdminNavGroup[] {
+  return groups
+    .map((group) => ({ ...group, items: group.items.filter((item) => can(user, item.permission)) }))
+    .filter((group) => group.items.length > 0);
 }

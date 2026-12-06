@@ -243,12 +243,18 @@
     },
     "auth": {
       "title": "Connexion",
-      "description": "Espace réservé à l'équipe Guinea AI.",
+      "eyebrow": "Espace d'administration",
+      "description": "Entrez vos identifiants pour gérer les contenus du site.",
       "email": "E-mail",
+      "emailPlaceholder": "prenom.nom@guinea-ia.org",
       "password": "Mot de passe",
+      "showPassword": "Afficher le mot de passe",
+      "noAccount": "Pas encore de compte ? Demandez une invitation à un administrateur.",
       "submit": "Se connecter",
       "submitting": "Connexion…",
       "backToSite": "Retour au site",
+      "panelTitle": "Faire de la Guinée un acteur de l'IA, <muted>pas seulement un consommateur.</muted>",
+      "panelDescription": "L'espace de l'équipe pour publier les événements et les contenus du site.",
       "logout": "Se déconnecter",
       "sessionEnded": "Votre session a pris fin. Reconnectez-vous pour continuer.",
       "errors": {
@@ -261,8 +267,16 @@
     },
     "nav": {
       "label": "Navigation de l'administration",
-      "dashboard": "Tableau de bord",
-      "events": "Événements"
+      "collapse": "Réduire le menu",
+      "expand": "Déplier le menu",
+      "groups": {
+        "overview": "Vue d'ensemble",
+        "content": "Contenus"
+      },
+      "items": {
+        "dashboard": "Tableau de bord",
+        "events": "Événements"
+      }
     },
     "header": {
       "viewSite": "Voir le site",
@@ -279,6 +293,10 @@
       "title": "Accès refusé",
       "description": "Votre compte n'a pas accès à cette page. Demandez à un administrateur si vous en avez besoin.",
       "back": "Retour au tableau de bord"
+    },
+    "feedback": {
+      "forbidden": "Votre compte n'a pas le droit de faire cette action.",
+      "unavailable": "L'action n'a pas abouti. Réessayez dans un instant."
     }
   }
 }

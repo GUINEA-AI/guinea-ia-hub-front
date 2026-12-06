@@ -31,6 +31,23 @@ describe("LoginForm", () => {
       "current-password",
     );
     expect(screen.getByLabelText("E-mail")).not.toHaveAttribute("aria-invalid");
+    expect(screen.getByLabelText("E-mail")).toHaveAttribute(
+      "placeholder",
+      "prenom.nom@guinea-ia.org",
+    );
+  });
+
+  it("affiche et masque le mot de passe", async () => {
+    renderWithProviders(<LoginForm />);
+    const password = screen.getByLabelText("Mot de passe");
+    const toggle = screen.getByRole("button", { name: "Afficher le mot de passe" });
+
+    expect(password).toHaveAttribute("type", "password");
+    await userEvent.click(toggle);
+    expect(password).toHaveAttribute("type", "text");
+    expect(toggle).toHaveAttribute("aria-pressed", "true");
+    await userEvent.click(toggle);
+    expect(password).toHaveAttribute("type", "password");
   });
 
   it("signale la fin de session, puis laisse la place à une erreur de connexion", async () => {
@@ -88,6 +105,20 @@ describe("LoginForm", () => {
 });
 
 describe("LoginPage", () => {
+  it("affiche le slogan des bannières et le choix du thème", () => {
+    renderWithProviders(
+      <LoginPage>
+        <LoginForm />
+      </LoginPage>,
+    );
+
+    expect(
+      screen.getByText(/Faire de la Guinée un acteur de l'IA/, { selector: "p" }),
+    ).toHaveTextContent("Faire de la Guinée un acteur de l'IA, pas seulement un consommateur.");
+    expect(screen.getByText(/publier les événements/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /thème/i })).toBeInTheDocument();
+  });
+
   it("affiche le titre, le formulaire et le retour au site", () => {
     renderWithProviders(
       <LoginPage>
@@ -96,6 +127,8 @@ describe("LoginPage", () => {
     );
 
     expect(screen.getByRole("heading", { level: 1, name: "Connexion" })).toBeVisible();
+    expect(screen.getByText("Espace d'administration")).toBeVisible();
+    expect(screen.getByText(/Demandez une invitation à un administrateur/)).toBeVisible();
     expect(screen.getByRole("main")).toHaveAttribute("id", "contenu");
     expect(screen.getByRole("link", { name: "Retour au site" })).toHaveAttribute("href", "/fr");
     expect(screen.getByRole("link", { name: "Aller au contenu" })).toBeInTheDocument();

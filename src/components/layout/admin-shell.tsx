@@ -3,8 +3,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { getAdminNav } from "@/config/navigation";
 import type { CurrentUser } from "@/core/auth/user";
 import { AdminHeader } from "./admin-header";
-import { AdminSidebar } from "./admin-sidebar";
-import type { NavEntry } from "./mobile-nav";
+import { AdminSidebar, type AdminNavSection } from "./admin-sidebar";
 import { MAIN_CONTENT_ID, SkipLink } from "./skip-link";
 
 /** Habillage de l'espace connecté : barre latérale selon les droits, en-tête, contenu. */
@@ -13,17 +12,23 @@ export function AdminShell({
   children,
 }: Readonly<{ user: CurrentUser; children: React.ReactNode }>) {
   const t = useTranslations();
-  const items: NavEntry[] = getAdminNav(user).map(({ href, labelKey, exact }) => ({
-    href,
-    label: t(labelKey),
-    exact,
+  const sections: AdminNavSection[] = getAdminNav(user).map((group) => ({
+    title: t(group.titleKey),
+    items: group.items.map(({ href, labelKey, icon, exact }) => ({
+      href,
+      label: t(labelKey),
+      icon,
+      exact,
+    })),
   }));
+  // Le menu mobile garde une liste simple.
+  const items = sections.flatMap((section) => section.items);
 
   return (
     <>
       <SkipLink />
       <div className="flex flex-1">
-        <AdminSidebar items={items} />
+        <AdminSidebar sections={sections} />
         <div className="flex min-w-0 flex-1 flex-col">
           <AdminHeader user={user} items={items} />
           <main

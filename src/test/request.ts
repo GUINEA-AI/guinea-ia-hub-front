@@ -1,4 +1,7 @@
+import { createTranslator } from "next-intl";
 import { vi } from "vitest";
+import { toLocale } from "@/i18n/locale";
+import messages from "../../messages/fr.json";
 
 /**
  * Requête simulée pour `next/headers` : cookies et en-têtes modifiables par les tests.
@@ -52,4 +55,8 @@ export const i18nNavigation = {
   }),
 };
 
-export const intlServer = { getLocale: async () => "fr" };
+export const intlServer = {
+  getLocale: async () => "fr",
+  getTranslations: async ({ locale, namespace }: { locale: string; namespace?: string }) =>
+    createTranslator({ locale: toLocale(locale), messages, namespace: namespace as never }),
+};

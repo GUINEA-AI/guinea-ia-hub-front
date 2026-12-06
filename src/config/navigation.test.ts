@@ -74,18 +74,17 @@ describe("getJoinItem", () => {
 
 describe("getAdminNav", () => {
   it("montre le tableau de bord et les événements avec les droits correspondants", () => {
-    const items = getAdminNav({ permissions: ["dashboard:read", "events:read"] });
+    const groups = getAdminNav({ permissions: ["dashboard:read", "events:read"] });
 
-    expect(items).toEqual(adminNav);
-    expect(items.map((item) => getPathname({ href: item.href, locale: "fr" }))).toEqual([
-      "/fr/admin",
-      "/fr/admin/evenements",
-    ]);
+    expect(groups).toEqual(adminNav);
+    expect(
+      groups.flatMap((group) =>
+        group.items.map((item) => getPathname({ href: item.href, locale: "fr" })),
+      ),
+    ).toEqual(["/fr/admin", "/fr/admin/evenements"]);
   });
 
-  it("masque les entrées sans la permission", () => {
-    expect(getAdminNav({ permissions: ["dashboard:read"] }).map((item) => item.labelKey)).toEqual([
-      "Admin.nav.dashboard",
-    ]);
+  it("masque les entrées sans la permission, et les rubriques vides", () => {
+    expect(getAdminNav({ permissions: ["dashboard:read"] })).toEqual([adminNav[0]]);
   });
 });
