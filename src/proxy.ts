@@ -1,6 +1,7 @@
 import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 import { apiRequest } from "@/core/api/client";
+import { isMockMode } from "@/core/api/source";
 import { guardAdmin } from "@/core/auth/guard";
 import {
   ADMIN_HOME,
@@ -17,6 +18,7 @@ import {
   sessionCookies,
   tokenResponseSchema,
 } from "@/core/auth/tokens";
+import { isPublicEventMissing, publicEventSlug } from "@/features/events/public-event";
 import { toLocale } from "@/i18n/locale";
 import { routing } from "@/i18n/routing";
 import { env } from "@/lib/env";
@@ -62,6 +64,36 @@ async function refreshSession(request: NextRequest, path: string): Promise<NextR
   }
 }
 
+/**
+ * Fiche publique absente (`/fr/evenements/<slug>`) : la réponse doit partir avant le rendu, sinon
+ * la coquille déjà envoyée fige le statut à 200 (Cache Components). On réécrit vers une adresse
+ * qu'aucune route ne peut servir : Next rend `not-found.tsx` avec un vrai 404, et l'URL du
+ * navigateur ne change pas.
+ */
+async function notFoundPublicEvent(
+  request: NextRequest,
+  path: string,
+): Promise<NextResponse | null> {
+  const slug = publicEventSlug(path);
+  // Données simulées, ou requête du routeur de Next : la page affiche elle-même « Page
+  // introuvable », seul le statut du document compte.
+  if (!slug || isMockMode("events") || !isDocumentRequest(request)) return null;
+  if (!(await isPublicEventMissing(slug))) return null;
+
+  const locale = toLocale(request.nextUrl.pathname.split("/")[1]);
+  return NextResponse.rewrite(new URL(`/${locale}/_introuvable`, request.url));
+}
+
+/**
+ * Chargement d'un document (visite, lien partagé, robot) : `Sec-Fetch-Dest: document`, ou absent
+ * (curl, robots, navigateurs anciens). Le routeur de Next envoie `empty` pour ses préchargements et
+ * ses navigations client, qu'une réécriture transformerait en aller-retour inutile.
+ */
+function isDocumentRequest(request: NextRequest): boolean {
+  const destination = request.headers.get("sec-fetch-dest");
+  return destination === null || destination === "document";
+}
+
 export default async function proxy(request: NextRequest) {
   const path = withoutLocale(request.nextUrl.pathname);
   const tokens = {
@@ -80,8 +112,10 @@ export default async function proxy(request: NextRequest) {
       return redirectTo(request, ADMIN_HOME);
     case "refresh":
       return refreshSession(request, path);
-    default:
-      return intlMiddleware(request);
+    default: {
+      const missing = await notFoundPublicEvent(request, path);
+      return missing ?? intlMiddleware(request);
+    }
   }
 }
 

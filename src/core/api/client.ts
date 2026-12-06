@@ -22,7 +22,8 @@ export class ApiError extends Error {
   }
 }
 
-function apiUrl(path: string): string {
+/** Adresse complète d'un chemin de l'API (`/v1/events` → `http://…/api/v1/events`). */
+export function apiUrl(path: string): string {
   const base = env.NEXT_PUBLIC_API_URL.endsWith("/")
     ? env.NEXT_PUBLIC_API_URL.slice(0, -1)
     : env.NEXT_PUBLIC_API_URL;
