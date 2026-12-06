@@ -32,6 +32,12 @@ describe("guardAdmin", () => {
     expect(guardAdmin("/admin/connexion", { refresh: valid }, NOW)).toBe("pass");
     expect(guardAdmin("/admin/connexion", { access: valid }, NOW)).toBe("home");
   });
+
+  it("efface la session refusée par l'API au lieu de renvoyer vers le back-office", () => {
+    expect(guardAdmin("/admin/connexion", { access: valid }, NOW, true)).toBe("end");
+    expect(guardAdmin("/admin/connexion", {}, NOW, true)).toBe("end");
+    expect(guardAdmin("/admin", { access: valid }, NOW, true)).toBe("pass");
+  });
 });
 
 describe("chemins du back-office", () => {

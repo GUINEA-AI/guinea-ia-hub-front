@@ -3,7 +3,7 @@ import { cache } from "react";
 import type { z } from "zod";
 import { ApiError, apiRequest, type HttpMethod } from "@/core/api/client";
 import { redirect } from "@/i18n/navigation";
-import { LOGIN_PATH } from "./paths";
+import { LOGIN_PATH, SESSION_ENDED_PATH } from "./paths";
 import { readClientIp, readTokens } from "./session";
 import { can, currentUserSchema, type CurrentUser, type Permission } from "./user";
 
@@ -26,13 +26,17 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   }
 });
 
-async function redirectToLogin(): Promise<never> {
-  return redirect({ href: LOGIN_PATH, locale: await getLocale() });
+async function redirectToLogin(href: string = LOGIN_PATH): Promise<never> {
+  return redirect({ href, locale: await getLocale() });
 }
 
-/** L'utilisateur connecté ; sans session valide, redirection vers la page de connexion. */
+/**
+ * L'utilisateur connecté ; sinon, redirection vers la page de connexion. Le proxy a déjà écarté les
+ * visiteurs sans jeton utilisable : ici, c'est l'API qui refuse le jeton (compte désactivé, base
+ * réinitialisée). `SESSION_ENDED_PATH` fait effacer les cookies par le proxy.
+ */
 export async function requireUser(): Promise<CurrentUser> {
-  return (await getCurrentUser()) ?? redirectToLogin();
+  return (await getCurrentUser()) ?? redirectToLogin(SESSION_ENDED_PATH);
 }
 
 /** Indique si l'utilisateur connecté a la permission (faux sans session). */

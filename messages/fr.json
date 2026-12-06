@@ -236,5 +236,49 @@
       "description": "C'est gratuit. Vous recevrez les dates des prochains ateliers et les appels à projets.",
       "join": "Devenir membre"
     }
+  },
+  "Admin": {
+    "metadata": {
+      "title": "Administration"
+    },
+    "auth": {
+      "title": "Connexion",
+      "description": "Espace réservé à l'équipe Guinea AI.",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "submit": "Se connecter",
+      "submitting": "Connexion…",
+      "backToSite": "Retour au site",
+      "logout": "Se déconnecter",
+      "sessionEnded": "Votre session a pris fin. Reconnectez-vous pour continuer.",
+      "errors": {
+        "invalidInput": "Saisissez une adresse e-mail valide et votre mot de passe.",
+        "invalidCredentials": "Identifiants incorrects.",
+        "locked": "Compte verrouillé, réessayez plus tard.",
+        "tooMany": "Trop de tentatives. Réessayez dans une minute.",
+        "unavailable": "Connexion impossible pour le moment. Réessayez dans un instant."
+      }
+    },
+    "nav": {
+      "label": "Navigation de l'administration",
+      "dashboard": "Tableau de bord",
+      "events": "Événements"
+    },
+    "header": {
+      "viewSite": "Voir le site",
+      "account": "Compte"
+    },
+    "dashboard": {
+      "title": "Tableau de bord",
+      "greeting": "Bonjour, {name}",
+      "description": "Les statistiques du site arriveront ici. En attendant, voici les raccourcis.",
+      "newEvent": "Nouvel événement",
+      "viewEvents": "Voir les événements"
+    },
+    "forbidden": {
+      "title": "Accès refusé",
+      "description": "Votre compte n'a pas accès à cette page. Demandez à un administrateur si vous en avez besoin.",
+      "back": "Retour au tableau de bord"
+    }
   }
 }

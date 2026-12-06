@@ -2,7 +2,14 @@ import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 import { apiRequest } from "@/core/api/client";
 import { guardAdmin } from "@/core/auth/guard";
-import { ADMIN_HOME, LOGIN_PATH, NEXT_PARAM, withoutLocale } from "@/core/auth/paths";
+import {
+  ADMIN_HOME,
+  LOGIN_PATH,
+  NEXT_PARAM,
+  SESSION_ENDED,
+  SESSION_PARAM,
+  withoutLocale,
+} from "@/core/auth/paths";
 import {
   ACCESS_COOKIE,
   REFRESH_COOKIE,
@@ -10,27 +17,27 @@ import {
   sessionCookies,
   tokenResponseSchema,
 } from "@/core/auth/tokens";
+import { toLocale } from "@/i18n/locale";
 import { routing } from "@/i18n/routing";
 import { env } from "@/lib/env";
 
 const intlMiddleware = createMiddleware(routing);
 
-function localeOf(pathname: string): string {
-  const segment = pathname.split("/")[1];
-  return routing.locales.find((locale) => locale === segment) ?? routing.defaultLocale;
-}
-
 function redirectTo(request: NextRequest, path: string, next?: string): NextResponse {
-  const url = new URL(`/${localeOf(request.nextUrl.pathname)}${path}`, request.url);
+  const locale = toLocale(request.nextUrl.pathname.split("/")[1]);
+  const url = new URL(`/${locale}${path}`, request.url);
   if (next) url.searchParams.set(NEXT_PARAM, next);
   return NextResponse.redirect(url);
 }
 
-function redirectToLogin(request: NextRequest, path: string): NextResponse {
-  const response = redirectTo(request, LOGIN_PATH, `${path}${request.nextUrl.search}`);
+function withoutSession<T extends NextResponse>(response: T): T {
   response.cookies.delete(ACCESS_COOKIE);
   response.cookies.delete(REFRESH_COOKIE);
   return response;
+}
+
+function redirectToLogin(request: NextRequest, path: string): NextResponse {
+  return withoutSession(redirectTo(request, LOGIN_PATH, `${path}${request.nextUrl.search}`));
 }
 
 /**
@@ -62,9 +69,13 @@ export default async function proxy(request: NextRequest) {
     refresh: request.cookies.get(REFRESH_COOKIE)?.value,
   };
 
-  switch (guardAdmin(path, tokens, Date.now())) {
+  const sessionEnded = request.nextUrl.searchParams.get(SESSION_PARAM) === SESSION_ENDED;
+
+  switch (guardAdmin(path, tokens, Date.now(), sessionEnded)) {
     case "login":
       return redirectToLogin(request, path);
+    case "end":
+      return withoutSession(intlMiddleware(request));
     case "home":
       return redirectTo(request, ADMIN_HOME);
     case "refresh":

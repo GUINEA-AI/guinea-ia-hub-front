@@ -8,14 +8,16 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { NavLink } from "./nav-link";
 
-export type NavEntry = { href: string; label: string };
+export type NavEntry = { href: string; label: string; exact?: boolean };
 
 type MobileNavProps = {
   items: readonly NavEntry[];
   join?: NavEntry;
+  /** Nom accessible de la navigation ; « Navigation principale » par défaut. */
+  label?: string;
 };
 
-export function MobileNav({ items, join }: Readonly<MobileNavProps>) {
+export function MobileNav({ items, join, label }: Readonly<MobileNavProps>) {
   const t = useTranslations("Nav");
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
@@ -50,11 +52,12 @@ export function MobileNav({ items, join }: Readonly<MobileNavProps>) {
             <XIcon aria-hidden />
           </SheetClose>
         </div>
-        <nav aria-label={t("main")} className="flex flex-col gap-1">
+        <nav aria-label={label ?? t("main")} className="flex flex-col gap-1">
           {items.map((item) => (
             <NavLink
               key={item.href}
               href={item.href}
+              exact={item.exact}
               onClick={close}
               className="hover:bg-accent hover:text-primary aria-[current=page]:bg-accent aria-[current=page]:text-primary flex min-h-11 items-center rounded-lg px-2.5 font-medium"
             >

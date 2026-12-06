@@ -2,13 +2,12 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { stubFetch } from "@/test/api";
 import { makeJwt, VISITOR_IP } from "@/test/auth";
 import { jsonResponse } from "@/test/factories";
-import { fakeRequest } from "@/test/request";
+import { fakeRequest, i18nNavigation, RedirectError } from "@/test/request";
 import { login, logout } from "./actions";
 import { ACCESS_COOKIE, REFRESH_COOKIE } from "./tokens";
 
 vi.mock("next/headers", () => import("@/test/request").then((m) => m.nextHeaders));
 vi.mock("@/i18n/navigation", () => import("@/test/request").then((m) => m.i18nNavigation));
-vi.mock("next-intl/server", () => import("@/test/request").then((m) => m.intlServer));
 
 let fetchMock: ReturnType<typeof stubFetch>;
 
@@ -38,7 +37,7 @@ describe("login", () => {
     fetchMock.mockResolvedValue(jsonResponse(tokens));
 
     await expect(
-      login({}, form({ ...credentials, suite: "/admin/evenements" })),
+      login("fr", {}, form({ ...credentials, suite: "/admin/evenements" })),
     ).rejects.toMatchObject({ href: "/admin/evenements" });
 
     const [url, init] = fetchMock.mock.calls[0];
@@ -55,16 +54,19 @@ describe("login", () => {
   it("ignore une page de retour hors du back-office", async () => {
     fetchMock.mockResolvedValue(jsonResponse(tokens));
     await expect(
-      login({}, form({ ...credentials, suite: "https://pirate.example" })),
+      login("fr", {}, form({ ...credentials, suite: "https://pirate.example" })),
     ).rejects.toMatchObject({ href: "/admin" });
   });
 
   it("refuse un formulaire incomplet sans appeler l'API", async () => {
-    await expect(login({}, form({ email: "pas-un-email", password: "" }))).resolves.toEqual({
+    await expect(login("fr", {}, form({ email: "pas-un-email", password: "" }))).resolves.toEqual({
       error: "invalidInput",
       email: "pas-un-email",
     });
-    await expect(login({}, new FormData())).resolves.toEqual({ error: "invalidInput", email: "" });
+    await expect(login("fr", {}, new FormData())).resolves.toEqual({
+      error: "invalidInput",
+      email: "",
+    });
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -76,7 +78,7 @@ describe("login", () => {
     [500, "unavailable"],
   ])("traduit une réponse %i en erreur « %s »", async (status, error) => {
     fetchMock.mockResolvedValue(jsonResponse({}, status));
-    await expect(login({}, form(credentials))).resolves.toEqual({
+    await expect(login("fr", {}, form(credentials))).resolves.toEqual({
       error,
       email: "editeur@guinea-ia.org",
     });
@@ -85,10 +87,14 @@ describe("login", () => {
 
   it("signale une API injoignable ou une réponse inattendue", async () => {
     fetchMock.mockRejectedValueOnce(new TypeError("fetch failed"));
-    await expect(login({}, form(credentials))).resolves.toMatchObject({ error: "unavailable" });
+    await expect(login("fr", {}, form(credentials))).resolves.toMatchObject({
+      error: "unavailable",
+    });
 
     fetchMock.mockResolvedValueOnce(jsonResponse({ token: "?" }));
-    await expect(login({}, form(credentials))).resolves.toMatchObject({ error: "unavailable" });
+    await expect(login("fr", {}, form(credentials))).resolves.toMatchObject({
+      error: "unavailable",
+    });
   });
 });
 
@@ -97,7 +103,20 @@ describe("logout", () => {
     fakeRequest.cookies.set(ACCESS_COOKIE, "acces");
     fakeRequest.cookies.set(REFRESH_COOKIE, "rafraichissement");
 
-    await expect(logout()).rejects.toMatchObject({ href: "/admin/connexion" });
+    await expect(logout("fr")).rejects.toMatchObject({ href: "/admin/connexion" });
     expect(fakeRequest.cookies.size).toBe(0);
+  });
+});
+
+describe("langue de la redirection", () => {
+  it("garde la langue liée par le formulaire et ignore une langue inconnue", async () => {
+    i18nNavigation.redirect.mockClear();
+    fetchMock = stubFetch();
+    fetchMock.mockResolvedValue(jsonResponse(tokens));
+
+    await expect(login("fr", {}, form(credentials))).rejects.toBeInstanceOf(RedirectError);
+    await expect(logout("xx")).rejects.toBeInstanceOf(RedirectError);
+
+    expect(i18nNavigation.redirect.mock.calls.map(([{ locale }]) => locale)).toEqual(["fr", "fr"]);
   });
 });

@@ -1,4 +1,6 @@
 import type { Messages } from "next-intl";
+import { ADMIN_HOME } from "@/core/auth/paths";
+import { can, type CurrentUser, type Permission } from "@/core/auth/user";
 import { isModuleEnabled, type ModuleId } from "./modules";
 
 export type NavItem = {
@@ -64,4 +66,39 @@ export function getFooterNav(groups: readonly NavGroup[] = footerNav): NavGroup[
 
 export function getJoinItem(item: NavItem = joinItem): NavItem | undefined {
   return isModuleEnabled(item.module) ? item : undefined;
+}
+
+/** Pages du back-office, sans la langue. */
+export const adminRoutes = {
+  dashboard: ADMIN_HOME,
+  events: `${ADMIN_HOME}/evenements`,
+  newEvent: `${ADMIN_HOME}/evenements/nouveau`,
+} as const;
+
+export type AdminNavItem = {
+  href: string;
+  labelKey: `Admin.nav.${Exclude<keyof Messages["Admin"]["nav"], "label">}`;
+  /** L'entrée n'apparaît qu'avec cette permission. */
+  permission: Permission;
+  /** Actif seulement sur ce chemin exact, pas sur ses sous-pages. */
+  exact?: boolean;
+};
+
+/** Barre latérale du back-office. */
+export const adminNav: readonly AdminNavItem[] = [
+  {
+    href: adminRoutes.dashboard,
+    labelKey: "Admin.nav.dashboard",
+    permission: "dashboard:read",
+    exact: true,
+  },
+  { href: adminRoutes.events, labelKey: "Admin.nav.events", permission: "events:read" },
+];
+
+/** Les entrées que l'utilisateur a le droit de voir. */
+export function getAdminNav(
+  user: Pick<CurrentUser, "permissions">,
+  items: readonly AdminNavItem[] = adminNav,
+): AdminNavItem[] {
+  return items.filter((item) => can(user, item.permission));
 }

@@ -62,10 +62,18 @@ describe("DAL du back-office", () => {
     });
   });
 
-  it("requireUser renvoie l'utilisateur, ou redirige vers la connexion", async () => {
-    await expect(requireUser()).rejects.toMatchObject({ href: "/admin/connexion" });
+  it("requireUser renvoie l'utilisateur, ou fait effacer la session refusée", async () => {
+    await expect(requireUser()).rejects.toMatchObject({
+      href: "/admin/connexion?session=expiree",
+    });
 
     signIn();
+    fetchMock.mockResolvedValueOnce(jsonResponse({}, 401));
+    await expect(requireUser()).rejects.toMatchObject({
+      href: "/admin/connexion?session=expiree",
+    });
+
+    fetchMock.mockReset();
     fetchMock.mockResolvedValue(jsonResponse(user));
     await expect(requireUser()).resolves.toEqual(user);
   });

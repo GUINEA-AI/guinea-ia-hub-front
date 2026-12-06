@@ -15,6 +15,11 @@ describe("isActivePath", () => {
   ])("%s pour le lien %s : %s", (pathname, href, expected) => {
     expect(isActivePath(pathname, href)).toBe(expected);
   });
+
+  it("n'active un lien exact que sur son propre chemin", () => {
+    expect(isActivePath("/admin", "/admin", true)).toBe(true);
+    expect(isActivePath("/admin/evenements", "/admin", true)).toBe(false);
+  });
 });
 
 describe("NavLink", () => {

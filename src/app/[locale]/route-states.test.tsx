@@ -4,6 +4,9 @@ import { describe, expect, it, vi } from "vitest";
 import { renderWithProviders } from "@/test/render";
 import PublicError from "./(public)/error";
 import Loading from "./(public)/loading";
+import AdminSpaceError from "./admin/(espace)/error";
+import AdminLoading from "./admin/(espace)/loading";
+import AdminRootError from "./admin/error";
 import NotFound from "./not-found";
 
 describe("Loading", () => {
@@ -15,12 +18,25 @@ describe("Loading", () => {
   });
 });
 
-describe("PublicError", () => {
+describe("AdminLoading", () => {
+  it("annonce le chargement avec le squelette d'un tableau", () => {
+    const { container } = renderWithProviders(<AdminLoading />);
+
+    expect(screen.getByRole("status")).toHaveTextContent("Chargement…");
+    expect(container.querySelectorAll("[aria-hidden=true] [data-slot=skeleton]")).toHaveLength(7);
+  });
+});
+
+describe.each([
+  ["PublicError", PublicError],
+  ["AdminSpaceError", AdminSpaceError],
+  ["AdminRootError", AdminRootError],
+])("%s", (_name, ErrorPage) => {
   it("journalise l'erreur et propose de réessayer", async () => {
     const consoleError = vi.spyOn(console, "error").mockImplementation(() => undefined);
     const retry = vi.fn();
     const error = new Error("API injoignable");
-    renderWithProviders(<PublicError error={error} retry={retry} />);
+    renderWithProviders(<ErrorPage error={error} retry={retry} />);
 
     expect(screen.getByText("Une erreur est survenue")).toBeVisible();
     expect(consoleError).toHaveBeenCalledWith(error);
