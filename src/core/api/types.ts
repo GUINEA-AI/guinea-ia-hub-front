@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { env } from "@/lib/env";
+import { publicEnv } from "@/lib/public-env";
 
 // Conventions communes à toutes les ressources de l'API. Le backend fait foi : ses schémas sont dans
 // guinee-ia-back/app/schemas, et sa documentation sur /docs.
@@ -54,7 +54,7 @@ export type Image = z.infer<typeof imageSchema>;
 export const mediaUrlSchema = z
   .string()
   .min(1)
-  .transform((url) => new URL(url, env.NEXT_PUBLIC_API_URL).href);
+  .transform((url) => new URL(url, publicEnv.NEXT_PUBLIC_API_URL).href);
 
 /** Page de résultats, côté front : numéro de page plutôt qu'offset. */
 export interface Paginated<T> {

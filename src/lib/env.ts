@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { modules, type ModuleId } from "@/config/modules";
+import { publicEnvSchema } from "./public-env";
 
 const MODULE_IDS = Object.keys(modules) as [ModuleId, ...ModuleId[]];
 
@@ -26,9 +27,8 @@ const trustedProxyCountSchema = z
   .transform(Number)
   .pipe(z.number().int().max(5));
 
-const envSchema = z.object({
-  NEXT_PUBLIC_SITE_URL: z.url(),
-  NEXT_PUBLIC_API_URL: z.url(),
+// Serveur uniquement : le navigateur n'a que les variables publiques (`lib/public-env.ts`).
+const envSchema = publicEnvSchema.extend({
   MOCK_MODULES: mockModulesSchema,
   TRUSTED_PROXY_COUNT: trustedProxyCountSchema,
 });
