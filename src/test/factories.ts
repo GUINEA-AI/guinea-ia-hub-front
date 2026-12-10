@@ -1,29 +1,52 @@
-import type { Event } from "@/features/events/schema";
+import type { MockEvent } from "@/features/events/mock";
+import { eventSchema, type Event, type EventPayload } from "@/features/events/schema";
 import type { News } from "@/features/news/schema";
 
 let sequence = 0;
 const nextId = () => ++sequence;
 
-export function makeEvent(overrides: Partial<Event> = {}): Event {
+/** Événement tel que l'API l'envoie (libellés du backend), pour les tests de l'API et du schéma. */
+export function makeEventPayload(overrides: Partial<EventPayload> = {}): EventPayload {
   const id = nextId();
   return {
     id: `evt-${id}`,
     slug: `evenement-${id}`,
     title: `Événement ${id}`,
     summary: "Résumé",
-    description: "Description",
+    coverImageUrl: null,
     startsAt: "2026-12-05T09:30:00Z",
     endsAt: "2026-12-05T13:00:00Z",
     location: "Conakry, Kaloum",
-    format: "onsite",
+    format: "Présentiel",
     category: "Atelier",
+    registrationMode: "Aucune",
+    isFeatured: false,
+    isPast: false,
+    canRegister: false,
+    description: "<p>Description</p>",
     speakers: [],
     organizer: "Guinea AI",
     registrationUrl: null,
-    cover: null,
-    status: "published",
+    capacity: null,
+    publishedAt: "2026-11-02T09:00:00Z",
+    metaTitle: null,
+    metaDescription: null,
     ...overrides,
   };
+}
+
+/** Événement des données simulées : sans les champs calculés, avec un statut de publication. */
+export function makeMockEvent(overrides: Partial<MockEvent> = {}): MockEvent {
+  // Champs calculés retirés : les données simulées les calculent à la lecture.
+  const payload: Partial<EventPayload> = makeEventPayload();
+  delete payload.isPast;
+  delete payload.canRegister;
+  return { ...(payload as MockEvent), status: "published", ...overrides };
+}
+
+/** Événement tel que les composants le reçoivent (codes du front). */
+export function makeEvent(overrides: Partial<Event> = {}): Event {
+  return { ...eventSchema.parse(makeEventPayload()), ...overrides };
 }
 
 export function makeNews(overrides: Partial<News> = {}): News {

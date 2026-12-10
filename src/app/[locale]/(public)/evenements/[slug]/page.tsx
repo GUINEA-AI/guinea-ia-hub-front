@@ -13,8 +13,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const event = await getEventBySlug(slug);
   if (!event) return {};
   return pageMetadata({
-    title: event.title,
-    description: event.summary,
+    title: event.metaTitle ?? event.title,
+    description: event.metaDescription ?? event.summary ?? undefined,
     href: `/evenements/${slug}`,
   });
 }

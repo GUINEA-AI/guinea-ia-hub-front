@@ -9,19 +9,25 @@ const ATTENDANCE_MODES = {
   hybrid: "MixedEventAttendanceMode",
 } as const;
 
-/** Données structurées schema.org/Event, lues par les moteurs de recherche. */
+/**
+ * Données structurées schema.org/Event, lues par les moteurs de recherche. Un champ absent de l'API
+ * vaut `undefined`, que JSON.stringify omet, plutôt que `null`.
+ */
 export function eventJsonLd(event: Event, url: string) {
-  const place = { "@type": "Place", name: event.location, address: event.location };
+  const place = event.location
+    ? { "@type": "Place", name: event.location, address: event.location }
+    : undefined;
   const virtual = { "@type": "VirtualLocation", url };
-  const locations = { onsite: place, online: virtual, hybrid: [place, virtual] };
+  const locations = { onsite: place, online: virtual, hybrid: place ? [place, virtual] : virtual };
 
   return {
     "@context": "https://schema.org",
     "@type": "Event",
     name: event.title,
-    description: event.summary,
+    description: event.summary ?? undefined,
+    image: event.coverImageUrl ?? undefined,
     startDate: event.startsAt,
-    endDate: event.endsAt,
+    endDate: event.endsAt ?? undefined,
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: `https://schema.org/${ATTENDANCE_MODES[event.format]}`,
     location: locations[event.format],

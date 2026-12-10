@@ -2,25 +2,27 @@ import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { makeEvent } from "@/test/factories";
 import { renderWithProviders } from "@/test/render";
-import type { EventDetails } from "../api";
-import { EventDetailsSkeleton, EventDetailsView } from "./event-details";
+import type { Event } from "../schema";
+import { EventDetailsSkeleton, EventDetailsView, speakerLabel } from "./event-details";
 
-const makeDetails = (overrides: Partial<EventDetails> = {}): EventDetails => ({
-  ...makeEvent({
+const makeDetails = (overrides: Partial<Event> = {}): Event =>
+  makeEvent({
     slug: "hackathon-agri",
     title: "Hackathon IA et agriculture",
     category: "Hackathon",
-    description: "Deux jours de travail.\n\nUn jury départage les prototypes.",
+    description: "<p>Deux jours de travail.</p><p>Un jury départage les prototypes.</p>",
     startsAt: "2027-01-23T08:00:00Z",
     endsAt: "2027-01-24T18:00:00Z",
     location: "Conakry, Dixinn",
     format: "hybrid",
-    speakers: ["Mentors data", "Experts agricoles"],
+    speakers: [
+      { name: "Mentors data", role: null },
+      { name: "Awa Camara", role: "Guinea IA" },
+    ],
     organizer: "Guinea AI et partenaires",
-  }),
-  isPast: false,
-  ...overrides,
-});
+    isPast: false,
+    ...overrides,
+  });
 
 describe("EventDetailsView", () => {
   it("situe la fiche dans l'agenda", () => {
@@ -57,7 +59,11 @@ describe("EventDetailsView", () => {
   it("place l'inscription dans l'encart, selon l'état de l'événement", () => {
     const { rerender } = renderWithProviders(
       <EventDetailsView
-        event={makeDetails({ registrationUrl: "https://example.com/inscription" })}
+        event={makeDetails({
+          canRegister: true,
+          registrationMode: "external",
+          registrationUrl: "https://example.com/inscription",
+        })}
       />,
     );
     const panel = () => within(screen.getByRole("region", { name: "En pratique" }));
@@ -78,13 +84,25 @@ describe("EventDetailsView", () => {
     ]);
     expect(screen.getByText("Un jury départage les prototypes.")).toBeVisible();
     expect(screen.getByText("Mentors data")).toBeVisible();
+    expect(screen.getByText("Awa Camara, Guinea IA")).toBeVisible();
     expect(screen.getByText("Guinea AI et partenaires")).toBeVisible();
   });
 
-  it("masque la section Intervenants quand la liste est vide", () => {
-    renderWithProviders(<EventDetailsView event={makeDetails({ speakers: [] })} />);
+  it("masque les sections et lignes dont l'API n'a pas la donnée", () => {
+    renderWithProviders(
+      <EventDetailsView
+        event={makeDetails({ speakers: [], description: null, location: null, endsAt: null })}
+      />,
+    );
 
     expect(screen.queryByRole("heading", { name: "Intervenants" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Présentation" })).not.toBeInTheDocument();
+    const panel = within(screen.getByRole("region", { name: "En pratique" }));
+    expect(panel.getAllByRole("definition").map((value) => value.textContent)).toEqual([
+      "23 janvier 2027",
+      "à 08h00",
+      "Hybride",
+    ]);
   });
 
   it("place les informations pratiques avant la présentation, pour le mobile", () => {
@@ -93,6 +111,13 @@ describe("EventDetailsView", () => {
     const panel = screen.getByRole("region", { name: "En pratique" });
     const presentation = screen.getByRole("heading", { name: "Présentation" });
     expect(panel.compareDocumentPosition(presentation)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+});
+
+describe("speakerLabel", () => {
+  it("ajoute la fonction quand elle est connue", () => {
+    expect(speakerLabel({ name: "Awa Camara", role: "Guinea IA" })).toBe("Awa Camara, Guinea IA");
+    expect(speakerLabel({ name: "Awa Camara", role: null })).toBe("Awa Camara");
   });
 });
 

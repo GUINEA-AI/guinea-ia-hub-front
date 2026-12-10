@@ -4,7 +4,7 @@ import { env, parseEnv } from "./env";
 const validSource = {
   NEXT_PUBLIC_SITE_URL: "https://guinea-ia.org",
   NEXT_PUBLIC_API_URL: "https://api.guinea-ia.org",
-  USE_MOCKS: "false",
+  MOCK_MODULES: "news,home",
 };
 
 describe("parseEnv", () => {
@@ -12,12 +12,17 @@ describe("parseEnv", () => {
     expect(parseEnv(validSource)).toEqual({
       NEXT_PUBLIC_SITE_URL: "https://guinea-ia.org",
       NEXT_PUBLIC_API_URL: "https://api.guinea-ia.org",
-      USE_MOCKS: false,
+      MOCK_MODULES: ["news", "home"],
     });
   });
 
-  it("convertit USE_MOCKS en booléen", () => {
-    expect(parseEnv({ ...validSource, USE_MOCKS: "true" }).USE_MOCKS).toBe(true);
+  it("lit MOCK_MODULES comme une liste, espaces et virgules en trop compris", () => {
+    expect(parseEnv({ ...validSource, MOCK_MODULES: " events , ,news " }).MOCK_MODULES).toEqual([
+      "events",
+      "news",
+    ]);
+    expect(parseEnv({ ...validSource, MOCK_MODULES: "*" }).MOCK_MODULES).toEqual(["*"]);
+    expect(parseEnv({ ...validSource, MOCK_MODULES: "" }).MOCK_MODULES).toEqual([]);
   });
 
   it("échoue si une variable manque", () => {
@@ -32,8 +37,11 @@ describe("parseEnv", () => {
     );
   });
 
-  it("échoue si USE_MOCKS n'est ni true ni false", () => {
-    expect(() => parseEnv({ ...validSource, USE_MOCKS: "oui" })).toThrow(/USE_MOCKS/);
+  it("échoue si MOCK_MODULES manque ou nomme un module inconnu", () => {
+    expect(() => parseEnv({ ...validSource, MOCK_MODULES: undefined })).toThrow(/MOCK_MODULES/);
+    expect(() => parseEnv({ ...validSource, MOCK_MODULES: "events,evenements" })).toThrow(
+      /MOCK_MODULES/,
+    );
   });
 });
 

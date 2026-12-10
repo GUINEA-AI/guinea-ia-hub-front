@@ -43,12 +43,16 @@ export function EventCard({ event, reversed = false }: Readonly<EventCardProps>)
           </span>
         </p>
         <h3 className="text-xl leading-snug font-bold">{event.title}</h3>
-        <p className="text-muted-foreground line-clamp-2 text-sm">{event.summary}</p>
+        {event.summary && (
+          <p className="text-muted-foreground line-clamp-2 text-sm">{event.summary}</p>
+        )}
         <p className="text-muted-foreground mt-1 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13.5px]">
-          <span className="inline-flex items-center gap-1.5">
-            <MapPinIcon aria-hidden className="size-3.5" />
-            {event.location}
-          </span>
+          {event.location && (
+            <span className="inline-flex items-center gap-1.5">
+              <MapPinIcon aria-hidden className="size-3.5" />
+              {event.location}
+            </span>
+          )}
           <ToneBadge tone="green">{t(`formats.${event.format}`)}</ToneBadge>
         </p>
       </div>

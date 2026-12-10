@@ -49,11 +49,11 @@ describe("news api, mode API", () => {
   it("demande la première page", async () => {
     const fetchMock = stubFetch();
     fetchMock.mockResolvedValue(
-      jsonResponse({ items: [makeNews({ slug: "octobre" })], page: 1, pageSize: 2, total: 4 }),
+      jsonResponse({ items: [makeNews({ slug: "octobre" })], total: 4, offset: 0, limit: 2 }),
     );
 
     await expect(getLatestNews({ limit: 2 })).resolves.toHaveLength(1);
-    expect(fetchMock.mock.calls[0][0]).toBe("http://localhost:8000/api/v1/news?page=1&pageSize=2");
+    expect(fetchMock.mock.calls[0][0]).toBe("http://localhost:8000/api/v1/news?offset=0&limit=2");
   });
 
   it("lève une ApiError si une date n'a pas de fuseau", async () => {

@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { eventsHref, isEventPast, parseEventsQuery } from "./period";
 
 describe("isEventPast", () => {
-  const event = { endsAt: "2026-12-05T13:00:00Z" };
+  const event = { startsAt: "2026-12-05T09:30:00Z", endsAt: "2026-12-05T13:00:00Z" };
+  const start = Date.parse(event.startsAt);
   const end = Date.parse(event.endsAt);
   const MINUTE = 60_000;
 
@@ -10,6 +11,13 @@ describe("isEventPast", () => {
     expect(isEventPast(event, end - MINUTE)).toBe(false);
     expect(isEventPast(event, end)).toBe(false);
     expect(isEventPast(event, end + MINUTE)).toBe(true);
+  });
+
+  it("sans date de fin, termine l'événement à son début", () => {
+    const noEnd = { ...event, endsAt: null };
+
+    expect(isEventPast(noEnd, start)).toBe(false);
+    expect(isEventPast(noEnd, start + MINUTE)).toBe(true);
   });
 });
 

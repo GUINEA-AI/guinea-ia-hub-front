@@ -21,9 +21,9 @@ export function formatDate(iso: string): string {
   return longDate.format(new Date(iso));
 }
 
-/** « 5 décembre 2026 » sur une journée, « 23–24 janvier 2027 » sur plusieurs. */
-export function formatDateRange(startIso: string, endIso: string): string {
-  return longDate.formatRange(new Date(startIso), new Date(endIso));
+/** « 5 décembre 2026 » sur une journée ou sans date de fin, « 23–24 janvier 2027 » sur plusieurs. */
+export function formatDateRange(startIso: string, endIso: string | null): string {
+  return longDate.formatRange(new Date(startIso), new Date(endIso ?? startIso));
 }
 
 /** « 09h30 » */
@@ -46,11 +46,14 @@ export function countCalendarDays(startIso: string, endIso: string): number {
   return Math.round((toUtcMidnight(endIso) - toUtcMidnight(startIso)) / DAY_MS) + 1;
 }
 
-/** Valeurs du message `Events.schedule` : « de 09h30 à 13h00 », ou « 2 jours, dès 08h00 ». */
-export function scheduleValues(startIso: string, endIso: string) {
+/**
+ * Valeurs du message `Events.schedule` : « de 09h30 à 13h00 », « 2 jours, dès 08h00 », ou « à 09h30 »
+ * sans date de fin (`days` vaut alors 0).
+ */
+export function scheduleValues(startIso: string, endIso: string | null) {
   return {
-    days: countCalendarDays(startIso, endIso),
+    days: endIso ? countCalendarDays(startIso, endIso) : 0,
     start: formatTime(startIso),
-    end: formatTime(endIso),
+    end: endIso ? formatTime(endIso) : "",
   };
 }

@@ -6,7 +6,8 @@ import { routing } from "@/i18n/routing";
 type PageMetadataOptions = {
   /** Absent pour l'accueil, qui garde le titre par défaut du layout. */
   title?: string;
-  description: string;
+  /** Absente quand le contenu n'a pas de résumé : les moteurs prennent alors le texte de la page. */
+  description?: string;
   href: string;
 };
 

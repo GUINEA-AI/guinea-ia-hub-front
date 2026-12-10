@@ -18,11 +18,15 @@ Le site répond sur `http://localhost:3000/fr`.
 
 Elles sont validées par `src/lib/env.ts` (zod). Le build s'arrête si l'une manque ou est invalide.
 
-| Variable               | Rôle                                      |
-| ---------------------- | ----------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL` | URL publique du site (métadonnées, liens) |
-| `NEXT_PUBLIC_API_URL`  | URL de l'API backend                      |
-| `USE_MOCKS`            | `true` pour utiliser les données simulées |
+Les modules passent des données simulées à l'API un par un, dès que le backend les livre : il suffit
+de retirer le module de `MOCK_MODULES`. Les événements sont déjà branchés sur l'API ; sans backend
+lancé en local, mettre `MOCK_MODULES=*`.
+
+| Variable               | Rôle                                                                              |
+| ---------------------- | --------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL` | URL publique du site (métadonnées, liens)                                         |
+| `NEXT_PUBLIC_API_URL`  | URL de l'API backend                                                              |
+| `MOCK_MODULES`         | Modules encore sur données simulées : `news,home`, `*` pour tous, vide pour aucun |
 
 ## Scripts
 

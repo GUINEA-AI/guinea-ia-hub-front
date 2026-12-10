@@ -13,7 +13,7 @@ export type NextEvent = {
   slug: string;
   title: string;
   startsAt: string;
-  location: string;
+  location: string | null;
 };
 
 const LINE = "flex max-w-[560px] items-start gap-3 border-t pt-5";
@@ -30,7 +30,8 @@ export function NextEventLink({ event }: Readonly<{ event?: NextEvent }>) {
         <span className="text-primary text-sm font-semibold">{t("label")}</span>
         <span className="font-semibold group-hover:underline">{event.title}</span>
         <span className="text-muted-foreground text-sm">
-          <time dateTime={event.startsAt}>{formatDate(event.startsAt)}</time>, {event.location}
+          <time dateTime={event.startsAt}>{formatDate(event.startsAt)}</time>
+          {event.location && `, ${event.location}`}
         </span>
       </span>
     </Link>

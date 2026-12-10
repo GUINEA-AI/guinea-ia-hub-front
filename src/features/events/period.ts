@@ -4,9 +4,15 @@ import { z } from "zod";
 
 export type EventPeriod = "upcoming" | "past";
 
-/** Un événement reste « à venir » tant qu'il n'est pas terminé. */
-export function isEventPast(event: Readonly<{ endsAt: string }>, now = Date.now()): boolean {
-  return Date.parse(event.endsAt) < now;
+/**
+ * Un événement reste « à venir » tant qu'il n'est pas terminé ; sans date de fin, il se termine à son
+ * début. Même règle que le backend (Event.is_past), qui fait foi : seules les données simulées s'en servent.
+ */
+export function isEventPast(
+  event: Readonly<{ startsAt: string; endsAt: string | null }>,
+  now = Date.now(),
+): boolean {
+  return Date.parse(event.endsAt ?? event.startsAt) < now;
 }
 
 const PAST_PARAM = "passes";
