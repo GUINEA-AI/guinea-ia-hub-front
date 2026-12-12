@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { Suspense } from "react";
+import { AsyncSection } from "@/components/common/async-section";
 import { AdminForbidden } from "@/components/layout/admin-forbidden";
 import { AdminSkeleton } from "@/components/layout/admin-shell";
 import { requirePermission } from "@/core/auth/dal";
@@ -37,8 +37,8 @@ async function EventContent({ params }: Readonly<{ params: Params }>) {
 // La session, l'URL et l'API sont lues à la requête : derrière Suspense (navigation instantanée).
 export default function AdminEventPage({ params }: PageProps<"/[locale]/admin/evenements/[id]">) {
   return (
-    <Suspense fallback={<AdminSkeleton />}>
+    <AsyncSection fallback={<AdminSkeleton />}>
       <EventContent params={params} />
-    </Suspense>
+    </AsyncSection>
   );
 }

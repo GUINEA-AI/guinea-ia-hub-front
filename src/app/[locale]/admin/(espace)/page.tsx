@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { Suspense } from "react";
+import { AsyncSection } from "@/components/common/async-section";
 import { AdminSkeleton } from "@/components/layout/admin-shell";
 import { requireUser } from "@/core/auth/dal";
 import { Dashboard } from "@/features/dashboard/dashboard";
@@ -17,8 +17,8 @@ async function DashboardContent() {
 // La session est lue à la requête : derrière Suspense, pour une navigation instantanée.
 export default function DashboardPage() {
   return (
-    <Suspense fallback={<AdminSkeleton />}>
+    <AsyncSection fallback={<AdminSkeleton />}>
       <DashboardContent />
-    </Suspense>
+    </AsyncSection>
   );
 }

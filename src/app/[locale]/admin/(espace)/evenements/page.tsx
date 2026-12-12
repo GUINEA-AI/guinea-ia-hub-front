@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { Suspense } from "react";
+import { AsyncSection } from "@/components/common/async-section";
 import { AdminForbidden } from "@/components/layout/admin-forbidden";
 import { AdminSkeleton } from "@/components/layout/admin-shell";
 import { requirePermission } from "@/core/auth/dal";
@@ -31,8 +31,8 @@ async function EventsContent({ searchParams }: Readonly<{ searchParams: SearchPa
 // affiche tout de suite le squelette (navigation instantanée de Cache Components).
 export default function AdminEventsPage({ searchParams }: PageProps<"/[locale]/admin/evenements">) {
   return (
-    <Suspense fallback={<AdminSkeleton />}>
+    <AsyncSection fallback={<AdminSkeleton />}>
       <EventsContent searchParams={searchParams} />
-    </Suspense>
+    </AsyncSection>
   );
 }

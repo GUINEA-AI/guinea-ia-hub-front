@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { Suspense } from "react";
+import { AsyncSection } from "@/components/common/async-section";
 import { AdminForbidden } from "@/components/layout/admin-forbidden";
 import { AdminSkeleton } from "@/components/layout/admin-shell";
 import { requirePermission } from "@/core/auth/dal";
@@ -27,8 +27,8 @@ async function NewEventContent() {
 // La session est lue à la requête : derrière Suspense, pour une navigation instantanée.
 export default function NewEventPage() {
   return (
-    <Suspense fallback={<AdminSkeleton />}>
+    <AsyncSection fallback={<AdminSkeleton />}>
       <NewEventContent />
-    </Suspense>
+    </AsyncSection>
   );
 }

@@ -49,7 +49,9 @@
     "notFoundDescription": "Cette page n'existe pas ou a été déplacée.",
     "title": "Une erreur est survenue",
     "description": "Le contenu n'a pas pu être chargé. Réessayez dans un instant.",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "sectionTitle": "Cette section n'a pas pu être chargée.",
+    "sectionDescription": "Le reste de la page reste disponible. Réessayez dans un instant."
   },
   "Logo": {
     "name": "Guinea AI",

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { AsyncSection } from "@/components/common/async-section";
 import { ComingSoon } from "@/components/layout/coming-soon";
 import { PageSkeleton } from "@/components/layout/page-skeleton";
 import { getNewsBySlug } from "@/features/news/api";
@@ -27,8 +27,8 @@ async function NewsDetails({ params }: Pick<Props, "params">) {
 // Provisoire : l'article complet arrive en S5.
 export default function NewsArticlePage({ params }: Props) {
   return (
-    <Suspense fallback={<PageSkeleton />}>
+    <AsyncSection fallback={<PageSkeleton />}>
       <NewsDetails params={params} />
-    </Suspense>
+    </AsyncSection>
   );
 }

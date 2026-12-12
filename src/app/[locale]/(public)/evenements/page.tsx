@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { Suspense } from "react";
+import { AsyncSection } from "@/components/common/async-section";
 import { Container } from "@/components/common/container";
 import { PageHeader } from "@/components/common/page-header";
 import { EventsBrowser, EventsBrowserSkeleton } from "@/features/events/components/events-browser";
@@ -24,9 +24,9 @@ export default function EventsPage({ searchParams }: PageProps<"/[locale]/evenem
         breadcrumbs={[{ label: t("title") }]}
       />
       <Container className="py-16">
-        <Suspense fallback={<EventsBrowserSkeleton />}>
+        <AsyncSection fallback={<EventsBrowserSkeleton />}>
           <EventsBrowser searchParams={searchParams} />
-        </Suspense>
+        </AsyncSection>
       </Container>
     </>
   );
