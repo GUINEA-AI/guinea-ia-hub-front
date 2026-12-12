@@ -13,7 +13,7 @@ import {
   type NavItem,
 } from "./navigation";
 
-const PHASE_1_MODULES = ["home", "about", "events", "news", "membership", "contact"];
+const PHASE_1_MODULES = ["home", "about", "events", "news", "membership", "contact", "site"];
 const projectsItem: NavItem = { href: "/projets", labelKey: "Nav.projects", module: "projects" };
 
 describe("isModuleEnabled", () => {

@@ -22,7 +22,8 @@
     "zindi": "Zindi",
     "facebook": "Facebook",
     "whatsapp": "WhatsApp",
-    "youtube": "YouTube"
+    "youtube": "YouTube",
+    "x": "X"
   },
   "ComingSoon": {
     "title": "Bientôt disponible",
@@ -80,6 +81,7 @@
     "participate": "Participer",
     "contact": "Contact",
     "follow": "Nous suivre",
+    "details": "Coordonnées",
     "copyright": "© {year} Guinea AI, Conakry (Guinée)"
   },
   "Events": {
@@ -124,65 +126,10 @@
   "News": {
     "empty": "Aucune actualité pour le moment."
   },
-  "Values": {
-    "accessible": {
-      "title": "Accessible",
-      "description": "Expliquer l'IA sans jargon, pour que chacun puisse s'en servir."
-    },
-    "useful": {
-      "title": "Utile",
-      "description": "Partir d'un besoin réel, rencontré ici, avant de choisir un outil."
-    },
-    "ethical": {
-      "title": "Éthique",
-      "description": "Respecter les personnes et leurs données."
-    },
-    "responsible": {
-      "title": "Responsable",
-      "description": "Être honnête sur les limites et les risques des outils."
-    },
-    "performance": {
-      "title": "Performance",
-      "description": "Un projet compte s'il améliore vraiment le travail de quelqu'un."
-    }
-  },
   "About": {
     "metadata": {
       "title": "À propos",
       "description": "Qui est Guinea AI, ce que nous voulons faire et comment nous sommes organisés."
-    },
-    "header": {
-      "title": "Qui sommes-nous ?",
-      "description": "Guinea AI est une communauté de personnes qui s'intéressent à l'intelligence artificielle en Guinée, débutants comme spécialistes. Nous nous retrouvons pour apprendre et pour monter des projets."
-    },
-    "vision": {
-      "title": "Notre vision",
-      "text": "L'IA ne doit pas rester l'affaire de quelques spécialistes. En Guinée, n'importe qui devrait pouvoir la comprendre et s'en servir dans son travail."
-    },
-    "mission": {
-      "title": "Notre mission",
-      "text": "Former les gens aux outils d'IA et aider ceux qui ont un projet à le mener jusqu'au bout. Pour y arriver, nous mettons en contact étudiants, entreprises et universités."
-    },
-    "values": {
-      "title": "Nos valeurs"
-    },
-    "goals": {
-      "title": "Nos objectifs",
-      "items": {
-        "train": "Former le plus de monde possible aux outils d'IA",
-        "projects": "Accompagner des projets qui répondent à des besoins locaux",
-        "regions": "Ouvrir des antennes hors de Conakry",
-        "languages": "Produire des ressources en langues nationales"
-      }
-    },
-    "activities": {
-      "title": "Nos activités",
-      "items": {
-        "workshops": "Ateliers et formations, en salle ou en ligne",
-        "hackathons": "Hackathons et appels à projets",
-        "support": "Aide technique aux porteurs de projets",
-        "outreach": "Articles et séances de sensibilisation"
-      }
     },
     "team": {
       "title": "Notre organisation"

@@ -1,12 +1,12 @@
 import { useTranslations } from "next-intl";
 import { Container } from "@/components/common/container";
 import { GeneratedCover } from "@/components/common/generated-cover";
+import { RichText } from "@/components/common/rich-text";
 import { PageHeader } from "@/components/common/page-header";
 import { PageSkeleton } from "@/components/layout/page-skeleton";
 import { Skeleton } from "@/components/ui/skeleton";
 import { eventCover } from "../cover";
 import type { Event, Speaker } from "../schema";
-import { EventDescription } from "./event-description";
 import { EventInfoPanel } from "./event-info-panel";
 import { EventJsonLd } from "./event-json-ld";
 
@@ -55,7 +55,7 @@ export function EventDetailsView({ event }: Readonly<{ event: Event }>) {
           />
           {event.description && (
             <DetailBlock title={t("details.presentation")}>
-              <EventDescription html={event.description} />
+              <RichText html={event.description} />
             </DetailBlock>
           )}
           {event.speakers.length > 0 && (
