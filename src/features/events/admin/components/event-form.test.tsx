@@ -3,14 +3,14 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ActionState } from "@/core/auth/admin-action";
 import { makeEventAdminPayload } from "@/test/factories";
-import { uploadImageAction } from "@/features/media/actions";
+import { uploadImageAction } from "@/core/media/actions";
 import { renderWithProviders } from "@/test/render";
 import { createEventAction, updateEventAction } from "../actions";
 import { eventAdminSchema, type EventAdmin, type EventAdminPayload } from "../schema";
 import { EventForm } from "./event-form";
 
 vi.mock("../actions", () => ({ createEventAction: vi.fn(), updateEventAction: vi.fn() }));
-vi.mock("@/features/media/actions", () => ({ uploadImageAction: vi.fn() }));
+vi.mock("@/core/media/actions", () => ({ uploadImageAction: vi.fn() }));
 
 const createMock = vi.mocked(createEventAction);
 const updateMock = vi.mocked(updateEventAction);
@@ -325,7 +325,7 @@ describe("EventForm", () => {
     renderForm({ event, readOnly: true });
 
     expect(
-      screen.getByText("Lecture seule : votre compte ne peut pas modifier les événements."),
+      screen.getByText("Lecture seule : votre compte ne peut pas modifier ce contenu."),
     ).toBeInTheDocument();
     expect(textbox("Titre")).toBeDisabled();
     expect(textbox("Nom")).toBeDisabled();

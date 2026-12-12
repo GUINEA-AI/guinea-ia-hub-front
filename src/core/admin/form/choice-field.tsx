@@ -9,22 +9,20 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
-import type { EventFormValues } from "../schema";
 import { CONTROL_CLASS, FormField } from "./form-field";
 
-type ChoiceName = "category" | "format" | "registrationMode";
-
 type ChoiceFieldProps = {
-  name: ChoiceName;
+  name: string;
   label: string;
   options: readonly { value: string; label: string }[];
   /** Texte affiché tant qu'aucune option n'est choisie. */
   placeholder?: string;
   disabled?: boolean;
+  required?: boolean;
 };
 
 /**
- * Liste de choix du formulaire. Une liste native (`<select>`) ouvre un menu dessiné par le système,
+ * Liste de choix d'un formulaire du back-office. Une liste native (`<select>`) ouvre un menu dessiné par le système,
  * qu'on ne peut pas styler : on passe par le `Select` de shadcn (Base UI), au clavier comme à la
  * souris, avec le libellé et les erreurs reliés au bouton qui l'ouvre.
  */
@@ -34,11 +32,12 @@ export function ChoiceField({
   options,
   placeholder,
   disabled = false,
+  required = true,
 }: Readonly<ChoiceFieldProps>) {
-  const { control } = useFormContext<EventFormValues>();
+  const { control } = useFormContext();
 
   return (
-    <FormField name={name} label={label} required>
+    <FormField name={name} label={label} required={required}>
       {(props) => (
         <Controller
           control={control}

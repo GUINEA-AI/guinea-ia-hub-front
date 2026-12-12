@@ -7,7 +7,7 @@ import type { ActionState } from "@/core/auth/admin-action";
 import { cn } from "@/lib/utils";
 import { changeEventStatusAction, deleteEventAction } from "../actions";
 import { canDelete, STATUS_ACTIONS, type EventAdmin, type StatusAction } from "../schema";
-import { ConfirmDialog } from "./confirm-dialog";
+import { ConfirmDialog } from "@/core/admin/confirm-dialog";
 
 type StatusActionsProps = {
   event: Pick<EventAdmin, "id" | "status" | "publishedAt">;
