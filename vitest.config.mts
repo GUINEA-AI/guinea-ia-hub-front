@@ -5,6 +5,8 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
+      // Les tests tournent hors de React Server Components : le marqueur ne doit pas y lever d'erreur.
+      "server-only": fileURLToPath(new URL("./node_modules/server-only/empty.js", import.meta.url)),
     },
   },
   test: {
@@ -14,6 +16,7 @@ export default defineConfig({
       NEXT_PUBLIC_SITE_URL: "http://localhost:3000",
       NEXT_PUBLIC_API_URL: "http://localhost:8000/api",
       MOCK_MODULES: "*",
+      TRUSTED_PROXY_COUNT: "1",
     },
     include: ["src/**/*.test.{ts,tsx}"],
     server: {

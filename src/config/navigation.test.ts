@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import { getPathname } from "@/i18n/navigation";
 import { isModuleEnabled, modules, type ModuleId } from "./modules";
 import {
+  adminNav,
   footerNav,
+  getAdminNav,
   getFooterNav,
   getJoinItem,
   getNavItems,
@@ -67,5 +69,22 @@ describe("getJoinItem", () => {
 
   it("ne renvoie rien si le module est inactif", () => {
     expect(getJoinItem(projectsItem)).toBeUndefined();
+  });
+});
+
+describe("getAdminNav", () => {
+  it("montre le tableau de bord et les événements avec les droits correspondants", () => {
+    const groups = getAdminNav({ permissions: ["dashboard:read", "events:read"] });
+
+    expect(groups).toEqual(adminNav);
+    expect(
+      groups.flatMap((group) =>
+        group.items.map((item) => getPathname({ href: item.href, locale: "fr" })),
+      ),
+    ).toEqual(["/fr/admin", "/fr/admin/evenements"]);
+  });
+
+  it("masque les entrées sans la permission, et les rubriques vides", () => {
+    expect(getAdminNav({ permissions: ["dashboard:read"] })).toEqual([adminNav[0]]);
   });
 });

@@ -1,12 +1,40 @@
 import { z } from "zod";
-import { env } from "@/lib/env";
+import { publicEnv } from "@/lib/public-env";
 
 // Conventions communes à toutes les ressources de l'API. Le backend fait foi : ses schémas sont dans
 // guinee-ia-back/app/schemas, et sa documentation sur /docs.
 
-/** Les endpoints publics ne renvoient que `published` ; `draft` et `archived` sont réservés à l'admin. */
-export const statusSchema = z.enum(["draft", "published", "archived"]);
-export type Status = z.infer<typeof statusSchema>;
+/**
+ * Liste fermée dont l'API envoie les libellés (« Présentiel ») : le front les traduit en codes
+ * stables (`onsite`), pour que ses textes et sa logique ne dépendent pas de l'orthographe du backend.
+ * `codes` donne les options des listes du back-office, `labelOf` le libellé à renvoyer à l'API.
+ */
+export function labelEnum<const Labels extends Record<string, string>>(labels: Labels) {
+  type Label = keyof Labels & string;
+  type Code = Labels[Label];
+  const values = Object.keys(labels) as [Label, ...Label[]];
+  const codes = Object.values(labels) as [Code, ...Code[]];
+  const schema = z.enum(values).transform((label): Code => labels[label]);
+  return Object.assign(schema, {
+    codes,
+    labelOf: (code: Code): Label => values[codes.indexOf(code)],
+  });
+}
+
+/**
+ * Statut de publication (`ContentStatus` du backend). Les endpoints publics ne renvoient que les
+ * contenus publiés ; les quatre statuts n'apparaissent que dans le back-office.
+ */
+export const contentStatusSchema = labelEnum({
+  Brouillon: "draft",
+  Publié: "published",
+  Dépublié: "unpublished",
+  Archivé: "archived",
+});
+export type Status = z.output<typeof contentStatusSchema>;
+
+/** Statut déjà traduit en code, pour les données simulées. */
+export const statusSchema = z.enum(contentStatusSchema.codes);
 
 /** Date ISO 8601 avec fuseau, par exemple `2026-12-05T09:30:00Z`. */
 export const isoDateTimeSchema = z.iso.datetime({ offset: true });
@@ -26,16 +54,7 @@ export type Image = z.infer<typeof imageSchema>;
 export const mediaUrlSchema = z
   .string()
   .min(1)
-  .transform((url) => new URL(url, env.NEXT_PUBLIC_API_URL).href);
-
-/**
- * Liste fermée dont l'API envoie les libellés (« Présentiel ») : le front les traduit en codes
- * stables (`onsite`), pour que ses textes et sa logique ne dépendent pas de l'orthographe du backend.
- */
-export function labelEnum<const Labels extends Record<string, string>>(labels: Labels) {
-  const values = Object.keys(labels) as [keyof Labels & string, ...(keyof Labels & string)[]];
-  return z.enum(values).transform((label): Labels[keyof Labels] => labels[label]);
-}
+  .transform((url) => new URL(url, publicEnv.NEXT_PUBLIC_API_URL).href);
 
 /** Page de résultats, côté front : numéro de page plutôt qu'offset. */
 export interface Paginated<T> {

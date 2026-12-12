@@ -1,6 +1,7 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
+import { setPathname } from "@/test/pathname";
 import { renderWithProviders } from "@/test/render";
 import { MobileNav } from "./mobile-nav";
 
@@ -58,6 +59,27 @@ describe("MobileNav", () => {
     await user.click(within(dialog).getByRole("button", { name: "Fermer le menu" }));
 
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  });
+
+  it("prend le nom de navigation et les liens exacts du back-office", async () => {
+    setPathname("/fr/admin/evenements");
+    const user = userEvent.setup();
+    renderWithProviders(
+      <MobileNav
+        label="Navigation de l'administration"
+        items={[
+          { href: "/admin", label: "Tableau de bord", exact: true },
+          { href: "/admin/evenements", label: "Événements" },
+        ]}
+      />,
+    );
+    await user.click(screen.getByRole("button", { name: "Ouvrir le menu" }));
+
+    const nav = within(
+      await screen.findByRole("navigation", { name: "Navigation de l'administration" }),
+    );
+    expect(nav.getByRole("link", { name: "Tableau de bord" })).not.toHaveAttribute("aria-current");
+    expect(nav.getByRole("link", { name: "Événements" })).toHaveAttribute("aria-current", "page");
   });
 
   it("n'affiche pas Rejoindre si le module est inactif", async () => {

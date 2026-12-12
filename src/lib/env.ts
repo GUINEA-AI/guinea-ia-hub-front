@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { modules, type ModuleId } from "@/config/modules";
+import { publicEnvSchema } from "./public-env";
 
 const MODULE_IDS = Object.keys(modules) as [ModuleId, ...ModuleId[]];
 
@@ -17,10 +18,19 @@ const mockModulesSchema = z
   )
   .pipe(z.array(z.enum([ALL_MODULES, ...MODULE_IDS])));
 
-const envSchema = z.object({
-  NEXT_PUBLIC_SITE_URL: z.url(),
-  NEXT_PUBLIC_API_URL: z.url(),
+// Nombre de proxys de confiance devant Next (Nginx, hébergeur), qui ajoutent chacun l'adresse qu'ils
+// voient à la fin de X-Forwarded-For. Next garde tel quel un en-tête envoyé par le client : seules les
+// adresses ajoutées par ces proxys sont fiables. 0 = Next exposé directement, aucune n'est fiable.
+const trustedProxyCountSchema = z
+  .string()
+  .regex(/^\d+$/, "nombre entier attendu")
+  .transform(Number)
+  .pipe(z.number().int().max(5));
+
+// Serveur uniquement : le navigateur n'a que les variables publiques (`lib/public-env.ts`).
+const envSchema = publicEnvSchema.extend({
   MOCK_MODULES: mockModulesSchema,
+  TRUSTED_PROXY_COUNT: trustedProxyCountSchema,
 });
 
 export type Env = z.infer<typeof envSchema>;
@@ -37,4 +47,5 @@ export const env = parseEnv({
   NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
   NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
   MOCK_MODULES: process.env.MOCK_MODULES,
+  TRUSTED_PROXY_COUNT: process.env.TRUSTED_PROXY_COUNT,
 });

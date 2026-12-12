@@ -236,5 +236,265 @@
       "description": "C'est gratuit. Vous recevrez les dates des prochains ateliers et les appels à projets.",
       "join": "Devenir membre"
     }
+  },
+  "Admin": {
+    "metadata": {
+      "title": "Administration"
+    },
+    "auth": {
+      "title": "Connexion",
+      "eyebrow": "Espace d'administration",
+      "description": "Entrez vos identifiants pour gérer les contenus du site.",
+      "email": "Adresse e-mail",
+      "emailPlaceholder": "prenom.nom@guinea-ia.org",
+      "password": "Mot de passe",
+      "showPassword": "Afficher le mot de passe",
+      "noAccount": "Pas encore de compte ? Demandez une invitation à un administrateur.",
+      "submit": "Se connecter",
+      "submitting": "Connexion…",
+      "backToSite": "Retour au site",
+      "panelTitle": "Faire de la Guinée un acteur de l'IA, <muted>pas seulement un consommateur.</muted>",
+      "panelDescription": "L'espace de l'équipe pour publier les événements et les contenus du site.",
+      "logout": "Se déconnecter",
+      "sessionEnded": "Votre session a pris fin. Reconnectez-vous pour continuer.",
+      "errors": {
+        "invalidInput": "Saisissez une adresse e-mail valide et votre mot de passe.",
+        "invalidCredentials": "Identifiants incorrects.",
+        "locked": "Compte verrouillé, réessayez plus tard.",
+        "tooMany": "Trop de tentatives. Réessayez dans une minute.",
+        "unavailable": "Connexion impossible pour le moment. Réessayez dans un instant."
+      }
+    },
+    "nav": {
+      "label": "Navigation de l'administration",
+      "collapse": "Réduire le menu",
+      "expand": "Déplier le menu",
+      "groups": {
+        "overview": "Vue d'ensemble",
+        "content": "Contenus"
+      },
+      "items": {
+        "dashboard": "Tableau de bord",
+        "events": "Événements"
+      }
+    },
+    "header": {
+      "viewSite": "Voir le site",
+      "account": "Compte"
+    },
+    "dashboard": {
+      "title": "Tableau de bord",
+      "greeting": "Bonjour, {name}",
+      "description": "Les statistiques du site arriveront ici. En attendant, voici les raccourcis.",
+      "newEvent": "Nouvel événement",
+      "viewEvents": "Voir les événements"
+    },
+    "forbidden": {
+      "title": "Accès refusé",
+      "description": "Votre compte n'a pas accès à cette page. Demandez à un administrateur si vous en avez besoin.",
+      "back": "Retour au tableau de bord"
+    },
+    "status": {
+      "draft": "Brouillon",
+      "published": "Publié",
+      "unpublished": "Dépublié",
+      "archived": "Archivé"
+    },
+    "events": {
+      "title": "Événements",
+      "description": "Créez les événements, complétez-les, puis publiez-les sur le site.",
+      "new": "Nouvel événement",
+      "filters": {
+        "status": "Filtrer par statut",
+        "allStatuses": "Tous",
+        "statuses": {
+          "draft": "Brouillons",
+          "published": "Publiés",
+          "unpublished": "Dépubliés",
+          "archived": "Archivés"
+        },
+        "period": "Période",
+        "allPeriods": "Toutes les dates",
+        "upcoming": "À venir",
+        "past": "Passés",
+        "search": "Rechercher",
+        "searchPlaceholder": "Titre, lieu ou organisateur"
+      },
+      "list": {
+        "caption": "Événements, page {page}",
+        "results": "{count, plural, =1 {# événement} other {# événements}}",
+        "title": "Titre",
+        "date": "Date",
+        "category": "Catégorie",
+        "status": "Statut",
+        "actions": "Actions",
+        "viewOnSite": "Voir sur le site",
+        "viewOnSiteLabel": "Voir sur le site : {title} (nouvel onglet)",
+        "dateTime": "{date} à {time}"
+      },
+      "empty": {
+        "filteredTitle": "Aucun événement pour ces filtres.",
+        "filteredDescription": "Changez de statut ou de période, ou effacez la recherche.",
+        "clearFilters": "Effacer les filtres",
+        "firstTitle": "Créez votre premier événement.",
+        "firstDescription": "Il sera enregistré en brouillon : vous le publierez quand il sera prêt.",
+        "noneTitle": "Aucun événement pour le moment.",
+        "noneDescription": "Les événements créés par l'équipe apparaîtront ici."
+      },
+      "errors": {
+        "invalid": "Valeur invalide.",
+        "required": "Ce champ est obligatoire.",
+        "titleLength": "Le titre doit faire entre 3 et 160 caractères.",
+        "titleText": "Le titre doit contenir au moins une lettre ou un chiffre.",
+        "summaryLength": "Le résumé fait 300 caractères au plus.",
+        "organizerLength": "L'organisateur doit faire entre 2 et 160 caractères.",
+        "dateInvalid": "Saisissez une date et une heure valides.",
+        "endsBeforeStart": "La fin doit être postérieure au début.",
+        "tooLong": "Un événement dure 31 jours au plus.",
+        "locationLength": "Le lieu fait 200 caractères au plus.",
+        "locationRequired": "Indiquez le lieu : il est obligatoire en présentiel et en hybride.",
+        "registrationUrlRequired": "Indiquez le lien d'inscription.",
+        "urlInvalid": "Saisissez une adresse complète, qui commence par https://.",
+        "capacityRange": "La capacité va de 1 à 100 000 places.",
+        "speakerName": "Le nom doit faire entre 2 et 120 caractères.",
+        "speakerRole": "La fonction fait 160 caractères au plus.",
+        "speakersCount": "30 intervenants au plus.",
+        "descriptionLength": "La présentation fait 50 000 caractères au plus.",
+        "coverImageUrl": "Saisissez une adresse qui commence par https:// ou par /media/.",
+        "metaTitleLength": "Le titre de référencement fait 70 caractères au plus.",
+        "metaDescriptionLength": "La description de référencement fait 170 caractères au plus."
+      },
+      "form": {
+        "sections": {
+          "info": "Informations",
+          "schedule": "Date et lieu",
+          "registration": "Inscription",
+          "speakers": "Intervenants",
+          "description": "Présentation",
+          "cover": "Image de couverture",
+          "seo": "Référencement"
+        },
+        "title": "Titre",
+        "summary": "Résumé",
+        "summaryHelp": "Une ou deux phrases, affichées sur les cartes de l'agenda.",
+        "category": "Catégorie",
+        "categoryPlaceholder": "Choisir une catégorie",
+        "isFeatured": "Mettre en avant",
+        "isFeaturedHelp": "L'événement passe en tête sur l'accueil.",
+        "organizer": "Organisateur",
+        "startsAt": "Début",
+        "endsAt": "Fin",
+        "timeZoneHelp": "À l'heure de Conakry.",
+        "endsAtHelp": "Facultative. À l'heure de Conakry.",
+        "format": "Format",
+        "formats": {
+          "onsite": "Présentiel",
+          "online": "En ligne",
+          "hybrid": "Hybride"
+        },
+        "location": "Lieu",
+        "locationHelp": "Obligatoire en présentiel et en hybride.",
+        "registrationMode": "Mode d'inscription",
+        "registrationModes": {
+          "none": "Aucune inscription",
+          "internal": "Formulaire du site",
+          "external": "Lien externe"
+        },
+        "registrationUrl": "Lien d'inscription",
+        "capacity": "Nombre de places",
+        "capacityHelp": "Facultatif. Laissez vide s'il n'y a pas de limite.",
+        "speakerName": "Nom",
+        "speakerRole": "Fonction",
+        "speakerLegend": "Intervenant {index}",
+        "noSpeakers": "Aucun intervenant pour le moment.",
+        "addSpeaker": "Ajouter un intervenant",
+        "removeSpeaker": "Retirer l'intervenant {index}",
+        "moveUp": "Monter l'intervenant {index}",
+        "moveDown": "Descendre l'intervenant {index}",
+        "description": "Présentation de l'événement",
+        "coverImageUrl": "Adresse de l'image",
+        "coverImageUrlHelp": "Remplie par l'envoi d'une image, ou collez une adresse qui commence par https:// ou par /media/. Sans image, la fiche affiche une couverture générée.",
+        "coverPreview": "Aperçu de l'image de couverture",
+        "metaTitle": "Titre pour les moteurs de recherche",
+        "metaTitleHelp": "Laissé vide, le titre de l'événement est utilisé.",
+        "metaDescription": "Description pour les moteurs de recherche",
+        "metaDescriptionHelp": "Laissée vide, le résumé est utilisé.",
+        "counter": "{count} / {max}",
+        "create": "Créer le brouillon",
+        "creating": "Création…",
+        "save": "Enregistrer",
+        "saving": "Enregistrement…",
+        "unsaved": "Modifications non enregistrées.",
+        "readOnly": "Lecture seule : votre compte ne peut pas modifier les événements."
+      },
+      "editor": {
+        "back": "Tous les événements",
+        "newTitle": "Nouvel événement",
+        "newDescription": "L'événement est créé en brouillon : vous le publierez quand il sera prêt.",
+        "viewPublic": "Voir la fiche",
+        "viewPublicLabel": "Voir la fiche publique (nouvel onglet)",
+        "updatedAt": "Modifié le {date} à {time}",
+        "notFoundTitle": "Événement introuvable.",
+        "notFoundDescription": "Il a peut-être été supprimé. Retrouvez les autres dans la liste."
+      }
+    },
+    "actions": {
+      "label": "Actions sur l'événement",
+      "publish": "Publier",
+      "unpublish": "Dépublier",
+      "archive": "Archiver",
+      "restore": "Remettre en brouillon",
+      "delete": "Supprimer"
+    },
+    "confirm": {
+      "cancel": "Annuler",
+      "archiveTitle": "Archiver cet événement ?",
+      "archiveDescription": "Il n'apparaîtra plus sur le site. Vous pourrez le remettre en brouillon plus tard.",
+      "deleteTitle": "Supprimer ce brouillon ?",
+      "deleteDescription": "Le brouillon sera supprimé définitivement. Cette action ne peut pas être annulée.",
+      "deleteConfirm": "Supprimer définitivement",
+      "leaveTitle": "Quitter sans enregistrer ?",
+      "leaveDescription": "Vos modifications de cet événement seront perdues.",
+      "leaveConfirm": "Quitter sans enregistrer",
+      "stay": "Rester sur la page"
+    },
+    "media": {
+      "choose": "Choisir une image",
+      "uploading": "Envoi en cours…",
+      "hint": "JPEG, PNG ou WebP, 8 Mo au plus.",
+      "uploaded": "Image envoyée.",
+      "errors": {
+        "missing": "Choisissez une image.",
+        "type": "Choisissez une image JPEG, PNG ou WebP.",
+        "size": "L'image dépasse 8 Mo : choisissez-en une plus légère.",
+        "unavailable": "L'envoi d'images n'est pas encore disponible sur le serveur. En attendant, collez l'adresse de l'image."
+      }
+    },
+    "richText": {
+      "toolbar": "Mise en forme",
+      "heading2": "Titre de section",
+      "heading3": "Sous-titre",
+      "bold": "Gras",
+      "italic": "Italique",
+      "bulletList": "Liste à puces",
+      "orderedList": "Liste numérotée",
+      "link": "Lien",
+      "linkUrl": "Adresse du lien",
+      "applyLink": "Appliquer",
+      "removeLink": "Retirer le lien",
+      "undo": "Annuler la dernière modification",
+      "redo": "Rétablir"
+    },
+    "feedback": {
+      "forbidden": "Votre compte n'a pas le droit de faire cette action.",
+      "unavailable": "L'action n'a pas abouti. Réessayez dans un instant.",
+      "invalid": "Certains champs sont à corriger.",
+      "saved": "Modifications enregistrées.",
+      "unchanged": "Aucune modification à enregistrer.",
+      "publish": "Événement publié : il est en ligne.",
+      "unpublish": "Événement dépublié : il n'est plus sur le site.",
+      "archive": "Événement archivé.",
+      "restore": "Événement remis en brouillon."
+    }
   }
 }

@@ -1,4 +1,6 @@
 import type { Messages } from "next-intl";
+import { ADMIN_HOME } from "@/core/auth/paths";
+import { can, type CurrentUser, type Permission } from "@/core/auth/user";
 import { isModuleEnabled, type ModuleId } from "./modules";
 
 export type NavItem = {
@@ -64,4 +66,70 @@ export function getFooterNav(groups: readonly NavGroup[] = footerNav): NavGroup[
 
 export function getJoinItem(item: NavItem = joinItem): NavItem | undefined {
   return isModuleEnabled(item.module) ? item : undefined;
+}
+
+/** Pages du back-office, sans la langue. */
+export const adminRoutes = {
+  dashboard: ADMIN_HOME,
+  events: `${ADMIN_HOME}/evenements`,
+  newEvent: `${ADMIN_HOME}/evenements/nouveau`,
+  event: (id: string) => `${ADMIN_HOME}/evenements/${encodeURIComponent(id)}`,
+} as const;
+
+/**
+ * Icône d'une entrée, par son nom : la barre latérale est un composant client, qui ne peut pas
+ * recevoir de composant React en prop depuis le serveur.
+ */
+export type AdminNavIcon = "dashboard" | "events";
+
+export type AdminNavItem = {
+  href: string;
+  labelKey: `Admin.nav.items.${keyof Messages["Admin"]["nav"]["items"]}`;
+  icon: AdminNavIcon;
+  /** L'entrée n'apparaît qu'avec cette permission. */
+  permission: Permission;
+  /** Actif seulement sur ce chemin exact, pas sur ses sous-pages. */
+  exact?: boolean;
+};
+
+export type AdminNavGroup = {
+  titleKey: `Admin.nav.groups.${keyof Messages["Admin"]["nav"]["groups"]}`;
+  items: readonly AdminNavItem[];
+};
+
+/** Barre latérale du back-office, par rubriques. Les actualités rejoindront « Contenus » en S5. */
+export const adminNav: readonly AdminNavGroup[] = [
+  {
+    titleKey: "Admin.nav.groups.overview",
+    items: [
+      {
+        href: adminRoutes.dashboard,
+        labelKey: "Admin.nav.items.dashboard",
+        icon: "dashboard",
+        permission: "dashboard:read",
+        exact: true,
+      },
+    ],
+  },
+  {
+    titleKey: "Admin.nav.groups.content",
+    items: [
+      {
+        href: adminRoutes.events,
+        labelKey: "Admin.nav.items.events",
+        icon: "events",
+        permission: "events:read",
+      },
+    ],
+  },
+];
+
+/** Les entrées que l'utilisateur a le droit de voir, sans les rubriques devenues vides. */
+export function getAdminNav(
+  user: Pick<CurrentUser, "permissions">,
+  groups: readonly AdminNavGroup[] = adminNav,
+): AdminNavGroup[] {
+  return groups
+    .map((group) => ({ ...group, items: group.items.filter((item) => can(user, item.permission)) }))
+    .filter((group) => group.items.length > 0);
 }

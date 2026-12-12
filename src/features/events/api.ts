@@ -7,7 +7,8 @@ import { mockEvents, type MockEvent } from "./mock";
 import { isEventPast, type EventPeriod } from "./period";
 import { eventSchema, eventSummarySchema, type Event, type EventSummary } from "./schema";
 
-const CACHE_TAG = "events";
+/** Étiquette du cache des pages publiques, invalidée par chaque action du back-office (`updateTag`). */
+export const EVENTS_CACHE_TAG = "events";
 const DEFAULT_LIMIT = 10;
 
 type ListOptions = { limit?: number };
@@ -44,7 +45,7 @@ export async function getEvents(
 ): Promise<Paginated<EventSummary>> {
   "use cache";
   cacheLife("hours");
-  cacheTag(CACHE_TAG);
+  cacheTag(EVENTS_CACHE_TAG);
   if (isMockMode("events")) return mockEventPage(when, page, pageSize);
   return apiGet(
     `/v1/events?when=${when}&${pageQuery(page, pageSize)}`,
@@ -81,7 +82,7 @@ export async function getRelatedEvents(slug: string, limit: number) {
 export async function getEventBySlug(slug: string): Promise<Event | null> {
   "use cache";
   cacheLife("hours");
-  cacheTag(CACHE_TAG);
+  cacheTag(EVENTS_CACHE_TAG);
   if (isMockMode("events")) {
     const event = publishedMocks(Date.now()).find((item) => item.slug === slug);
     return event ? eventSchema.parse(event) : null;
