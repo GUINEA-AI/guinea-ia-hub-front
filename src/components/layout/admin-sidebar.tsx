@@ -5,7 +5,11 @@ import {
   ChevronDownIcon,
   ChevronsLeftIcon,
   ChevronsRightIcon,
+  HashIcon,
+  InfoIcon,
   LayoutDashboardIcon,
+  SettingsIcon,
+  UsersIcon,
   type LucideIcon,
 } from "lucide-react";
 import Image from "next/image";
@@ -24,6 +28,10 @@ export type AdminNavSection = { title: string; items: readonly AdminNavEntry[] }
 const ICONS: Record<AdminNavIcon, LucideIcon> = {
   dashboard: LayoutDashboardIcon,
   events: CalendarDaysIcon,
+  about: InfoIcon,
+  team: UsersIcon,
+  figures: HashIcon,
+  settings: SettingsIcon,
 };
 
 // Barre réduite ou non : une préférence du navigateur, gardée dans localStorage. La mémoire prend

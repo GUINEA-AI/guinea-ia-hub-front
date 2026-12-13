@@ -74,13 +74,19 @@ export const adminRoutes = {
   events: `${ADMIN_HOME}/evenements`,
   newEvent: `${ADMIN_HOME}/evenements/nouveau`,
   event: (id: string) => `${ADMIN_HOME}/evenements/${encodeURIComponent(id)}`,
+  about: `${ADMIN_HOME}/a-propos`,
+  team: `${ADMIN_HOME}/equipe`,
+  newTeamMember: `${ADMIN_HOME}/equipe/nouveau`,
+  teamMember: (id: string) => `${ADMIN_HOME}/equipe/${encodeURIComponent(id)}`,
+  keyFigures: `${ADMIN_HOME}/chiffres-cles`,
+  settings: `${ADMIN_HOME}/parametres`,
 } as const;
 
 /**
  * Icône d'une entrée, par son nom : la barre latérale est un composant client, qui ne peut pas
  * recevoir de composant React en prop depuis le serveur.
  */
-export type AdminNavIcon = "dashboard" | "events";
+export type AdminNavIcon = "dashboard" | "events" | "about" | "team" | "figures" | "settings";
 
 export type AdminNavItem = {
   href: string;
@@ -119,6 +125,35 @@ export const adminNav: readonly AdminNavGroup[] = [
         labelKey: "Admin.nav.items.events",
         icon: "events",
         permission: "events:read",
+      },
+    ],
+  },
+  {
+    titleKey: "Admin.nav.groups.site",
+    items: [
+      {
+        href: adminRoutes.about,
+        labelKey: "Admin.nav.items.about",
+        icon: "about",
+        permission: "site:manage",
+      },
+      {
+        href: adminRoutes.team,
+        labelKey: "Admin.nav.items.team",
+        icon: "team",
+        permission: "site:manage",
+      },
+      {
+        href: adminRoutes.keyFigures,
+        labelKey: "Admin.nav.items.keyFigures",
+        icon: "figures",
+        permission: "site:manage",
+      },
+      {
+        href: adminRoutes.settings,
+        labelKey: "Admin.nav.items.settings",
+        icon: "settings",
+        permission: "site:manage",
       },
     ],
   },

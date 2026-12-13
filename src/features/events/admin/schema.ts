@@ -39,8 +39,9 @@ export function canDelete(event: Readonly<Pick<EventAdmin, "publishedAt">>): boo
   return event.publishedAt === null;
 }
 
-/** Clé d'un message d'erreur du formulaire, sous `Admin.events.errors`. */
-export type EventErrorKey = keyof Messages["Admin"]["events"]["errors"];
+/** Clé d'un message d'erreur : sous `Admin.events.errors`, ou commun (`Admin.form.errors`). */
+export type EventErrorKey =
+  keyof Messages["Admin"]["events"]["errors"] | keyof Messages["Admin"]["form"]["errors"];
 
 export const DEFAULT_ORGANIZER = "Guinea AI";
 const MAX_DURATION_MS = 31 * 86_400_000;
