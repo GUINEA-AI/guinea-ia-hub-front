@@ -110,7 +110,7 @@ describe("UnsavedChangesGuard", () => {
     await user.click(screen.getByRole("link", { name: "Tous les événements" }));
 
     const dialog = await screen.findByRole("dialog", { name: "Quitter sans enregistrer ?" });
-    expect(dialog).toHaveTextContent("Vos modifications de cet événement seront perdues.");
+    expect(dialog).toHaveTextContent("Vos modifications seront perdues.");
     expect(navigate).not.toHaveBeenCalled();
     const stay = screen.getByRole("button", { name: "Rester sur la page" });
     await waitFor(() => expect(stay).toHaveFocus());

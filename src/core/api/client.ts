@@ -90,7 +90,7 @@ async function errorFromResponse(label: string, response: Response): Promise<Api
   return new ApiError(message, response.status, { code, fieldErrors: fieldErrorsOf(details) });
 }
 
-export type HttpMethod = "GET" | "POST" | "PATCH" | "DELETE";
+export type HttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 
 type RequestOptions = {
   body?: unknown;

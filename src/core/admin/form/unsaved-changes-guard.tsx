@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
-import { ConfirmDialog } from "./confirm-dialog";
+import { ConfirmDialog } from "../confirm-dialog";
 
 // Protège un formulaire modifié et pas encore enregistré :
 // - recharger, fermer l'onglet ou suivre un lien vers un autre site : l'avertissement du navigateur

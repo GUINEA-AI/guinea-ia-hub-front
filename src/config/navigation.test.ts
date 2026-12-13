@@ -73,15 +73,28 @@ describe("getJoinItem", () => {
 });
 
 describe("getAdminNav", () => {
-  it("montre le tableau de bord et les événements avec les droits correspondants", () => {
-    const groups = getAdminNav({ permissions: ["dashboard:read", "events:read"] });
+  it("montre toutes les entrées avec les droits correspondants", () => {
+    const groups = getAdminNav({ permissions: ["dashboard:read", "events:read", "site:manage"] });
 
     expect(groups).toEqual(adminNav);
     expect(
       groups.flatMap((group) =>
         group.items.map((item) => getPathname({ href: item.href, locale: "fr" })),
       ),
-    ).toEqual(["/fr/admin", "/fr/admin/evenements"]);
+    ).toEqual([
+      "/fr/admin",
+      "/fr/admin/evenements",
+      "/fr/admin/a-propos",
+      "/fr/admin/equipe",
+      "/fr/admin/chiffres-cles",
+      "/fr/admin/parametres",
+    ]);
+  });
+
+  it("réserve la rubrique Site à « site:manage »", () => {
+    const groups = getAdminNav({ permissions: ["dashboard:read", "events:read"] });
+
+    expect(groups.map((group) => group.titleKey)).not.toContain("Admin.nav.groups.site");
   });
 
   it("masque les entrées sans la permission, et les rubriques vides", () => {

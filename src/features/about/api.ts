@@ -5,6 +5,8 @@ import { mockAboutPage } from "./mock";
 import { aboutPageSchema, type AboutPage } from "./schema";
 
 export const ABOUT_CACHE_TAG = "about";
+/** Chiffres clés (affichés sur l'accueil, avec P12), vidés par le back-office. */
+export const KEY_FIGURES_CACHE_TAG = "key-figures";
 
 const byPosition = (a: { position: number }, b: { position: number }) => a.position - b.position;
 

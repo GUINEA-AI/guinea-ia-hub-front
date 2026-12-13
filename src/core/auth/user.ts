@@ -4,6 +4,7 @@ import { z } from "zod";
 export const PERMISSIONS = [
   "dashboard:read",
   "media:upload",
+  "site:manage",
   "events:read",
   "events:write",
   "events:publish",
