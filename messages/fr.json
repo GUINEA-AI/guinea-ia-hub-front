@@ -28,13 +28,7 @@
   "ComingSoon": {
     "title": "Bientôt disponible",
     "description": "Cette rubrique est en préparation. Elle sera en ligne dans les prochaines semaines.",
-    "itemDescription": "La fiche complète sera en ligne dans les prochaines semaines.",
-    "backToSection": "Voir la rubrique {section}",
     "sections": {
-      "news": {
-        "title": "Actualités",
-        "description": "Ce qui se passe dans la communauté."
-      },
       "join": {
         "title": "Devenir membre",
         "description": "L'adhésion est gratuite et ouverte à toute personne qui s'intéresse à l'IA en Guinée."
@@ -124,7 +118,15 @@
     "toggle": "Changer de thème"
   },
   "News": {
-    "empty": "Aucune actualité pour le moment."
+    "empty": "Aucune actualité pour le moment.",
+    "title": "Actualités",
+    "description": "Ce qui se passe dans la communauté : annonces, partenariats, projets et retours d'événements.",
+    "categories": "Catégories",
+    "allCategories": "Toutes",
+    "publishedOn": "Publié le {date}",
+    "by": "Par {author}",
+    "related": "À lire aussi",
+    "all": "Toutes les actualités"
   },
   "About": {
     "metadata": {

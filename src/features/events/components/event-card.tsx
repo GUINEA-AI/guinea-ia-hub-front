@@ -5,7 +5,7 @@ import { ToneBadge } from "@/components/common/tone-badge";
 import { Link } from "@/i18n/navigation";
 import { formatDate, scheduleValues } from "@/lib/dates";
 import { cn } from "@/lib/utils";
-import { eventCover } from "../cover";
+import { slugCover } from "@/lib/cover";
 import type { EventSummary } from "../schema";
 
 type EventCardProps = {
@@ -31,7 +31,7 @@ export function EventCard({ event, reversed = false }: Readonly<EventCardProps>)
       )}
     >
       <GeneratedCover
-        {...eventCover(event.slug)}
+        {...slugCover(event.slug)}
         label={event.category}
         className={cn("sm:aspect-auto", reversed && "sm:order-last")}
       />
