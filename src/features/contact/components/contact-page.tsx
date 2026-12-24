@@ -56,7 +56,7 @@ type ContactFormsProps = {
 export async function ContactForms({ searchParams }: Readonly<ContactFormsProps>) {
   const [request, choices] = await Promise.all([
     searchParams.then(parseContactRequest),
-    loadChoices(),
+    loadChoices("contact"),
   ]);
 
   return (

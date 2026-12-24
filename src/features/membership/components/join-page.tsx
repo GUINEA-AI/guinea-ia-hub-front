@@ -32,7 +32,7 @@ export function JoinBenefits() {
 
 /** Le formulaire, avec les listes du backend. À envelopper dans un Suspense. */
 export async function JoinFormLoader() {
-  return <JoinForm choices={await loadChoices()} />;
+  return <JoinForm choices={await loadChoices("membership")} />;
 }
 
 export function JoinFormSkeleton() {

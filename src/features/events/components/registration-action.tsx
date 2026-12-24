@@ -3,7 +3,7 @@ import { useTranslations } from "next-intl";
 import { buttonLinkVariants } from "@/components/common/button-link";
 import { cn } from "@/lib/utils";
 import type { Event } from "../schema";
-import { REGISTRATION_ANCHOR } from "./registration-form";
+import { REGISTRATION_ANCHOR } from "../registration/schema";
 
 type RegistrationActionProps = {
   event: Pick<
