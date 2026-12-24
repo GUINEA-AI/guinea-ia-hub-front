@@ -5,13 +5,11 @@ import { CheckboxField, EmailAndPhoneFields, TextInput } from "@/core/form/field
 import { PublicForm } from "@/core/form/public-form";
 import { registerToEventAction } from "../registration/actions";
 import {
+  REGISTRATION_ANCHOR,
   registrationDefaults,
   registrationInputSchema,
   type RegistrationFormValues,
 } from "../registration/schema";
-
-/** Ancre de la section d'inscription, visée par le bouton « S'inscrire » du panneau. */
-export const REGISTRATION_ANCHOR = "inscription";
 
 /** Inscription à un événement, sous sa présentation. */
 export function RegistrationForm({ slug, title }: Readonly<{ slug: string; title: string }>) {

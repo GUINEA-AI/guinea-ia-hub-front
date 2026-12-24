@@ -9,6 +9,9 @@ import { publicFormDefaults, publicFormShape } from "@/core/form/public-form-sch
 export type RegistrationErrorKey =
   keyof Messages["Events"]["registration"]["errors"] | keyof Messages["Forms"]["errors"];
 
+/** Ancre de la section d'inscription, visée par le bouton « S'inscrire » du panneau. */
+export const REGISTRATION_ANCHOR = "inscription";
+
 /** Inscription : `POST /api/v1/events/{slug}/registrations`. */
 export const registrationInputSchema = z.object({
   fullName: z
