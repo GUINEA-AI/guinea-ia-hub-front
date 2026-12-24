@@ -85,12 +85,24 @@
       "format": "Format",
       "presentation": "Présentation",
       "speakers": "Intervenants",
-      "organizer": "Organisateur"
+      "organizer": "Organisateur",
+      "places": "Places"
     },
     "registration": {
       "soon": "Les inscriptions ne sont pas encore ouvertes.",
       "none": "Aucune inscription n'est demandée pour cet événement.",
-      "ended": "Cet événement a déjà eu lieu."
+      "ended": "Cet événement a déjà eu lieu.",
+      "full": "Cet événement est complet.",
+      "formTitle": "S'inscrire",
+      "formDescription": "Réservez votre place pour « {title} ». Vous recevrez une confirmation par e-mail.",
+      "fullName": "Nom complet",
+      "consent": "J'accepte que Guinea AI utilise ces informations pour gérer mon inscription.",
+      "consentHelp": "Elles servent à vous envoyer les informations pratiques de l'événement.",
+      "submit": "Confirmer mon inscription",
+      "errors": {
+        "nameLength": "Entre 2 et 150 caractères.",
+        "consentRequired": "Cochez cette case pour vous inscrire."
+      }
     },
     "related": "Prochains rendez-vous",
     "all": "Tous les événements",
@@ -98,7 +110,8 @@
       "onsite": "Présentiel",
       "online": "En ligne",
       "hybrid": "Hybride"
-    }
+    },
+    "places": "{count, plural, =0 {Complet} =1 {# place restante} other {# places restantes}}"
   },
   "Theme": {
     "toggle": "Changer de thème"
@@ -459,7 +472,23 @@
         "newTitle": "Nouvel événement",
         "newDescription": "L'événement est créé en brouillon : vous le publierez quand il sera prêt.",
         "notFoundTitle": "Événement introuvable.",
-        "notFoundDescription": "Il a peut-être été supprimé. Retrouvez les autres dans la liste."
+        "notFoundDescription": "Il a peut-être été supprimé. Retrouvez les autres dans la liste.",
+        "registrations": "Voir les inscrits"
+      },
+      "registrations": {
+        "title": "Inscrits : {title}",
+        "back": "Retour à l'événement",
+        "count": "{count, plural, =0 {Aucun inscrit} =1 {# inscrit} other {# inscrits}} sur {capacity} places.",
+        "countUnlimited": "{count, plural, =0 {Aucun inscrit} =1 {# inscrit} other {# inscrits}}, sans limite de places.",
+        "export": "Exporter en CSV",
+        "caption": "Inscrits, page {page}",
+        "name": "Nom",
+        "email": "E-mail",
+        "phone": "Téléphone",
+        "createdAt": "Inscrit le",
+        "dateTime": "{date} à {time}",
+        "emptyTitle": "Aucun inscrit pour le moment.",
+        "emptyDescription": "Les inscriptions faites sur la fiche de l'événement apparaîtront ici."
       }
     },
     "news": {

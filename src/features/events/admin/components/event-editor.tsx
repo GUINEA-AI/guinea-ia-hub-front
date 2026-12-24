@@ -14,6 +14,8 @@ type EventEditorProps = {
   canPublish: boolean;
   /** `media:upload` : envoi de l'image de couverture depuis l'appareil. */
   canUpload?: boolean;
+  /** `registrations:read` : lien vers les inscrits, en mode « Formulaire interne ». */
+  canViewRegistrations?: boolean;
 };
 
 /** Page d'un événement du back-office, nouveau ou existant. */
@@ -22,6 +24,7 @@ export function EventEditor({
   canWrite,
   canPublish,
   canUpload = false,
+  canViewRegistrations = false,
 }: Readonly<EventEditorProps>) {
   const t = useTranslations("Admin.events.editor");
   const locale = useLocale();
@@ -32,6 +35,11 @@ export function EventEditor({
       kind="event"
       item={event}
       publicHref={`/evenements/${event?.slug}`}
+      extraLink={
+        canViewRegistrations && event?.registrationMode === "internal"
+          ? { href: adminRoutes.registrations(id), label: t("registrations") }
+          : undefined
+      }
       back={{ href: adminRoutes.events, label: t("back") }}
       newTitle={t("newTitle")}
       newDescription={t("newDescription")}

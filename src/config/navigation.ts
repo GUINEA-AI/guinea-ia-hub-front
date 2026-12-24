@@ -74,6 +74,9 @@ export const adminRoutes = {
   events: `${ADMIN_HOME}/evenements`,
   newEvent: `${ADMIN_HOME}/evenements/nouveau`,
   event: (id: string) => `${ADMIN_HOME}/evenements/${encodeURIComponent(id)}`,
+  registrations: (id: string) => `${ADMIN_HOME}/evenements/${encodeURIComponent(id)}/inscrits`,
+  registrationsExport: (id: string) =>
+    `${ADMIN_HOME}/evenements/${encodeURIComponent(id)}/inscrits/export`,
   news: `${ADMIN_HOME}/actualites`,
   newArticle: `${ADMIN_HOME}/actualites/nouveau`,
   article: (id: string) => `${ADMIN_HOME}/actualites/${encodeURIComponent(id)}`,

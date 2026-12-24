@@ -18,6 +18,7 @@ export default adminRoute<PageProps<"/[locale]/admin/evenements/[id]">>(
         canWrite={can(user, "events:write")}
         canPublish={can(user, "events:publish")}
         canUpload={can(user, "media:upload")}
+        canViewRegistrations={can(user, "registrations:read")}
       />
     );
   },

@@ -1,5 +1,5 @@
 import "server-only";
-import { ApiError } from "@/core/api/client";
+import { ApiError, type ApiFile } from "@/core/api/client";
 import {
   contentStatusSchema,
   pageQuery,
@@ -7,7 +7,8 @@ import {
   type Paginated,
   type Status,
 } from "@/core/api/types";
-import { authorizedRequest } from "@/core/auth/dal";
+import { authorizedDownload, authorizedRequest } from "@/core/auth/dal";
+import { registrationSchema, type Registration } from "../registration/schema";
 import type { EventPeriod } from "../period";
 import type { EventCategory } from "../schema";
 import { ADMIN_PAGE_SIZE } from "./query";
@@ -74,4 +75,20 @@ export async function deleteEvent(id: string): Promise<void> {
 /** Publie, dépublie, archive ou remet en brouillon. */
 export async function changeEventStatus(id: string, action: StatusAction): Promise<EventAdmin> {
   return authorizedRequest("POST", `${eventPath(id)}/${action}`, { schema: eventAdminSchema });
+}
+
+/** Une page des inscrits d'un événement. */
+export async function listRegistrations(id: string, page = 1): Promise<Paginated<Registration>> {
+  return authorizedRequest(
+    "GET",
+    `${eventPath(id)}/registrations?${pageQuery(page, ADMIN_PAGE_SIZE)}`,
+    {
+      schema: paginatedSchema(registrationSchema),
+    },
+  );
+}
+
+/** Export CSV des inscrits (tracé dans le journal du backend). */
+export async function exportRegistrations(id: string): Promise<ApiFile> {
+  return authorizedDownload(`${eventPath(id)}/registrations/export`);
 }
