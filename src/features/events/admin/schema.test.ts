@@ -1,11 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { makeEventAdminPayload } from "@/test/factories";
 import {
-  canDelete,
   eventAdminSchema,
   eventInputSchema,
   pickChanges,
-  STATUS_ACTIONS,
   toEventFormValues,
   type EventFormValues,
 } from "./schema";
@@ -46,22 +44,6 @@ describe("eventAdminSchema", () => {
   it("refuse un statut inconnu", () => {
     const payload = { ...makeEventAdminPayload(), status: "Supprimé" };
     expect(eventAdminSchema.safeParse(payload).success).toBe(false);
-  });
-});
-
-describe("statuts", () => {
-  it("propose les transitions du backend", () => {
-    expect(STATUS_ACTIONS).toEqual({
-      draft: ["publish", "archive"],
-      published: ["unpublish", "archive"],
-      unpublished: ["publish", "archive"],
-      archived: ["restore"],
-    });
-  });
-
-  it("ne permet de supprimer qu'un événement jamais publié", () => {
-    expect(canDelete({ publishedAt: null })).toBe(true);
-    expect(canDelete({ publishedAt: "2026-11-02T09:00:00Z" })).toBe(false);
   });
 });
 

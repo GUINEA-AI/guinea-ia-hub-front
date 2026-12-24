@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowLeftIcon, ExternalLinkIcon } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { adminRoutes } from "@/config/navigation";
 import type { ActionState } from "@/core/auth/admin-action";
@@ -10,8 +10,9 @@ import { formatDate, formatTime } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import type { EventAdmin } from "../schema";
 import { EventForm } from "./event-form";
-import { StatusActions } from "./status-actions";
-import { StatusBadge } from "./status-badge";
+import { StatusActions } from "@/core/admin/content/status-actions";
+import { StatusBadge } from "@/core/admin/content/status-badge";
+import { changeEventStatusAction, deleteEventAction } from "../actions";
 
 type EventEditorProps = {
   /** L'événement modifié ; absent sur la page « Nouvel événement ». */
@@ -38,6 +39,7 @@ function StatusBar({
   }
 >) {
   const t = useTranslations("Admin.events.editor");
+  const locale = useLocale();
 
   return (
     <div className="flex flex-col gap-4 border-y py-4 sm:flex-row sm:items-center sm:justify-between">
@@ -60,9 +62,12 @@ function StatusBar({
         )}
       </div>
       <StatusActions
-        event={event}
+        kind="event"
+        item={event}
         canWrite={canWrite}
         canPublish={canPublish}
+        onChange={(action) => changeEventStatusAction(locale, event.id, action)}
+        onDelete={() => deleteEventAction(locale, event.id)}
         onResult={onResult}
       />
     </div>

@@ -5,7 +5,7 @@ import { EmptyState } from "@/components/common/empty-state";
 import { adminRoutes } from "@/config/navigation";
 import type { Paginated } from "@/core/api/types";
 import { can, type CurrentUser } from "@/core/auth/user";
-import { Pagination } from "../../components/pagination";
+import { Pagination } from "@/components/common/pagination";
 import { ADMIN_PAGE_SIZE, adminEventsHref, hasFilters, type AdminEventsQuery } from "../query";
 import type { EventAdmin } from "../schema";
 import { EventFilters } from "./event-filters";

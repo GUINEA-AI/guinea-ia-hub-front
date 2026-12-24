@@ -1,6 +1,6 @@
 import type { Messages } from "next-intl";
 import { z } from "zod";
-import { contentStatusSchema, isoDateTimeSchema, type Status } from "@/core/api/types";
+import { contentStatusSchema, isoDateTimeSchema } from "@/core/api/types";
 import { fromDateTimeLocal, toDateTimeLocal } from "@/lib/dates";
 import {
   eventCategorySchema,
@@ -21,23 +21,6 @@ export const eventAdminSchema = eventSchema.extend({
 });
 export type EventAdmin = z.output<typeof eventAdminSchema>;
 export type EventAdminPayload = z.input<typeof eventAdminSchema>;
-
-/** Changements de statut, un endpoint chacun (`POST /admin/events/{id}/publish`…). */
-export const statusActionSchema = z.enum(["publish", "unpublish", "archive", "restore"]);
-export type StatusAction = z.output<typeof statusActionSchema>;
-
-/** Les changements possibles depuis chaque statut (`CONTENT_TRANSITIONS` du backend). */
-export const STATUS_ACTIONS: Record<Status, readonly StatusAction[]> = {
-  draft: ["publish", "archive"],
-  published: ["unpublish", "archive"],
-  unpublished: ["publish", "archive"],
-  archived: ["restore"],
-};
-
-/** Seul un événement jamais publié se supprime ; un événement déjà publié s'archive (409 sinon). */
-export function canDelete(event: Readonly<Pick<EventAdmin, "publishedAt">>): boolean {
-  return event.publishedAt === null;
-}
 
 /** Clé d'un message d'erreur : sous `Admin.events.errors`, ou commun (`Admin.form.errors`). */
 export type EventErrorKey =

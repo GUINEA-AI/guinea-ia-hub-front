@@ -1,20 +1,25 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { buttonLinkVariants } from "@/components/common/button-link";
 import type { ActionState } from "@/core/auth/admin-action";
 import { cn } from "@/lib/utils";
-import { changeEventStatusAction, deleteEventAction } from "../actions";
-import { canDelete, STATUS_ACTIONS, type EventAdmin, type StatusAction } from "../schema";
-import { ConfirmDialog } from "@/core/admin/confirm-dialog";
+import type { Status } from "@/core/api/types";
+import { ConfirmDialog } from "../confirm-dialog";
+import { canDelete, STATUS_ACTIONS, type ContentKind, type StatusAction } from "./status";
 
 type StatusActionsProps = {
-  event: Pick<EventAdmin, "id" | "status" | "publishedAt">;
-  /** `events:publish` : publier, dépublier, archiver, remettre en brouillon. */
+  kind: ContentKind;
+  item: Readonly<{ status: Status; publishedAt: string | null }>;
+  /** Permission de publier : publier, dépublier, archiver, remettre en brouillon. */
   canPublish: boolean;
-  /** `events:write` : supprimer un brouillon jamais publié. */
+  /** Permission d'écrire : supprimer un brouillon jamais publié. */
   canWrite: boolean;
+  /** Server Action du changement de statut de la ressource. */
+  onChange: (action: StatusAction) => Promise<ActionState>;
+  /** Server Action de suppression ; `undefined` quand elle redirige vers la liste. */
+  onDelete: () => Promise<ActionState | undefined>;
   onResult: (state: ActionState) => void;
 };
 
@@ -26,31 +31,33 @@ type Pending = "archive" | "delete" | null;
  * (`updateTag` renvoie la route rendue de nouveau).
  */
 export function StatusActions({
-  event,
+  kind,
+  item,
   canPublish,
   canWrite,
+  onChange,
+  onDelete,
   onResult,
 }: Readonly<StatusActionsProps>) {
   const t = useTranslations("Admin");
-  const locale = useLocale();
   const [pending, startTransition] = useTransition();
   const [confirming, setConfirming] = useState<Pending>(null);
-  const actions = canPublish ? STATUS_ACTIONS[event.status] : [];
-  const deletable = canWrite && canDelete(event);
+  const actions = canPublish ? STATUS_ACTIONS[item.status] : [];
+  const deletable = canWrite && canDelete(item);
   if (actions.length === 0 && !deletable) return null;
 
   const change = (action: StatusAction) =>
-    startTransition(async () => onResult(await changeEventStatusAction(locale, event.id, action)));
+    startTransition(async () => onResult(await onChange(action)));
 
   const remove = () =>
     startTransition(async () => {
       // La suppression réussie redirige vers la liste : il n'y a alors pas de résultat.
-      const result: ActionState | undefined = await deleteEventAction(locale, event.id);
+      const result = await onDelete();
       if (result) onResult(result);
     });
 
   return (
-    <div role="group" aria-label={t("actions.label")} className="flex flex-wrap gap-2">
+    <div role="group" aria-label={t("actions.label", { kind })} className="flex flex-wrap gap-2">
       {actions.map((action) => (
         <button
           key={action}
@@ -79,6 +86,7 @@ export function StatusActions({
         </button>
       )}
       <ConfirmDialogs
+        kind={kind}
         confirming={confirming}
         onClose={() => setConfirming(null)}
         onArchive={() => change("archive")}
@@ -89,11 +97,13 @@ export function StatusActions({
 }
 
 function ConfirmDialogs({
+  kind,
   confirming,
   onClose,
   onArchive,
   onDelete,
 }: Readonly<{
+  kind: ContentKind;
   confirming: Pending;
   onClose: () => void;
   onArchive: () => void;
@@ -109,7 +119,7 @@ function ConfirmDialogs({
       <ConfirmDialog
         open={confirming === "archive"}
         onOpenChange={close}
-        title={t("confirm.archiveTitle")}
+        title={t("confirm.archiveTitle", { kind })}
         description={t("confirm.archiveDescription")}
         confirmLabel={t("actions.archive")}
         onConfirm={onArchive}

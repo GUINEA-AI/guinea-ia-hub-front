@@ -4,18 +4,14 @@ import { updateTag } from "next/cache";
 import { getTranslations } from "next-intl/server";
 import { z } from "zod";
 import { adminRoutes } from "@/config/navigation";
+import { changeContentStatus } from "@/core/admin/content/status-action";
+import type { StatusAction } from "@/core/admin/content/status";
 import { invalidForm } from "@/core/admin/form/invalid-form";
 import { adminAction, type ActionState } from "@/core/auth/admin-action";
 import { redirect } from "@/i18n/navigation";
 import { EVENTS_CACHE_TAG } from "../api";
 import { changeEventStatus, createEvent, deleteEvent, updateEvent } from "./api";
-import {
-  eventInputSchema,
-  pickChanges,
-  statusActionSchema,
-  type EventFormValues,
-  type StatusAction,
-} from "./schema";
+import { eventInputSchema, pickChanges, type EventFormValues } from "./schema";
 
 // Une Server Action par opération. Chacune est un point d'entrée public : `adminAction` revérifie la
 // session et la permission, et le formulaire est validé de nouveau ici. La langue est liée par le
@@ -68,13 +64,13 @@ export async function changeEventStatusAction(
   id: string,
   action: StatusAction,
 ): Promise<ActionState> {
-  return adminAction(locale, "events:publish", async (context) => {
-    const t = await getTranslations({ locale: context.locale, namespace: "Admin.feedback" });
-    const parsed = statusActionSchema.safeParse(action);
-    if (!parsed.success) return { ok: false, message: t("unavailable") };
-    await changeEventStatus(id, parsed.data);
-    updateTag(EVENTS_CACHE_TAG);
-    return { ok: true, message: t(parsed.data) };
+  return changeContentStatus({
+    locale,
+    permission: "events:publish",
+    kind: "event",
+    action,
+    run: (valid) => changeEventStatus(id, valid),
+    cacheTag: EVENTS_CACHE_TAG,
   });
 }
 

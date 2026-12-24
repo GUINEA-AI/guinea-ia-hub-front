@@ -254,24 +254,26 @@
       "unpublished": "Dépublié",
       "archived": "Archivé"
     },
+    "filters": {
+      "status": "Filtrer par statut",
+      "allStatuses": "Tous",
+      "statuses": {
+        "draft": "Brouillons",
+        "published": "Publiés",
+        "unpublished": "Dépubliés",
+        "archived": "Archivés"
+      },
+      "search": "Rechercher"
+    },
     "events": {
       "title": "Événements",
       "description": "Créez les événements, complétez-les, puis publiez-les sur le site.",
       "new": "Nouvel événement",
       "filters": {
-        "status": "Filtrer par statut",
-        "allStatuses": "Tous",
-        "statuses": {
-          "draft": "Brouillons",
-          "published": "Publiés",
-          "unpublished": "Dépubliés",
-          "archived": "Archivés"
-        },
         "period": "Période",
         "allPeriods": "Toutes les dates",
         "upcoming": "À venir",
         "past": "Passés",
-        "search": "Rechercher",
         "searchPlaceholder": "Titre, lieu ou organisateur"
       },
       "list": {
@@ -385,7 +387,7 @@
       }
     },
     "actions": {
-      "label": "Actions sur l'événement",
+      "label": "Actions sur {kind, select, article {l'article} other {l'événement}}",
       "publish": "Publier",
       "unpublish": "Dépublier",
       "archive": "Archiver",
@@ -394,7 +396,7 @@
     },
     "confirm": {
       "cancel": "Annuler",
-      "archiveTitle": "Archiver cet événement ?",
+      "archiveTitle": "Archiver {kind, select, article {cet article} other {cet événement}} ?",
       "archiveDescription": "Il n'apparaîtra plus sur le site. Vous pourrez le remettre en brouillon plus tard.",
       "deleteTitle": "Supprimer ce brouillon ?",
       "deleteDescription": "Le brouillon sera supprimé définitivement. Cette action ne peut pas être annulée.",
@@ -437,10 +439,10 @@
       "invalid": "Certains champs sont à corriger.",
       "saved": "Modifications enregistrées.",
       "unchanged": "Aucune modification à enregistrer.",
-      "publish": "Événement publié : il est en ligne.",
-      "unpublish": "Événement dépublié : il n'est plus sur le site.",
-      "archive": "Événement archivé.",
-      "restore": "Événement remis en brouillon.",
+      "publish": "{kind, select, article {Article publié} other {Événement publié}} : il est en ligne.",
+      "unpublish": "{kind, select, article {Article dépublié} other {Événement dépublié}} : il n'est plus sur le site.",
+      "archive": "{kind, select, article {Article archivé} other {Événement archivé}}.",
+      "restore": "{kind, select, article {Article remis} other {Événement remis}} en brouillon.",
       "deleted": "Suppression enregistrée."
     },
     "form": {

@@ -4,7 +4,7 @@ import { adminRoutes } from "@/config/navigation";
 import { Link } from "@/i18n/navigation";
 import { formatDate, formatTime } from "@/lib/dates";
 import type { EventAdmin } from "../schema";
-import { StatusBadge } from "./status-badge";
+import { StatusBadge } from "@/core/admin/content/status-badge";
 
 type EventListProps = {
   events: readonly EventAdmin[];
