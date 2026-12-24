@@ -1,6 +1,8 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { z } from "zod";
+import type { ModuleId } from "@/config/modules";
 import { apiGet } from "@/core/api/client";
+import { isMockMode } from "@/core/api/source";
 
 // Listes de valeurs des formulaires publics, partagées avec le backend : `GET /api/v1/meta/choices`.
 // Les libellés sont affichés et renvoyés tels quels.
@@ -67,8 +69,12 @@ async function fetchChoices(): Promise<Choices> {
   return apiGet("/v1/meta/choices", choicesSchema);
 }
 
-/** Les listes des formulaires ; ne lève jamais : un formulaire reste utilisable sans l'API. */
-export async function loadChoices(): Promise<Choices> {
+/**
+ * Les listes des formulaires du module ; ne lève jamais : un formulaire reste utilisable sans
+ * l'API. En données simulées, l'API n'est pas appelée.
+ */
+export async function loadChoices(module: ModuleId): Promise<Choices> {
+  if (isMockMode(module)) return fallbackChoices;
   try {
     return await fetchChoices();
   } catch {
