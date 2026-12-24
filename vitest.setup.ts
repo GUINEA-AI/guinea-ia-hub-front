@@ -11,6 +11,12 @@ vi.mock("next/navigation", async (importOriginal) => {
   };
 });
 
+// Hors de Next, il n'y a pas de requête à attendre : le contenu se rend tout de suite.
+vi.mock("next/server", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("next/server")>()),
+  connection: vi.fn(async () => {}),
+}));
+
 // "use cache" n'a pas d'effet hors de Next : on neutralise seulement ses réglages.
 vi.mock("next/cache", () => ({ cacheLife: vi.fn(), cacheTag: vi.fn() }));
 
