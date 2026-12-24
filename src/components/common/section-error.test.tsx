@@ -2,7 +2,8 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderWithProviders } from "@/test/render";
-import { AsyncSection } from "./async-section";
+import { connection } from "next/server";
+import { AsyncSection, AtRequest } from "./async-section";
 import { SectionError, SectionErrorBoundary } from "./section-error";
 
 const TITLE = "Cette section n'a pas pu être chargée.";
@@ -66,21 +67,24 @@ describe("SectionErrorBoundary", () => {
     expect(screen.getByRole("alert")).toHaveTextContent(TITLE);
   });
 
-  it("affiche ses enfants quand tout va bien", () => {
+  it("affiche le squelette, puis le contenu chargé à la demande de la page", async () => {
     renderWithProviders(
       <AsyncSection fallback={<p>Chargement</p>}>
         <p>Contenu</p>
       </AsyncSection>,
     );
+    expect(screen.getByText("Chargement")).toBeInTheDocument();
 
-    expect(screen.getByText("Contenu")).toBeVisible();
+    const content = <p>Contenu</p>;
+    await expect(AtRequest({ children: content })).resolves.toBe(content);
+    expect(connection).toHaveBeenCalled();
   });
 
-  it("transmet la variante demandée par AsyncSection", () => {
+  it("n'affiche rien en variante « hidden », mais journalise l'erreur", () => {
     renderWithProviders(
-      <AsyncSection fallback={null} onError="hidden">
+      <SectionErrorBoundary variant="hidden">
         <Broken />
-      </AsyncSection>,
+      </SectionErrorBoundary>,
     );
 
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
