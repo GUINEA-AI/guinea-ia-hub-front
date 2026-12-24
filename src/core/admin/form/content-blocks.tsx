@@ -74,51 +74,51 @@ export function ImageField({
   );
 }
 
-type ContentBlockProps = { readOnly: boolean };
+type ContentBlocksProps = {
+  readOnly: boolean;
+  /** `media:upload` : bouton « Choisir une image » pour la couverture. */
+  canUpload: boolean;
+  /** Textes d'aide de la ressource : `coverHelp`, `metaTitleHelp`, `metaDescriptionHelp`. */
+  helpNamespace: "Admin.events.form" | "Admin.news.form";
+};
 
-/** Bloc « Image de couverture » d'un contenu (événement, article), sur le champ `coverImageUrl`. */
-export function CoverBlock({
+/**
+ * Derniers blocs du formulaire d'un contenu publiable (événement, article) : l'image de couverture
+ * (`coverImageUrl`), puis le référencement (`metaTitle`, `metaDescription`).
+ */
+export function CoverAndSeoBlocks({
   readOnly,
   canUpload,
-  help,
-}: Readonly<ContentBlockProps & { canUpload: boolean; help: string }>) {
-  const t = useTranslations("Admin.form.cover");
+  helpNamespace,
+}: Readonly<ContentBlocksProps>) {
+  const t = useTranslations("Admin.form");
+  const help = useTranslations(helpNamespace);
 
   return (
-    <FormBlock legend={t("legend")} disabled={readOnly}>
-      <ImageField
-        name="coverImageUrl"
-        label={t("url")}
-        help={help}
-        previewLabel={t("preview")}
-        canUpload={canUpload && !readOnly}
-      />
-    </FormBlock>
-  );
-}
-
-/** Bloc « Référencement » : titre et description pour les moteurs de recherche. */
-export function SeoBlock({
-  readOnly,
-  titleHelp,
-  descriptionHelp,
-}: Readonly<ContentBlockProps & { titleHelp: string; descriptionHelp: string }>) {
-  const t = useTranslations("Admin.form.seo");
-
-  return (
-    <FormBlock legend={t("legend")} disabled={readOnly}>
-      <TextInput
-        name="metaTitle"
-        label={t("metaTitle")}
-        help={titleHelp}
-        max={SEO_LENGTHS.metaTitle}
-      />
-      <TextArea
-        name="metaDescription"
-        label={t("metaDescription")}
-        help={descriptionHelp}
-        max={SEO_LENGTHS.metaDescription}
-      />
-    </FormBlock>
+    <>
+      <FormBlock legend={t("cover.legend")} disabled={readOnly}>
+        <ImageField
+          name="coverImageUrl"
+          label={t("cover.url")}
+          help={help("coverHelp")}
+          previewLabel={t("cover.preview")}
+          canUpload={canUpload && !readOnly}
+        />
+      </FormBlock>
+      <FormBlock legend={t("seo.legend")} disabled={readOnly}>
+        <TextInput
+          name="metaTitle"
+          label={t("seo.metaTitle")}
+          help={help("metaTitleHelp")}
+          max={SEO_LENGTHS.metaTitle}
+        />
+        <TextArea
+          name="metaDescription"
+          label={t("seo.metaDescription")}
+          help={help("metaDescriptionHelp")}
+          max={SEO_LENGTHS.metaDescription}
+        />
+      </FormBlock>
+    </>
   );
 }

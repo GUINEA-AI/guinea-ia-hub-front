@@ -74,6 +74,9 @@ export const adminRoutes = {
   events: `${ADMIN_HOME}/evenements`,
   newEvent: `${ADMIN_HOME}/evenements/nouveau`,
   event: (id: string) => `${ADMIN_HOME}/evenements/${encodeURIComponent(id)}`,
+  news: `${ADMIN_HOME}/actualites`,
+  newArticle: `${ADMIN_HOME}/actualites/nouveau`,
+  article: (id: string) => `${ADMIN_HOME}/actualites/${encodeURIComponent(id)}`,
   about: `${ADMIN_HOME}/a-propos`,
   team: `${ADMIN_HOME}/equipe`,
   newTeamMember: `${ADMIN_HOME}/equipe/nouveau`,
@@ -86,7 +89,8 @@ export const adminRoutes = {
  * Icône d'une entrée, par son nom : la barre latérale est un composant client, qui ne peut pas
  * recevoir de composant React en prop depuis le serveur.
  */
-export type AdminNavIcon = "dashboard" | "events" | "about" | "team" | "figures" | "settings";
+export type AdminNavIcon =
+  "dashboard" | "events" | "news" | "about" | "team" | "figures" | "settings";
 
 export type AdminNavItem = {
   href: string;
@@ -103,7 +107,7 @@ export type AdminNavGroup = {
   items: readonly AdminNavItem[];
 };
 
-/** Barre latérale du back-office, par rubriques. Les actualités rejoindront « Contenus » en S5. */
+/** Barre latérale du back-office, par rubriques. */
 export const adminNav: readonly AdminNavGroup[] = [
   {
     titleKey: "Admin.nav.groups.overview",
@@ -125,6 +129,12 @@ export const adminNav: readonly AdminNavGroup[] = [
         labelKey: "Admin.nav.items.events",
         icon: "events",
         permission: "events:read",
+      },
+      {
+        href: adminRoutes.news,
+        labelKey: "Admin.nav.items.news",
+        icon: "news",
+        permission: "news:read",
       },
     ],
   },

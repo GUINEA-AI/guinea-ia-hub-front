@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useWatch } from "react-hook-form";
 import { AdminForm } from "@/core/admin/form/admin-form";
-import { CoverBlock, SeoBlock } from "@/core/admin/form/content-blocks";
+import { CoverAndSeoBlocks } from "@/core/admin/form/content-blocks";
 import { ChoiceField } from "@/core/admin/form/choice-field";
 import {
   CheckboxField,
@@ -173,11 +173,10 @@ export function EventForm({
         <SpeakersField readOnly={readOnly} />
       </FormBlock>
       <DescriptionBlock readOnly={readOnly} />
-      <CoverBlock readOnly={readOnly} canUpload={canUpload} help={t("coverHelp")} />
-      <SeoBlock
+      <CoverAndSeoBlocks
         readOnly={readOnly}
-        titleHelp={t("metaTitleHelp")}
-        descriptionHelp={t("metaDescriptionHelp")}
+        canUpload={canUpload}
+        helpNamespace="Admin.events.form"
       />
     </AdminForm>
   );

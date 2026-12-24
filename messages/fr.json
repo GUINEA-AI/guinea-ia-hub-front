@@ -228,6 +228,7 @@
       "items": {
         "dashboard": "Tableau de bord",
         "events": "Événements",
+        "news": "Actualités",
         "about": "À propos",
         "team": "Équipe",
         "keyFigures": "Chiffres clés",
@@ -380,6 +381,66 @@
         "newTitle": "Nouvel événement",
         "newDescription": "L'événement est créé en brouillon : vous le publierez quand il sera prêt.",
         "notFoundTitle": "Événement introuvable.",
+        "notFoundDescription": "Il a peut-être été supprimé. Retrouvez les autres dans la liste."
+      }
+    },
+    "news": {
+      "title": "Actualités",
+      "description": "Rédigez les articles, relisez-les, puis publiez-les sur le site.",
+      "new": "Nouvel article",
+      "filters": {
+        "category": "Catégorie",
+        "allCategories": "Toutes les catégories",
+        "searchPlaceholder": "Titre, accroche ou auteur"
+      },
+      "list": {
+        "caption": "Articles, page {page}",
+        "results": "{count, plural, =1 {# article} other {# articles}}",
+        "publishedAt": "Publication",
+        "notPublished": "Jamais publié",
+        "category": "Catégorie"
+      },
+      "empty": {
+        "filteredTitle": "Aucun article pour ces filtres.",
+        "filteredDescription": "Changez de statut ou de catégorie, ou effacez la recherche.",
+        "clearFilters": "Effacer les filtres",
+        "firstTitle": "Rédigez votre premier article.",
+        "firstDescription": "Il sera enregistré en brouillon : vous le publierez quand il sera prêt.",
+        "noneTitle": "Aucun article pour le moment.",
+        "noneDescription": "Les articles rédigés par l'équipe apparaîtront ici."
+      },
+      "errors": {
+        "titleLength": "Le titre doit faire entre 3 et 180 caractères.",
+        "excerptLength": "L'accroche fait 300 caractères au plus.",
+        "authorLength": "L'auteur doit faire entre 2 et 120 caractères.",
+        "contentLength": "Le contenu fait 100 000 caractères au plus."
+      },
+      "form": {
+        "sections": {
+          "info": "Informations",
+          "content": "Contenu"
+        },
+        "title": "Titre",
+        "excerpt": "Accroche",
+        "excerptHelp": "Une ou deux phrases, affichées sur les cartes et sous le titre de l'article.",
+        "category": "Catégorie",
+        "categoryPlaceholder": "Choisir une catégorie",
+        "authorName": "Auteur affiché",
+        "authorNameHelp": "Une personne ou l'équipe.",
+        "isFeatured": "Mettre à la une",
+        "isFeaturedHelp": "L'article est signalé comme important.",
+        "content": "Texte de l'article",
+        "coverHelp": "Remplie par l'envoi d'une image, ou collez une adresse qui commence par https:// ou par /media/. Sans image, l'article affiche une couverture générée.",
+        "metaTitleHelp": "Laissé vide, le titre de l'article est utilisé.",
+        "metaDescriptionHelp": "Laissée vide, l'accroche est utilisée.",
+        "create": "Créer le brouillon",
+        "creating": "Création…"
+      },
+      "editor": {
+        "back": "Tous les articles",
+        "newTitle": "Nouvel article",
+        "newDescription": "L'article est créé en brouillon : vous le publierez quand il sera prêt.",
+        "notFoundTitle": "Article introuvable.",
         "notFoundDescription": "Il a peut-être été supprimé. Retrouvez les autres dans la liste."
       }
     },
