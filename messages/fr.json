@@ -314,10 +314,7 @@
         "speakerName": "Le nom doit faire entre 2 et 120 caractères.",
         "speakerRole": "La fonction fait 160 caractères au plus.",
         "speakersCount": "30 intervenants au plus.",
-        "descriptionLength": "La présentation fait 50 000 caractères au plus.",
-        "coverImageUrl": "Saisissez une adresse qui commence par https:// ou par /media/.",
-        "metaTitleLength": "Le titre de référencement fait 70 caractères au plus.",
-        "metaDescriptionLength": "La description de référencement fait 170 caractères au plus."
+        "descriptionLength": "La présentation fait 50 000 caractères au plus."
       },
       "form": {
         "sections": {
@@ -325,9 +322,7 @@
           "schedule": "Date et lieu",
           "registration": "Inscription",
           "speakers": "Intervenants",
-          "description": "Présentation",
-          "cover": "Image de couverture",
-          "seo": "Référencement"
+          "description": "Présentation"
         },
         "title": "Titre",
         "summary": "Résumé",
@@ -367,15 +362,11 @@
         "moveUp": "Monter l'intervenant {index}",
         "moveDown": "Descendre l'intervenant {index}",
         "description": "Présentation de l'événement",
-        "coverImageUrl": "Adresse de l'image",
-        "coverImageUrlHelp": "Remplie par l'envoi d'une image, ou collez une adresse qui commence par https:// ou par /media/. Sans image, la fiche affiche une couverture générée.",
-        "coverPreview": "Aperçu de l'image de couverture",
-        "metaTitle": "Titre pour les moteurs de recherche",
         "metaTitleHelp": "Laissé vide, le titre de l'événement est utilisé.",
-        "metaDescription": "Description pour les moteurs de recherche",
         "metaDescriptionHelp": "Laissée vide, le résumé est utilisé.",
         "create": "Créer le brouillon",
-        "creating": "Création…"
+        "creating": "Création…",
+        "coverHelp": "Remplie par l'envoi d'une image, ou collez une adresse qui commence par https:// ou par /media/. Sans image, la fiche affiche une couverture générée."
       },
       "editor": {
         "back": "Tous les événements",
@@ -456,7 +447,20 @@
       "errors": {
         "invalid": "Valeur invalide.",
         "required": "Ce champ est obligatoire.",
-        "urlInvalid": "Saisissez une adresse complète, qui commence par https://."
+        "urlInvalid": "Saisissez une adresse complète, qui commence par https://.",
+        "imageUrl": "Saisissez une adresse qui commence par https:// ou par /media/.",
+        "metaTitleLength": "Le titre de référencement fait 70 caractères au plus.",
+        "metaDescriptionLength": "La description de référencement fait 170 caractères au plus."
+      },
+      "cover": {
+        "legend": "Image de couverture",
+        "url": "Adresse de l'image",
+        "preview": "Aperçu de l'image de couverture"
+      },
+      "seo": {
+        "legend": "Référencement",
+        "metaTitle": "Titre pour les moteurs de recherche",
+        "metaDescription": "Description pour les moteurs de recherche"
       }
     },
     "site": {
@@ -553,7 +557,6 @@
         "positionTitleLength": "La fonction doit faire entre 2 et 150 caractères.",
         "teamLength": "Le pôle fait 100 caractères au plus.",
         "bioLength": "La présentation fait 500 caractères au plus.",
-        "imageUrl": "Saisissez une adresse qui commence par https:// ou par /media/.",
         "labelLength": "Le libellé doit faire entre 2 et 80 caractères.",
         "valueLength": "La valeur fait 20 caractères au plus.",
         "positionInvalid": "Saisissez un nombre entier, 0 ou plus."

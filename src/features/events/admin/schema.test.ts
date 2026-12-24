@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { pickChanges } from "@/core/admin/form/changes";
 import { makeEventAdminPayload } from "@/test/factories";
 import {
   eventAdminSchema,
   eventInputSchema,
-  pickChanges,
+  LINKED_FIELDS,
   toEventFormValues,
   type EventFormValues,
 } from "./schema";
@@ -209,7 +210,7 @@ describe("eventInputSchema", () => {
     ["/uploads/a.webp", false],
     [`https://cdn.example.org/${"a".repeat(480)}`, false],
   ])("contrôle l'image de couverture « %s »", (coverImageUrl, valid) => {
-    expect(errorsOf({ coverImageUrl })).toEqual(valid ? {} : { coverImageUrl: "coverImageUrl" });
+    expect(errorsOf({ coverImageUrl })).toEqual(valid ? {} : { coverImageUrl: "imageUrl" });
   });
 
   it("refuse un code inconnu", () => {
@@ -224,12 +225,14 @@ describe("pickChanges", () => {
   );
 
   it("ne garde que les champs modifiés", () => {
-    expect(pickChanges(input, ["summary", "inconnu"])).toEqual({ summary: "Résumé" });
-    expect(pickChanges(input, [])).toEqual({});
+    expect(pickChanges(input, ["summary", "inconnu"], LINKED_FIELDS)).toEqual({
+      summary: "Résumé",
+    });
+    expect(pickChanges(input, "illisible", LINKED_FIELDS)).toEqual({});
   });
 
   it("envoie le lien et la capacité avec le mode d'inscription", () => {
-    expect(pickChanges(input, ["registrationMode"])).toEqual({
+    expect(pickChanges(input, ["registrationMode"], LINKED_FIELDS)).toEqual({
       registrationMode: "Formulaire interne",
       registrationUrl: null,
       capacity: 40,

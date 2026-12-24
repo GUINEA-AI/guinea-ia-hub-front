@@ -1,6 +1,8 @@
 import type { Messages } from "next-intl";
 import { z } from "zod";
+import { seoInputShape, toSeoFormValues } from "@/core/admin/form/seo";
 import { contentStatusSchema, isoDateTimeSchema } from "@/core/api/types";
+import { optionalImageUrlSchema } from "@/core/media/schema";
 import { fromDateTimeLocal, toDateTimeLocal } from "@/lib/dates";
 import {
   eventCategorySchema,
@@ -30,16 +32,9 @@ export const DEFAULT_ORGANIZER = "Guinea AI";
 const MAX_DURATION_MS = 31 * 86_400_000;
 const MAX_CAPACITY = 100_000;
 export const MAX_SPEAKERS = 30;
-/** Longueurs maximales affichées par les compteurs du formulaire. */
-export const MAX_LENGTHS = { summary: 300, metaTitle: 70, metaDescription: 170 } as const;
-// Même règle que `ImageUrl` du backend : image téléversée (/media/…) ou adresse http(s).
-const IMAGE_URL = /^(https?:\/\/[^\s"'<>()\\]+|\/media\/[^\s"'<>()\\]+)$/;
+/** Longueur maximale affichée par le compteur du résumé. */
+export const MAX_SUMMARY = 300;
 const HTTP_URL = z.url({ protocol: /^https?$/ });
-
-/** L'adresse de couverture est acceptée par l'API (sert aussi à afficher l'aperçu). */
-export function isImageUrl(url: string): boolean {
-  return IMAGE_URL.test(url);
-}
 
 const issue = (message: EventErrorKey, path?: string) => ({
   code: "custom" as const,
@@ -116,7 +111,7 @@ function checkConsistency(draft: Draft, ctx: z.RefinementCtx) {
 export const eventInputSchema = z
   .object({
     title: requiredText(3, 160, "titleLength").regex(/[\p{L}\p{N}]/u, "titleText"),
-    summary: optionalText(MAX_LENGTHS.summary, "summaryLength"),
+    summary: optionalText(MAX_SUMMARY, "summaryLength"),
     category: z.string().pipe(z.enum(eventCategorySchema.options, "required")),
     isFeatured: z.boolean(),
     organizer: requiredText(2, 160, "organizerLength"),
@@ -129,14 +124,8 @@ export const eventInputSchema = z
     capacity: capacitySchema,
     speakers: z.array(speakerInputSchema).max(MAX_SPEAKERS, "speakersCount"),
     description: optionalText(50_000, "descriptionLength"),
-    coverImageUrl: z
-      .string()
-      .trim()
-      .max(500, "coverImageUrl")
-      .refine((url) => !url || isImageUrl(url), "coverImageUrl")
-      .transform(nullIfEmpty),
-    metaTitle: optionalText(MAX_LENGTHS.metaTitle, "metaTitleLength"),
-    metaDescription: optionalText(MAX_LENGTHS.metaDescription, "metaDescriptionLength"),
+    coverImageUrl: optionalImageUrlSchema,
+    ...seoInputShape,
   })
   .superRefine(checkConsistency)
   .transform(({ format, registrationMode, registrationUrl, capacity, ...event }) => ({
@@ -170,21 +159,9 @@ export function toEventFormValues(event?: EventAdmin): EventFormValues {
     speakers: event?.speakers.map(({ name, role }) => ({ name, role: role ?? "" })) ?? [],
     description: event?.description ?? "",
     coverImageUrl: event?.coverImageUrl ?? "",
-    metaTitle: event?.metaTitle ?? "",
-    metaDescription: event?.metaDescription ?? "",
+    ...toSeoFormValues(event),
   };
 }
 
 // Changer de mode d'inscription change ce qui est envoyé pour le lien et la capacité.
-const LINKED_FIELDS: Partial<Record<string, readonly (keyof EventInput)[]>> = {
-  registrationMode: ["registrationUrl", "capacity"],
-};
-
-/**
- * Le corps d'un `PATCH` : seulement les champs modifiés (`dirtyFields` du formulaire), pour ne pas
- * écraser ce qu'un autre membre de l'équipe a changé entre-temps.
- */
-export function pickChanges(input: EventInput, dirty: readonly string[]): Partial<EventInput> {
-  const keys = new Set(dirty.flatMap((key) => [key, ...(LINKED_FIELDS[key] ?? [])]));
-  return Object.fromEntries(Object.entries(input).filter(([key]) => keys.has(key)));
-}
+export const LINKED_FIELDS = { registrationMode: ["registrationUrl", "capacity"] } as const;

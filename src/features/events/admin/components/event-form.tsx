@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useWatch } from "react-hook-form";
 import { AdminForm } from "@/core/admin/form/admin-form";
+import { CoverBlock, SeoBlock } from "@/core/admin/form/content-blocks";
 import { ChoiceField } from "@/core/admin/form/choice-field";
 import {
   CheckboxField,
@@ -12,16 +13,12 @@ import {
   TextInput,
   TWO_COLUMNS,
 } from "@/core/admin/form/fields";
-import { mediaUrlSchema } from "@/core/api/types";
 import type { ActionState } from "@/core/auth/admin-action";
-import { ImageUpload } from "@/core/media/components/image-upload";
-import { useFormContext } from "react-hook-form";
 import { eventCategorySchema, eventFormatSchema, registrationModeSchema } from "../../schema";
 import { createEventAction, updateEventAction } from "../actions";
 import {
   eventInputSchema,
-  isImageUrl,
-  MAX_LENGTHS,
+  MAX_SUMMARY,
   toEventFormValues,
   type EventAdmin,
   type EventFormValues,
@@ -49,12 +46,7 @@ function InfoBlock({ readOnly }: Readonly<{ readOnly: boolean }>) {
   return (
     <FormBlock legend={t("sections.info")} disabled={readOnly}>
       <TextInput name="title" label={t("title")} required />
-      <TextArea
-        name="summary"
-        label={t("summary")}
-        help={t("summaryHelp")}
-        max={MAX_LENGTHS.summary}
-      />
+      <TextArea name="summary" label={t("summary")} help={t("summaryHelp")} max={MAX_SUMMARY} />
       <div className={TWO_COLUMNS}>
         <ChoiceField
           name="category"
@@ -150,71 +142,6 @@ function DescriptionBlock({ readOnly }: Readonly<{ readOnly: boolean }>) {
   );
 }
 
-/** Aperçu de la couverture, quand l'adresse est valide. */
-function CoverPreview() {
-  const t = useTranslations("Admin.events.form");
-  const url = useWatch<EventFormValues, "coverImageUrl">({ name: "coverImageUrl" }).trim();
-  const src = isImageUrl(url) ? mediaUrlSchema.safeParse(url).data : undefined;
-  if (!src) return null;
-
-  return (
-    <figure className="flex flex-col gap-2">
-      {/* Adresse saisie par l'équipe, sur n'importe quel hôte : pas d'optimisation next/image. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={src}
-        alt=""
-        className="bg-secondary aspect-[2/1] w-full max-w-md rounded-lg border object-cover"
-      />
-      <figcaption className="text-muted-foreground text-sm">{t("coverPreview")}</figcaption>
-    </figure>
-  );
-}
-
-function CoverBlock({ readOnly, canUpload }: Readonly<{ readOnly: boolean; canUpload: boolean }>) {
-  const t = useTranslations("Admin.events.form");
-  const { setValue } = useFormContext<EventFormValues>();
-
-  return (
-    <FormBlock legend={t("sections.cover")} disabled={readOnly}>
-      {canUpload && !readOnly && (
-        <ImageUpload
-          onUploaded={(url) =>
-            setValue("coverImageUrl", url, { shouldDirty: true, shouldValidate: true })
-          }
-        />
-      )}
-      <TextInput
-        name="coverImageUrl"
-        label={t("coverImageUrl")}
-        help={t("coverImageUrlHelp")}
-        placeholder="https://"
-      />
-      <CoverPreview />
-    </FormBlock>
-  );
-}
-
-function SeoBlock({ readOnly }: Readonly<{ readOnly: boolean }>) {
-  const t = useTranslations("Admin.events.form");
-  return (
-    <FormBlock legend={t("sections.seo")} disabled={readOnly}>
-      <TextInput
-        name="metaTitle"
-        label={t("metaTitle")}
-        help={t("metaTitleHelp")}
-        max={MAX_LENGTHS.metaTitle}
-      />
-      <TextArea
-        name="metaDescription"
-        label={t("metaDescription")}
-        help={t("metaDescriptionHelp")}
-        max={MAX_LENGTHS.metaDescription}
-      />
-    </FormBlock>
-  );
-}
-
 export function EventForm({
   event,
   readOnly = false,
@@ -246,8 +173,12 @@ export function EventForm({
         <SpeakersField readOnly={readOnly} />
       </FormBlock>
       <DescriptionBlock readOnly={readOnly} />
-      <CoverBlock readOnly={readOnly} canUpload={canUpload} />
-      <SeoBlock readOnly={readOnly} />
+      <CoverBlock readOnly={readOnly} canUpload={canUpload} help={t("coverHelp")} />
+      <SeoBlock
+        readOnly={readOnly}
+        titleHelp={t("metaTitleHelp")}
+        descriptionHelp={t("metaDescriptionHelp")}
+      />
     </AdminForm>
   );
 }
