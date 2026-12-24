@@ -5,7 +5,7 @@ import { useState } from "react";
 import { AdminFeedback } from "@/core/admin/admin-page";
 import { DeleteButton } from "@/core/admin/delete-button";
 import { AdminForm } from "@/core/admin/form/admin-form";
-import { TextInput } from "@/core/admin/form/fields";
+import { TextInput } from "@/core/form/fields";
 import type { ActionState } from "@/core/auth/admin-action";
 import { deleteKeyFigureAction, saveKeyFigureAction } from "../actions";
 import { keyFigureInputSchema, type KeyFigure, type KeyFigureFormValues } from "../schema";

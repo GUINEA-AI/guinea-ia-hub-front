@@ -75,7 +75,7 @@ describe("getJoinItem", () => {
 describe("getAdminNav", () => {
   it("montre toutes les entrées avec les droits correspondants", () => {
     const groups = getAdminNav({
-      permissions: ["dashboard:read", "events:read", "news:read", "site:manage"],
+      permissions: ["dashboard:read", "events:read", "news:read", "membership:read", "site:manage"],
     });
 
     expect(groups).toEqual(adminNav);
@@ -87,6 +87,7 @@ describe("getAdminNav", () => {
       "/fr/admin",
       "/fr/admin/evenements",
       "/fr/admin/actualites",
+      "/fr/admin/adhesions",
       "/fr/admin/a-propos",
       "/fr/admin/equipe",
       "/fr/admin/chiffres-cles",

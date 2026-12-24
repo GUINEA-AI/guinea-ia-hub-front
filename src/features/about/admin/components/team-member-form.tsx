@@ -6,13 +6,7 @@ import { AdminFeedback } from "@/core/admin/admin-page";
 import { DeleteButton } from "@/core/admin/delete-button";
 import { AdminForm } from "@/core/admin/form/admin-form";
 import { ImageField } from "@/core/admin/form/content-blocks";
-import {
-  CheckboxField,
-  FormBlock,
-  TextArea,
-  TextInput,
-  TWO_COLUMNS,
-} from "@/core/admin/form/fields";
+import { CheckboxField, FormBlock, TextArea, TextInput, TWO_COLUMNS } from "@/core/form/fields";
 import type { ActionState } from "@/core/auth/admin-action";
 import { createTeamMemberAction, deleteTeamMemberAction, updateTeamMemberAction } from "../actions";
 import {

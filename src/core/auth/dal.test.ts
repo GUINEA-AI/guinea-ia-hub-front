@@ -4,7 +4,13 @@ import { stubFetch } from "@/test/api";
 import { makeUser, VISITOR_IP } from "@/test/auth";
 import { jsonResponse } from "@/test/factories";
 import { fakeRequest } from "@/test/request";
-import { authorizedRequest, getCurrentUser, requirePermission, requireUser } from "./dal";
+import {
+  authorizedDownload,
+  authorizedRequest,
+  getCurrentUser,
+  requirePermission,
+  requireUser,
+} from "./dal";
 import { ACCESS_COOKIE } from "./tokens";
 
 vi.mock("next/headers", () => import("@/test/request").then((m) => m.nextHeaders));
@@ -115,6 +121,49 @@ describe("DAL du back-office", () => {
       for (const [, init] of fetchMock.mock.calls) {
         expect(init?.headers).toMatchObject({ Authorization: "Bearer acces" });
       }
+    });
+  });
+
+  describe("authorizedDownload", () => {
+    it("télécharge le fichier avec le jeton et l'IP", async () => {
+      signIn();
+      fetchMock.mockResolvedValueOnce(
+        new Response("Nom;E-mail\nCamara;awa@example.org", {
+          headers: {
+            "Content-Type": "text/csv; charset=utf-8",
+            "Content-Disposition": 'attachment; filename="adhesions-2026-12-24.csv"',
+          },
+        }),
+      );
+
+      await expect(authorizedDownload("/v1/admin/membership-requests/export")).resolves.toEqual({
+        filename: "adhesions-2026-12-24.csv",
+        contentType: "text/csv; charset=utf-8",
+        content: "Nom;E-mail\nCamara;awa@example.org",
+      });
+      const [url, init] = fetchMock.mock.calls[0];
+      expect(url).toBe("http://localhost:8000/api/v1/admin/membership-requests/export");
+      expect(init?.headers).toEqual({
+        Authorization: "Bearer acces",
+        "X-Forwarded-For": VISITOR_IP,
+      });
+    });
+
+    it("donne un nom par défaut, et lève les erreurs de l'API ou de la session", async () => {
+      await expect(authorizedDownload("/v1/x")).rejects.toMatchObject({ status: 401 });
+
+      signIn();
+      fetchMock.mockResolvedValueOnce(new Response("a;b"));
+      await expect(authorizedDownload("/v1/x")).resolves.toMatchObject({
+        filename: "export.csv",
+        contentType: "text/plain;charset=UTF-8",
+      });
+      fetchMock.mockResolvedValueOnce(
+        jsonResponse({ error: { code: "acces_refuse", message: "Refusé." } }, 403),
+      );
+      await expect(authorizedDownload("/v1/x")).rejects.toMatchObject({ status: 403 });
+      fetchMock.mockRejectedValueOnce(new TypeError("réseau"));
+      await expect(authorizedDownload("/v1/x")).rejects.toMatchObject({ name: "ApiError" });
     });
   });
 });

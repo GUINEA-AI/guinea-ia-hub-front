@@ -51,7 +51,7 @@ export function imagePreviewUrl(url: string): string | undefined {
 
 /**
  * Champ « adresse de l'image » d'un formulaire : vide → `null` pour l'API. Le message d'erreur,
- * `imageUrl`, est commun (`Admin.form.errors`).
+ * `imageUrl`, est commun (`Forms.errors`).
  */
 export const optionalImageUrlSchema = z
   .string()

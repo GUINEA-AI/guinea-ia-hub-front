@@ -1,7 +1,13 @@
 import { getLocale } from "next-intl/server";
 import { cache } from "react";
 import type { z } from "zod";
-import { ApiError, apiRequest, type HttpMethod } from "@/core/api/client";
+import {
+  ApiError,
+  apiDownload,
+  apiRequest,
+  type ApiFile,
+  type HttpMethod,
+} from "@/core/api/client";
 import { redirect } from "@/i18n/navigation";
 import { SESSION_ENDED_PATH } from "./paths";
 import { readClientIp, readTokens } from "./session";
@@ -78,4 +84,11 @@ export async function authorizedRequest(
   return schema
     ? apiRequest(method, path, { schema, body, token: access, clientIp })
     : apiRequest(method, path, { body, token: access, clientIp });
+}
+
+/** Télécharge un export de l'API avec la session de l'équipe (même règles que `authorizedRequest`). */
+export async function authorizedDownload(path: string): Promise<ApiFile> {
+  const { access } = await readTokens();
+  if (!access) throw new ApiError(`GET ${path} : session absente`, 401, { code: NO_SESSION });
+  return apiDownload(path, { token: access, clientIp: await readClientIp() });
 }

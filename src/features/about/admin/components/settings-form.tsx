@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { AdminFeedback } from "@/core/admin/admin-page";
 import { AdminForm } from "@/core/admin/form/admin-form";
-import { FormBlock, TextArea, TextInput, TWO_COLUMNS } from "@/core/admin/form/fields";
+import { FormBlock, TextArea, TextInput, TWO_COLUMNS } from "@/core/form/fields";
 import type { ActionState } from "@/core/auth/admin-action";
 import type { SiteSettings } from "@/core/site/schema";
 import { updateSettingsAction } from "../actions";

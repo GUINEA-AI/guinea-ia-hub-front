@@ -29,10 +29,6 @@
     "title": "Bientôt disponible",
     "description": "Cette rubrique est en préparation. Elle sera en ligne dans les prochaines semaines.",
     "sections": {
-      "join": {
-        "title": "Devenir membre",
-        "description": "L'adhésion est gratuite et ouverte à toute personne qui s'intéresse à l'IA en Guinée."
-      },
       "contact": {
         "title": "Contact",
         "description": "Une question ou une idée ? Écrivez-nous."
@@ -143,6 +139,47 @@
       "join": "Devenir membre"
     }
   },
+  "Join": {
+    "title": "Devenir membre",
+    "description": "L'adhésion est gratuite et ouverte à toute personne qui s'intéresse à l'IA en Guinée, débutante ou confirmée.",
+    "whyTitle": "Ce que vous y gagnez",
+    "why": {
+      "learn": "Des ateliers et des formations, pour débuter ou aller plus loin.",
+      "network": "Une communauté pour échanger, poser vos questions et trouver des partenaires de projet.",
+      "projects": "Un accompagnement si vous avez un projet qui utilise l'IA."
+    },
+    "privacy": "Vos informations servent seulement à traiter votre demande et à vous tenir informé des activités de Guinea AI.",
+    "mockSuccess": "Votre demande a bien été reçue.",
+    "form": {
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "email": "Adresse e-mail",
+      "phone": "Téléphone",
+      "phoneHelp": "Facultatif. Par exemple : 620 12 34 56, ou +33 6 12 34 56 78 hors de Guinée.",
+      "city": "Ville",
+      "choose": "Choisir",
+      "profession": "Profession ou études",
+      "professionHelp": "Par exemple : étudiante en informatique, comptable.",
+      "interestDomain": "Domaine qui vous intéresse",
+      "aiLevel": "Votre niveau en IA",
+      "skills": "Compétences",
+      "skillsHelp": "Facultatif. Ce que vous savez faire et pourriez partager.",
+      "motivation": "Pourquoi voulez-vous nous rejoindre ?",
+      "motivationHelp": "Quelques phrases : 20 caractères au moins.",
+      "consent": "J'accepte que Guinea AI utilise ces informations pour traiter ma demande.",
+      "consentHelp": "Vous pouvez demander leur suppression à tout moment.",
+      "submit": "Envoyer ma demande"
+    },
+    "errors": {
+      "nameLength": "Entre 2 et 80 caractères.",
+      "emailInvalid": "Saisissez une adresse e-mail valide.",
+      "phoneInvalid": "Le numéro fait 32 caractères au plus.",
+      "professionLength": "Entre 2 et 120 caractères.",
+      "skillsLength": "500 caractères au plus.",
+      "motivationLength": "Entre 20 et 2 000 caractères.",
+      "consentRequired": "Cochez cette case pour envoyer votre demande."
+    }
+  },
   "Home": {
     "hero": {
       "title": "Apprendre l'intelligence artificielle ensemble, en Guinée.",
@@ -188,6 +225,25 @@
       "join": "Devenir membre"
     }
   },
+  "Forms": {
+    "counter": "{count} / {max}",
+    "invalid": "Certains champs sont à corriger.",
+    "unavailable": "L'envoi n'a pas abouti. Réessayez dans un instant.",
+    "send": "Envoyer",
+    "sending": "Envoi…",
+    "errors": {
+      "invalid": "Valeur invalide.",
+      "required": "Ce champ est obligatoire.",
+      "urlInvalid": "Saisissez une adresse complète, qui commence par https://.",
+      "imageUrl": "Saisissez une adresse qui commence par https:// ou par /media/.",
+      "metaTitleLength": "Le titre de référencement fait 70 caractères au plus.",
+      "metaDescriptionLength": "La description de référencement fait 170 caractères au plus."
+    },
+    "captcha": "Vérification anti-robot",
+    "successTitle": "Merci !",
+    "sendAnother": "Envoyer une autre demande",
+    "requiredNote": "Les champs marqués d'un astérisque sont obligatoires."
+  },
   "Admin": {
     "metadata": {
       "title": "Administration"
@@ -223,12 +279,14 @@
       "groups": {
         "overview": "Vue d'ensemble",
         "content": "Contenus",
-        "site": "Site"
+        "site": "Site",
+        "requests": "Demandes"
       },
       "items": {
         "dashboard": "Tableau de bord",
         "events": "Événements",
         "news": "Actualités",
+        "memberships": "Adhésions",
         "about": "À propos",
         "team": "Équipe",
         "keyFigures": "Chiffres clés",
@@ -494,7 +552,6 @@
     "feedback": {
       "forbidden": "Votre compte n'a pas le droit de faire cette action.",
       "unavailable": "L'action n'a pas abouti. Réessayez dans un instant.",
-      "invalid": "Certains champs sont à corriger.",
       "saved": "Modifications enregistrées.",
       "unchanged": "Aucune modification à enregistrer.",
       "publish": "{kind, select, article {Article publié} other {Événement publié}} : il est en ligne.",
@@ -504,19 +561,10 @@
       "deleted": "Suppression enregistrée."
     },
     "form": {
-      "counter": "{count} / {max}",
       "save": "Enregistrer",
       "saving": "Enregistrement…",
       "unsaved": "Modifications non enregistrées.",
       "readOnly": "Lecture seule : votre compte ne peut pas modifier ce contenu.",
-      "errors": {
-        "invalid": "Valeur invalide.",
-        "required": "Ce champ est obligatoire.",
-        "urlInvalid": "Saisissez une adresse complète, qui commence par https://.",
-        "imageUrl": "Saisissez une adresse qui commence par https:// ou par /media/.",
-        "metaTitleLength": "Le titre de référencement fait 70 caractères au plus.",
-        "metaDescriptionLength": "La description de référencement fait 170 caractères au plus."
-      },
       "cover": {
         "legend": "Image de couverture",
         "url": "Adresse de l'image",
@@ -625,6 +673,63 @@
         "labelLength": "Le libellé doit faire entre 2 et 80 caractères.",
         "valueLength": "La valeur fait 20 caractères au plus.",
         "positionInvalid": "Saisissez un nombre entier, 0 ou plus."
+      }
+    },
+    "membership": {
+      "title": "Adhésions",
+      "description": "Les demandes déposées avec le formulaire « Devenir membre ». Acceptez-les ou refusez-les, et gardez une note pour l'équipe.",
+      "new": "Nouvelle demande",
+      "export": "Exporter en CSV",
+      "statuses": {
+        "new": "Nouvelle",
+        "accepted": "Acceptée",
+        "rejected": "Refusée"
+      },
+      "filters": {
+        "status": "Filtrer par statut",
+        "all": "Toutes",
+        "statuses": {
+          "new": "Nouvelles",
+          "accepted": "Acceptées",
+          "rejected": "Refusées"
+        },
+        "searchPlaceholder": "Nom, e-mail ou profession"
+      },
+      "list": {
+        "caption": "Demandes d'adhésion, page {page}",
+        "results": "{count, plural, =1 {# demande} other {# demandes}}",
+        "name": "Nom",
+        "city": "Ville",
+        "aiLevel": "Niveau",
+        "createdAt": "Reçue le"
+      },
+      "empty": {
+        "filteredTitle": "Aucune demande pour ces filtres.",
+        "filteredDescription": "Changez de statut ou effacez la recherche.",
+        "clearFilters": "Effacer les filtres",
+        "firstTitle": "Aucune demande pour le moment.",
+        "firstDescription": "Les demandes envoyées depuis le site apparaîtront ici.",
+        "noneTitle": "Aucune demande pour le moment.",
+        "noneDescription": "Les demandes envoyées depuis le site apparaîtront ici."
+      },
+      "errors": {
+        "noteLength": "La note fait 1 000 caractères au plus."
+      },
+      "detail": {
+        "back": "Toutes les demandes",
+        "createdAt": "Reçue le {date} à {time}",
+        "city": "Ville",
+        "profession": "Profession",
+        "interestDomain": "Domaine d'intérêt",
+        "aiLevel": "Niveau en IA",
+        "skills": "Compétences",
+        "motivation": "Motivation",
+        "processing": "Traitement",
+        "status": "Statut",
+        "internalNote": "Note interne",
+        "internalNoteHelp": "Visible seulement par l'équipe.",
+        "notFoundTitle": "Demande introuvable.",
+        "notFoundDescription": "Retrouvez les autres demandes dans la liste."
       }
     }
   }

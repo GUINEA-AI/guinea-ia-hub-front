@@ -9,7 +9,7 @@ import type { siteSettingsSchema } from "@/core/site/schema";
 // (une case vide vaut ""), converties ici au format de l'API.
 
 export type SiteErrorKey =
-  keyof Messages["Admin"]["site"]["errors"] | keyof Messages["Admin"]["form"]["errors"];
+  keyof Messages["Admin"]["site"]["errors"] | keyof Messages["Forms"]["errors"];
 
 const issue = (message: SiteErrorKey) => ({ message });
 /** Texte obligatoire : vide → « obligatoire », trop court ou trop long → message de la ressource. */

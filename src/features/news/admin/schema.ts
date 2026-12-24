@@ -8,9 +8,9 @@ import type { ArticleAdmin } from "../schema";
 // Formulaire du back-office (guinee-ia-back/app/schemas/content/news.py) : ArticleCreate et
 // ArticleUpdate. Les erreurs par champ du backend portent les mêmes noms que les champs.
 
-/** Clé d'un message d'erreur : sous `Admin.news.errors`, ou commun (`Admin.form.errors`). */
+/** Clé d'un message d'erreur : sous `Admin.news.errors`, ou commun (`Forms.errors`). */
 export type ArticleErrorKey =
-  keyof Messages["Admin"]["news"]["errors"] | keyof Messages["Admin"]["form"]["errors"];
+  keyof Messages["Admin"]["news"]["errors"] | keyof Messages["Forms"]["errors"];
 
 export const DEFAULT_AUTHOR = "Équipe Guinea IA";
 /** Longueur maximale affichée par le compteur de l'accroche. */

@@ -4,15 +4,9 @@ import { useLocale, useTranslations } from "next-intl";
 import { useWatch } from "react-hook-form";
 import { AdminForm } from "@/core/admin/form/admin-form";
 import { CoverAndSeoBlocks } from "@/core/admin/form/content-blocks";
-import { ChoiceField } from "@/core/admin/form/choice-field";
-import {
-  CheckboxField,
-  FormBlock,
-  RichTextField,
-  TextArea,
-  TextInput,
-  TWO_COLUMNS,
-} from "@/core/admin/form/fields";
+import { ChoiceField } from "@/core/form/choice-field";
+import { CheckboxField, FormBlock, TextArea, TextInput, TWO_COLUMNS } from "@/core/form/fields";
+import { RichTextField } from "@/core/admin/form/rich-text-field";
 import type { ActionState } from "@/core/auth/admin-action";
 import { eventCategorySchema, eventFormatSchema, registrationModeSchema } from "../../schema";
 import { createEventAction, updateEventAction } from "../actions";

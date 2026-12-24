@@ -1,21 +1,14 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { useTransition, type ReactNode } from "react";
-import {
-  FormProvider,
-  useForm,
-  type DefaultValues,
-  type FieldPath,
-  type FieldValues,
-  type Resolver,
-} from "react-hook-form";
+import { FormProvider, type DefaultValues, type FieldValues } from "react-hook-form";
 import type { z } from "zod";
 import { buttonLinkVariants } from "@/components/common/button-link";
 import type { ActionState } from "@/core/auth/admin-action";
 import { cn } from "@/lib/utils";
-import { FormErrorsContext, SERVER_ERROR } from "./form-field";
+import { FormErrorsContext } from "@/core/form/form-field";
+import { showServerErrors, useSchemaForm } from "@/core/form/use-schema-form";
 import { UnsavedChangesGuard } from "./unsaved-changes-guard";
 
 /** Ce que reçoit l'envoi : les valeurs brutes, et les noms des champs modifiés. */
@@ -57,28 +50,10 @@ export function AdminForm<Values extends FieldValues>({
   children,
 }: Readonly<AdminFormProps<Values>>) {
   const t = useTranslations("Admin");
+  const tForms = useTranslations("Forms");
   const [pending, startTransition] = useTransition();
-  const form = useForm<Values, unknown, Values>({
-    // `raw` : l'envoi reçoit les valeurs des champs, que l'action valide et convertit elle-même.
-    resolver: zodResolver(schema as never, undefined, { raw: true }) as unknown as Resolver<
-      Values,
-      unknown,
-      Values
-    >,
-    defaultValues,
-    mode: "onTouched",
-  });
+  const form = useSchemaForm<Values>(schema, defaultValues);
   const { isDirty, dirtyFields } = form.formState;
-
-  const showServerErrors = (fieldErrors: NonNullable<ActionState["fieldErrors"]>) => {
-    Object.entries(fieldErrors).forEach(([name, message], index) => {
-      form.setError(
-        name as FieldPath<Values>,
-        { type: SERVER_ERROR, message },
-        { shouldFocus: index === 0 },
-      );
-    });
-  };
 
   const submit = form.handleSubmit(
     (values) => {
@@ -87,12 +62,12 @@ export function AdminForm<Values extends FieldValues>({
         const result = await onSubmit({ values, dirty });
         if (!result) return;
         onResult(result);
-        if (result.fieldErrors) showServerErrors(result.fieldErrors);
+        if (result.fieldErrors) showServerErrors(form, result.fieldErrors);
         else if (result.ok) form.reset(values);
       });
     },
     // Le focus va sur le premier champ en erreur (`shouldFocusError`) ; la région annonce le reste.
-    () => onResult({ ok: false, message: t("feedback.invalid") }),
+    () => onResult({ ok: false, message: tForms("invalid") }),
   );
 
   const label = submitLabel ?? { idle: t("form.save"), pending: t("form.saving") };

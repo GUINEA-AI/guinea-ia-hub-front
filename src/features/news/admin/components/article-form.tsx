@@ -2,16 +2,10 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { AdminForm } from "@/core/admin/form/admin-form";
-import { ChoiceField } from "@/core/admin/form/choice-field";
+import { ChoiceField } from "@/core/form/choice-field";
 import { CoverAndSeoBlocks } from "@/core/admin/form/content-blocks";
-import {
-  CheckboxField,
-  FormBlock,
-  RichTextField,
-  TextArea,
-  TextInput,
-  TWO_COLUMNS,
-} from "@/core/admin/form/fields";
+import { CheckboxField, FormBlock, TextArea, TextInput, TWO_COLUMNS } from "@/core/form/fields";
+import { RichTextField } from "@/core/admin/form/rich-text-field";
 import type { ActionState } from "@/core/auth/admin-action";
 import type { ArticleAdmin, NewsCategory } from "../../schema";
 import { createArticleAction, updateArticleAction } from "../actions";

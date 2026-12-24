@@ -22,9 +22,9 @@ describe("ComingSoon", () => {
 
 describe("comingSoonMetadata", () => {
   it("traduit le titre et pointe vers l'URL de la rubrique", async () => {
-    const metadata = await comingSoonMetadata("join");
+    const metadata = await comingSoonMetadata("contact");
 
-    expect(metadata.title).toBe("Devenir membre");
-    expect(metadata.alternates?.canonical).toBe("/fr/rejoindre");
+    expect(metadata.title).toBe("Contact");
+    expect(metadata.alternates?.canonical).toBe("/fr/contact");
   });
 });

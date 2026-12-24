@@ -28,10 +28,15 @@ const trustedProxyCountSchema = z
   .pipe(z.number().int().max(5));
 
 // Serveur uniquement : le navigateur n'a que les variables publiques (`lib/public-env.ts`).
-const envSchema = publicEnvSchema.extend({
-  MOCK_MODULES: mockModulesSchema,
-  TRUSTED_PROXY_COUNT: trustedProxyCountSchema,
-});
+const envSchema = publicEnvSchema
+  .extend({
+    MOCK_MODULES: mockModulesSchema,
+    TRUSTED_PROXY_COUNT: trustedProxyCountSchema,
+  })
+  .refine(
+    (env) => env.NEXT_PUBLIC_CAPTCHA_PROVIDER === "none" || env.NEXT_PUBLIC_CAPTCHA_SITE_KEY !== "",
+    { path: ["NEXT_PUBLIC_CAPTCHA_SITE_KEY"], message: "clé de site requise avec un captcha" },
+  );
 
 export type Env = z.infer<typeof envSchema>;
 
@@ -46,6 +51,8 @@ export function parseEnv(source: Readonly<Record<string, string | undefined>>): 
 export const env = parseEnv({
   NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
   NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
+  NEXT_PUBLIC_CAPTCHA_PROVIDER: process.env.NEXT_PUBLIC_CAPTCHA_PROVIDER || undefined,
+  NEXT_PUBLIC_CAPTCHA_SITE_KEY: process.env.NEXT_PUBLIC_CAPTCHA_SITE_KEY || undefined,
   MOCK_MODULES: process.env.MOCK_MODULES,
   TRUSTED_PROXY_COUNT: process.env.TRUSTED_PROXY_COUNT,
 });
