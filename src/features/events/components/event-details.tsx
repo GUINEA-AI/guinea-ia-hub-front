@@ -1,11 +1,10 @@
 import { useTranslations } from "next-intl";
 import { Container } from "@/components/common/container";
-import { GeneratedCover } from "@/components/common/generated-cover";
+import { Cover } from "@/components/common/cover";
 import { RichText } from "@/components/common/rich-text";
 import { PageHeader } from "@/components/common/page-header";
 import { PageSkeleton } from "@/components/layout/page-skeleton";
 import { Skeleton } from "@/components/ui/skeleton";
-import { slugCover } from "@/lib/cover";
 import type { Event, Speaker } from "../schema";
 import { EventInfoPanel } from "./event-info-panel";
 import { EventJsonLd } from "./event-json-ld";
@@ -49,8 +48,11 @@ export function EventDetailsView({ event }: Readonly<{ event: Event }>) {
           className="lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1"
         />
         <div className="flex min-w-0 flex-col gap-10 lg:col-start-1 lg:row-start-1">
-          <GeneratedCover
-            {...slugCover(event.slug)}
+          <Cover
+            imageUrl={event.coverImageUrl}
+            slug={event.slug}
+            sizes="(min-width: 1024px) 760px, 100vw"
+            priority
             className="aspect-[21/9] overflow-hidden rounded-[14px]"
           />
           {event.description && (

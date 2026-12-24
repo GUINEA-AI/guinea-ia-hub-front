@@ -67,7 +67,7 @@ describe("TeamGrid", () => {
       <TeamGrid
         members={[
           member({
-            photoUrl: "https://x.gn/awa.webp",
+            photoUrl: "http://localhost:8000/media/2026/12/awa-medium.webp",
             linkedinUrl: "https://linkedin.com/in/awa",
             team: null,
           }),
@@ -75,7 +75,11 @@ describe("TeamGrid", () => {
       />,
     );
 
-    expect(container.querySelector("img")).toHaveAttribute("src", "https://x.gn/awa.webp");
+    // La petite taille de l'image envoyée suffit pour la vignette.
+    expect(container.querySelector("img")).toHaveAttribute(
+      "src",
+      "http://localhost:8000/media/2026/12/awa-small.webp",
+    );
     expect(screen.getByRole("link", { name: "Awa Camara" })).toHaveAttribute(
       "href",
       "https://linkedin.com/in/awa",

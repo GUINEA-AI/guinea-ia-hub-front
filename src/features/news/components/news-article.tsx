@@ -1,13 +1,12 @@
 import { CalendarIcon, UserIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Container } from "@/components/common/container";
-import { GeneratedCover } from "@/components/common/generated-cover";
+import { Cover } from "@/components/common/cover";
 import { PageHeader } from "@/components/common/page-header";
 import { RichText } from "@/components/common/rich-text";
 import { Section } from "@/components/common/section";
 import { PageSkeleton } from "@/components/layout/page-skeleton";
 import { Skeleton } from "@/components/ui/skeleton";
-import { slugCover } from "@/lib/cover";
 import { formatDate } from "@/lib/dates";
 import type { News } from "../schema";
 import { NewsGrid } from "./latest-news";
@@ -43,8 +42,11 @@ export function NewsArticleView({ news }: Readonly<{ news: News }>) {
               {t("by", { author: news.authorName })}
             </span>
           </p>
-          <GeneratedCover
-            {...slugCover(news.slug)}
+          <Cover
+            imageUrl={news.coverImageUrl}
+            slug={news.slug}
+            sizes="(min-width: 800px) 760px, 100vw"
+            priority
             className="aspect-[21/9] overflow-hidden rounded-[14px]"
           />
           <div className="text-[16.5px] leading-[1.75]">
