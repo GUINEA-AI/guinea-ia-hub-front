@@ -4,7 +4,7 @@ import { renderWithProviders } from "@/test/render";
 import { ListPage } from "./list-page";
 
 describe("ListPage", () => {
-  it("pose l'en-tête et la liste", () => {
+  it("pose l'en-tête, avec le squelette en attendant la liste", () => {
     renderWithProviders(
       <ListPage title="Actualités" description="Ce qui se passe." fallback={<p>Chargement</p>}>
         <p>La liste</p>
@@ -13,6 +13,6 @@ describe("ListPage", () => {
 
     expect(screen.getByRole("heading", { level: 1, name: "Actualités" })).toBeInTheDocument();
     expect(screen.getByText("Ce qui se passe.")).toBeInTheDocument();
-    expect(screen.getByText("La liste")).toBeInTheDocument();
+    expect(screen.getByText("Chargement")).toBeInTheDocument();
   });
 });
