@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { env, parseEnv } from "./env";
+import { resolveSiteUrl } from "./public-env";
 
 const validSource = {
   NEXT_PUBLIC_SITE_URL: "https://guinea-ia.org",
@@ -70,6 +71,14 @@ describe("parseEnv", () => {
 
 describe("env", () => {
   it("lit process.env", () => {
-    expect(env.NEXT_PUBLIC_SITE_URL).toBe(process.env.NEXT_PUBLIC_SITE_URL);
+    expect(env.NEXT_PUBLIC_API_URL).toBe(process.env.NEXT_PUBLIC_API_URL);
+  });
+});
+
+describe("resolveSiteUrl", () => {
+  it("prend l'adresse donnée, sinon celle de Vercel, sinon le serveur local", () => {
+    expect(resolveSiteUrl("https://guinea-ia.org", "hub.vercel.app")).toBe("https://guinea-ia.org");
+    expect(resolveSiteUrl(undefined, "hub.vercel.app")).toBe("https://hub.vercel.app");
+    expect(resolveSiteUrl("", undefined)).toBe("http://localhost:3000");
   });
 });
