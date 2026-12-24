@@ -1,8 +1,14 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { ChoiceField } from "@/core/form/choice-field";
-import { CheckboxField, TextArea, TextInput, TWO_COLUMNS } from "@/core/form/fields";
+import { ChoiceField, labelOptions } from "@/core/form/choice-field";
+import {
+  CheckboxField,
+  EmailAndPhoneFields,
+  TextArea,
+  TextInput,
+  TWO_COLUMNS,
+} from "@/core/form/fields";
 import { PublicForm } from "@/core/form/public-form";
 import type { Choices } from "@/core/meta/choices";
 import { submitMembershipAction } from "../actions";
@@ -13,8 +19,6 @@ import {
   membershipInputSchema,
   type MembershipFormValues,
 } from "../schema";
-
-const options = (values: readonly string[]) => values.map((value) => ({ value, label: value }));
 
 /** Formulaire « Devenir membre ». */
 export function JoinForm({ choices }: Readonly<{ choices: Choices }>) {
@@ -33,16 +37,13 @@ export function JoinForm({ choices }: Readonly<{ choices: Choices }>) {
         <TextInput name="firstName" label={t("firstName")} required />
         <TextInput name="lastName" label={t("lastName")} required />
       </div>
-      <div className={TWO_COLUMNS}>
-        <TextInput name="email" type="email" label={t("email")} required />
-        <TextInput name="phone" type="tel" label={t("phone")} help={t("phoneHelp")} />
-      </div>
+      <EmailAndPhoneFields />
       <div className={TWO_COLUMNS}>
         <ChoiceField
           name="city"
           label={t("city")}
           placeholder={t("choose")}
-          options={options(choices.cities)}
+          options={labelOptions(choices.cities)}
         />
         <TextInput name="profession" label={t("profession")} help={t("professionHelp")} required />
       </div>
@@ -51,13 +52,13 @@ export function JoinForm({ choices }: Readonly<{ choices: Choices }>) {
           name="interestDomain"
           label={t("interestDomain")}
           placeholder={t("choose")}
-          options={options(choices.interestDomains)}
+          options={labelOptions(choices.interestDomains)}
         />
         <ChoiceField
           name="aiLevel"
           label={t("aiLevel")}
           placeholder={t("choose")}
-          options={options(choices.aiLevels)}
+          options={labelOptions(choices.aiLevels)}
         />
       </div>
       <TextArea name="skills" label={t("skills")} help={t("skillsHelp")} max={MAX_SKILLS} />

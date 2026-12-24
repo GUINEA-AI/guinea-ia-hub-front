@@ -25,16 +25,6 @@
     "youtube": "YouTube",
     "x": "X"
   },
-  "ComingSoon": {
-    "title": "Bientôt disponible",
-    "description": "Cette rubrique est en préparation. Elle sera en ligne dans les prochaines semaines.",
-    "sections": {
-      "contact": {
-        "title": "Contact",
-        "description": "Une question ou une idée ? Écrivez-nous."
-      }
-    }
-  },
   "Errors": {
     "notFoundTitle": "Page introuvable",
     "notFoundDescription": "Cette page n'existe pas ou a été déplacée.",
@@ -153,9 +143,6 @@
     "form": {
       "firstName": "Prénom",
       "lastName": "Nom",
-      "email": "Adresse e-mail",
-      "phone": "Téléphone",
-      "phoneHelp": "Facultatif. Par exemple : 620 12 34 56, ou +33 6 12 34 56 78 hors de Guinée.",
       "city": "Ville",
       "choose": "Choisir",
       "profession": "Profession ou études",
@@ -172,12 +159,39 @@
     },
     "errors": {
       "nameLength": "Entre 2 et 80 caractères.",
-      "emailInvalid": "Saisissez une adresse e-mail valide.",
-      "phoneInvalid": "Le numéro fait 32 caractères au plus.",
       "professionLength": "Entre 2 et 120 caractères.",
       "skillsLength": "500 caractères au plus.",
       "motivationLength": "Entre 20 et 2 000 caractères.",
       "consentRequired": "Cochez cette case pour envoyer votre demande."
+    }
+  },
+  "Contact": {
+    "title": "Contact",
+    "description": "Une question, une idée, une proposition de partenariat ? Écrivez-nous, nous vous répondrons.",
+    "tabs": {
+      "label": "Type de demande",
+      "contact": "Une question",
+      "partnership": "Un partenariat"
+    },
+    "detailsTitle": "Nos coordonnées",
+    "responseTime": "Nous répondons en général sous quelques jours ouvrés.",
+    "form": {
+      "fullName": "Nom complet",
+      "subject": "Sujet",
+      "choose": "Choisir",
+      "message": "Votre message",
+      "messageHelp": "10 caractères au moins.",
+      "organization": "Organisation",
+      "jobTitle": "Fonction",
+      "partnershipType": "Type de partenariat",
+      "partnershipMessageHelp": "Présentez votre organisation et ce que vous aimeriez faire avec nous.",
+      "submitPartnership": "Envoyer la proposition"
+    },
+    "errors": {
+      "nameLength": "Entre 2 et 150 caractères.",
+      "messageLength": "Entre 10 et 5 000 caractères.",
+      "organizationLength": "Entre 2 et 160 caractères.",
+      "jobTitleLength": "Entre 2 et 120 caractères."
     }
   },
   "Home": {
@@ -237,12 +251,17 @@
       "urlInvalid": "Saisissez une adresse complète, qui commence par https://.",
       "imageUrl": "Saisissez une adresse qui commence par https:// ou par /media/.",
       "metaTitleLength": "Le titre de référencement fait 70 caractères au plus.",
-      "metaDescriptionLength": "La description de référencement fait 170 caractères au plus."
+      "metaDescriptionLength": "La description de référencement fait 170 caractères au plus.",
+      "emailInvalid": "Saisissez une adresse e-mail valide.",
+      "phoneInvalid": "Le numéro fait 32 caractères au plus."
     },
     "captcha": "Vérification anti-robot",
     "successTitle": "Merci !",
     "sendAnother": "Envoyer une autre demande",
-    "requiredNote": "Les champs marqués d'un astérisque sont obligatoires."
+    "requiredNote": "Les champs marqués d'un astérisque sont obligatoires.",
+    "email": "Adresse e-mail",
+    "phone": "Téléphone",
+    "phoneHelp": "Facultatif. Par exemple : 620 12 34 56, ou +33 6 12 34 56 78 hors de Guinée."
   },
   "Admin": {
     "metadata": {
@@ -287,6 +306,7 @@
         "events": "Événements",
         "news": "Actualités",
         "memberships": "Adhésions",
+        "messages": "Messages",
         "about": "À propos",
         "team": "Équipe",
         "keyFigures": "Chiffres clés",
@@ -712,24 +732,82 @@
         "noneTitle": "Aucune demande pour le moment.",
         "noneDescription": "Les demandes envoyées depuis le site apparaîtront ici."
       },
-      "errors": {
-        "noteLength": "La note fait 1 000 caractères au plus."
-      },
       "detail": {
         "back": "Toutes les demandes",
-        "createdAt": "Reçue le {date} à {time}",
         "city": "Ville",
         "profession": "Profession",
         "interestDomain": "Domaine d'intérêt",
         "aiLevel": "Niveau en IA",
         "skills": "Compétences",
         "motivation": "Motivation",
-        "processing": "Traitement",
-        "status": "Statut",
-        "internalNote": "Note interne",
-        "internalNoteHelp": "Visible seulement par l'équipe.",
         "notFoundTitle": "Demande introuvable.",
         "notFoundDescription": "Retrouvez les autres demandes dans la liste."
+      }
+    },
+    "request": {
+      "createdAt": "Reçue le {date} à {time}",
+      "processing": "Traitement",
+      "status": "Statut",
+      "internalNote": "Note interne",
+      "internalNoteHelp": "Visible seulement par l'équipe.",
+      "errors": {
+        "noteLength": "La note fait 1 000 caractères au plus."
+      }
+    },
+    "messages": {
+      "title": "Messages",
+      "description": "Les messages de la page Contact et les propositions de partenariat.",
+      "new": "Nouveau message",
+      "kinds": {
+        "contact": "Contact",
+        "partnership": "Partenariat"
+      },
+      "statuses": {
+        "new": "Nouveau",
+        "inProgress": "En cours",
+        "done": "Traité",
+        "archived": "Archivé"
+      },
+      "filters": {
+        "status": "Filtrer par statut",
+        "all": "Tous",
+        "statuses": {
+          "new": "Nouveaux",
+          "inProgress": "En cours",
+          "done": "Traités",
+          "archived": "Archivés"
+        },
+        "kind": "Type",
+        "allKinds": "Tous les types",
+        "searchPlaceholder": "Nom, e-mail, organisation ou message"
+      },
+      "list": {
+        "caption": "Messages, page {page}",
+        "results": "{count, plural, =1 {# message} other {# messages}}",
+        "from": "De",
+        "kind": "Type",
+        "subject": "Sujet",
+        "createdAt": "Reçu le"
+      },
+      "empty": {
+        "filteredTitle": "Aucun message pour ces filtres.",
+        "filteredDescription": "Changez de statut ou de type, ou effacez la recherche.",
+        "clearFilters": "Effacer les filtres",
+        "firstTitle": "Aucun message pour le moment.",
+        "firstDescription": "Les messages envoyés depuis la page Contact apparaîtront ici.",
+        "noneTitle": "Aucun message pour le moment.",
+        "noneDescription": "Les messages envoyés depuis la page Contact apparaîtront ici."
+      },
+      "detail": {
+        "back": "Tous les messages",
+        "kind": "Type",
+        "fullName": "Contact",
+        "jobTitle": "Fonction",
+        "subject": "Sujet",
+        "partnershipType": "Type de partenariat",
+        "message": "Message",
+        "notFoundTitle": "Message introuvable.",
+        "notFoundDescription": "Retrouvez les autres messages dans la liste."
       }
     }
   }

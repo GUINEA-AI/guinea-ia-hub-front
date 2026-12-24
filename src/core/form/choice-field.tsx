@@ -82,3 +82,7 @@ export function ChoiceField({
     </FormField>
   );
 }
+
+/** Options d'une liste dont les libellés sont aussi les valeurs (listes du backend). */
+export const labelOptions = (values: readonly string[]) =>
+  values.map((value) => ({ value, label: value }));

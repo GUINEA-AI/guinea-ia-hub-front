@@ -80,6 +80,8 @@ export const adminRoutes = {
   memberships: `${ADMIN_HOME}/adhesions`,
   membership: (id: string) => `${ADMIN_HOME}/adhesions/${encodeURIComponent(id)}`,
   membershipsExport: `${ADMIN_HOME}/adhesions/export`,
+  messages: `${ADMIN_HOME}/messages`,
+  message: (id: string) => `${ADMIN_HOME}/messages/${encodeURIComponent(id)}`,
   about: `${ADMIN_HOME}/a-propos`,
   team: `${ADMIN_HOME}/equipe`,
   newTeamMember: `${ADMIN_HOME}/equipe/nouveau`,
@@ -93,7 +95,15 @@ export const adminRoutes = {
  * recevoir de composant React en prop depuis le serveur.
  */
 export type AdminNavIcon =
-  "dashboard" | "events" | "news" | "memberships" | "about" | "team" | "figures" | "settings";
+  | "dashboard"
+  | "events"
+  | "news"
+  | "memberships"
+  | "messages"
+  | "about"
+  | "team"
+  | "figures"
+  | "settings";
 
 export type AdminNavItem = {
   href: string;
@@ -149,6 +159,12 @@ export const adminNav: readonly AdminNavGroup[] = [
         labelKey: "Admin.nav.items.memberships",
         icon: "memberships",
         permission: "membership:read",
+      },
+      {
+        href: adminRoutes.messages,
+        labelKey: "Admin.nav.items.messages",
+        icon: "messages",
+        permission: "contact:read",
       },
     ],
   },
