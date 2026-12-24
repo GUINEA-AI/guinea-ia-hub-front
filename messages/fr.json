@@ -267,6 +267,18 @@
       },
       "search": "Rechercher"
     },
+    "content": {
+      "updatedAt": "Modifié le {date} à {time}",
+      "viewPublic": "Voir la page publique",
+      "viewPublicLabel": "Voir la page publique (nouvel onglet)",
+      "list": {
+        "title": "Titre",
+        "status": "Statut",
+        "actions": "Actions",
+        "viewOnSite": "Voir sur le site",
+        "viewOnSiteLabel": "Voir sur le site : {title} (nouvel onglet)"
+      }
+    },
     "events": {
       "title": "Événements",
       "description": "Créez les événements, complétez-les, puis publiez-les sur le site.",
@@ -281,13 +293,8 @@
       "list": {
         "caption": "Événements, page {page}",
         "results": "{count, plural, =1 {# événement} other {# événements}}",
-        "title": "Titre",
         "date": "Date",
         "category": "Catégorie",
-        "status": "Statut",
-        "actions": "Actions",
-        "viewOnSite": "Voir sur le site",
-        "viewOnSiteLabel": "Voir sur le site : {title} (nouvel onglet)",
         "dateTime": "{date} à {time}"
       },
       "empty": {
@@ -372,9 +379,6 @@
         "back": "Tous les événements",
         "newTitle": "Nouvel événement",
         "newDescription": "L'événement est créé en brouillon : vous le publierez quand il sera prêt.",
-        "viewPublic": "Voir la fiche",
-        "viewPublicLabel": "Voir la fiche publique (nouvel onglet)",
-        "updatedAt": "Modifié le {date} à {time}",
         "notFoundTitle": "Événement introuvable.",
         "notFoundDescription": "Il a peut-être été supprimé. Retrouvez les autres dans la liste."
       }
