@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { mediaVariant } from "@/core/media/variants";
 import type { TeamMember } from "../schema";
 
 const PHOTO_SIZE = 48;
@@ -20,8 +21,9 @@ export function TeamGrid({ members }: Readonly<{ members: readonly TeamMember[] 
         <li key={member.id} className="flex items-start gap-3 border-t py-3.5">
           {member.photoUrl ? (
             // Image du backend (/media/…) : déjà redimensionnée en WebP, pas d'optimisation par Next.
+            // La plus petite taille suffit pour une vignette de 48 px.
             <Image
-              src={member.photoUrl}
+              src={mediaVariant(member.photoUrl, "small")}
               alt=""
               width={PHOTO_SIZE}
               height={PHOTO_SIZE}

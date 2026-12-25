@@ -14,6 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({
     title: news.metaTitle ?? news.title,
     description: news.metaDescription ?? news.excerpt ?? undefined,
+    image: news.coverImageUrl,
     href: `/actualites/${slug}`,
   });
 }

@@ -1,11 +1,10 @@
 import { CalendarIcon, MapPinIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { GeneratedCover } from "@/components/common/generated-cover";
+import { Cover } from "@/components/common/cover";
 import { ToneBadge } from "@/components/common/tone-badge";
 import { Link } from "@/i18n/navigation";
 import { formatDate, scheduleValues } from "@/lib/dates";
 import { cn } from "@/lib/utils";
-import { slugCover } from "@/lib/cover";
 import type { EventSummary } from "../schema";
 
 type EventCardProps = {
@@ -15,7 +14,6 @@ type EventCardProps = {
 };
 
 // Carte horizontale de l'accueil : un visuel d'un côté, les informations de l'autre.
-// Couverture toujours générée, comme pour les actualités, tant que l'hôte des médias n'est pas connu.
 export function EventCard({ event, reversed = false }: Readonly<EventCardProps>) {
   const t = useTranslations("Events");
   const schedule = t("schedule", scheduleValues(event.startsAt, event.endsAt));
@@ -30,9 +28,11 @@ export function EventCard({ event, reversed = false }: Readonly<EventCardProps>)
           : "sm:grid-cols-[minmax(0,2fr)_minmax(0,5fr)]",
       )}
     >
-      <GeneratedCover
-        {...slugCover(event.slug)}
+      <Cover
+        imageUrl={event.coverImageUrl}
+        slug={event.slug}
         label={event.category}
+        sizes="(min-width: 640px) 320px, 100vw"
         className={cn("sm:aspect-auto", reversed && "sm:order-last")}
       />
       <div className="flex flex-col justify-center gap-2 p-5 sm:px-8 sm:py-6">
