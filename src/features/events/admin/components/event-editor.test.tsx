@@ -100,4 +100,19 @@ describe("EventEditor", () => {
       screen.queryByRole("group", { name: "Actions sur l'événement" }),
     ).not.toBeInTheDocument();
   });
+
+  it("mène aux inscrits d'un événement à formulaire interne, avec le droit de les voir", () => {
+    const event = makeAdminEvent({ registrationMode: "Formulaire interne", capacity: 50 });
+    const { unmount } = renderWithProviders(
+      <EventEditor event={event} canWrite canPublish canViewRegistrations />,
+    );
+    expect(screen.getByRole("link", { name: "Voir les inscrits" })).toHaveAttribute(
+      "href",
+      `/fr/admin/evenements/${event.id}/inscrits`,
+    );
+    unmount();
+
+    renderWithProviders(<EventEditor event={event} canWrite canPublish />);
+    expect(screen.queryByRole("link", { name: "Voir les inscrits" })).not.toBeInTheDocument();
+  });
 });

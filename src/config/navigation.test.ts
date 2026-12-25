@@ -82,6 +82,8 @@ describe("getAdminNav", () => {
         "membership:read",
         "contact:read",
         "site:manage",
+        "users:manage",
+        "audit:read",
       ],
     });
 
@@ -100,6 +102,9 @@ describe("getAdminNav", () => {
       "/fr/admin/equipe",
       "/fr/admin/chiffres-cles",
       "/fr/admin/parametres",
+      "/fr/admin/utilisateurs",
+      "/fr/admin/roles",
+      "/fr/admin/journal",
     ]);
   });
 

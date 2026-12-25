@@ -128,4 +128,14 @@ describe("EventDetailsSkeleton", () => {
     expect(screen.getByRole("status")).toHaveTextContent("Chargement…");
     expect(container.querySelectorAll("[aria-hidden=true] [data-slot=skeleton]")).toHaveLength(6);
   });
+
+  it("ajoute le formulaire d'inscription en mode « Formulaire interne »", () => {
+    renderWithProviders(
+      <EventDetailsView
+        event={makeDetails({ registrationMode: "internal", canRegister: true, remainingPlaces: 5 })}
+      />,
+    );
+    expect(screen.getByRole("button", { name: "Confirmer mon inscription" })).toBeInTheDocument();
+    expect(screen.getByText("5 places restantes")).toBeInTheDocument();
+  });
 });

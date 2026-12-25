@@ -46,6 +46,8 @@ export const eventSummarySchema = z.object({
   isPast: z.boolean(),
   /** Calculé par le backend : le bouton « S'inscrire » doit être proposé. */
   canRegister: z.boolean(),
+  /** Places restantes (0 : complet) ; `null` sans limite de places. */
+  remainingPlaces: z.number().int().min(0).nullable().default(null),
 });
 export type EventSummary = z.output<typeof eventSummarySchema>;
 

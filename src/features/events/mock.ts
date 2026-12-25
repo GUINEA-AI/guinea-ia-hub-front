@@ -5,7 +5,9 @@ import type { EventPayload } from "./schema";
  * Événement simulé, au format exact de l'API. `status` remplace le filtre du backend (seuls les
  * événements publiés sortent) ; `isPast` et `canRegister` sont calculés à la lecture, comme côté API.
  */
-export type MockEvent = Omit<EventPayload, "isPast" | "canRegister"> & { status: Status };
+export type MockEvent = Omit<EventPayload, "isPast" | "canRegister" | "remainingPlaces"> & {
+  status: Status;
+};
 
 // Événements de la maquette (lignes 424 à 443), textes réécrits. Les dates sont relatives au
 // chargement du module : la démo garde toujours des événements à venir et d'autres passés, quelle
