@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkImage, imagePreviewUrl, isImageUrl, optionalImageUrlSchema } from "./schema";
+import { checkImage } from "./schema";
 
 const file = (type: string, size = 1024) => new File([new Uint8Array(size)], "image", { type });
 
@@ -21,21 +21,5 @@ describe("checkImage", () => {
     expect(checkImage(file("image/gif"))).toBe("type");
     expect(checkImage(file("application/pdf"))).toBe("type");
     expect(checkImage(file("image/jpeg", 8 * 1024 * 1024 + 1))).toBe("size");
-  });
-});
-
-describe("adresse d'image saisie", () => {
-  it("donne l'aperçu d'une adresse valide seulement", () => {
-    expect(imagePreviewUrl(" /media/a.webp ")).toBe("http://localhost:8000/media/a.webp");
-    expect(imagePreviewUrl("a.webp")).toBeUndefined();
-    expect(isImageUrl(`https://cdn.example.org/${"a".repeat(500)}.jpg`)).toBe(false);
-  });
-
-  it("convertit le champ pour l'API", () => {
-    expect(optionalImageUrlSchema.parse("  ")).toBeNull();
-    expect(optionalImageUrlSchema.parse("/media/a.webp")).toBe("/media/a.webp");
-    expect(optionalImageUrlSchema.safeParse("javascript:alert(1)").error?.issues[0]?.message).toBe(
-      "imageUrl",
-    );
   });
 });

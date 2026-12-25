@@ -8,9 +8,6 @@ export const PERMISSIONS = [
   "events:read",
   "events:write",
   "events:publish",
-  "news:read",
-  "news:write",
-  "news:publish",
 ] as const;
 export type Permission = (typeof PERMISSIONS)[number];
 

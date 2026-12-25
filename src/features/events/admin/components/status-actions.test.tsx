@@ -3,12 +3,13 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Status } from "@/core/api/types";
 import { renderWithProviders } from "@/test/render";
-import type { ActionState } from "@/core/auth/admin-action";
-import type { StatusAction } from "./status";
+import { changeEventStatusAction, deleteEventAction } from "../actions";
 import { StatusActions } from "./status-actions";
 
-const changeMock = vi.fn<(action: StatusAction) => Promise<ActionState>>();
-const deleteMock = vi.fn<() => Promise<ActionState | undefined>>();
+vi.mock("../actions", () => ({ changeEventStatusAction: vi.fn(), deleteEventAction: vi.fn() }));
+
+const changeMock = vi.mocked(changeEventStatusAction);
+const deleteMock = vi.mocked(deleteEventAction);
 
 function renderActions(
   status: Status,
@@ -17,10 +18,7 @@ function renderActions(
   const onResult = vi.fn();
   const view = renderWithProviders(
     <StatusActions
-      kind="event"
-      item={{ status, publishedAt }}
-      onChange={changeMock}
-      onDelete={deleteMock}
+      event={{ id: "evt-1", status, publishedAt }}
       canPublish={canPublish}
       canWrite={canWrite}
       onResult={onResult}
@@ -67,7 +65,7 @@ describe("StatusActions", () => {
 
     await user.click(screen.getByRole("button", { name: "Publier" }));
 
-    expect(changeMock).toHaveBeenCalledWith("publish");
+    expect(changeMock).toHaveBeenCalledWith("fr", "evt-1", "publish");
     await waitFor(() =>
       expect(onResult).toHaveBeenCalledWith({
         ok: true,
@@ -92,14 +90,14 @@ describe("StatusActions", () => {
     const confirm = await screen.findByRole("dialog");
     await user.click(within(confirm).getByRole("button", { name: "Archiver" }));
 
-    expect(changeMock).toHaveBeenCalledWith("archive");
+    expect(changeMock).toHaveBeenCalledWith("fr", "evt-1", "archive");
     await waitFor(() =>
       expect(onResult).toHaveBeenCalledWith(expect.objectContaining({ ok: true })),
     );
   });
 
   it("supprime un brouillon jamais publié après confirmation", async () => {
-    deleteMock.mockResolvedValue(undefined);
+    deleteMock.mockResolvedValue(undefined as never);
     const { onResult, user } = renderActions("draft");
 
     await user.click(screen.getByRole("button", { name: "Supprimer" }));
@@ -108,7 +106,7 @@ describe("StatusActions", () => {
     ).toHaveTextContent("Cette action ne peut pas être annulée.");
     await user.click(screen.getByRole("button", { name: "Supprimer définitivement" }));
 
-    expect(deleteMock).toHaveBeenCalled();
+    expect(deleteMock).toHaveBeenCalledWith("fr", "evt-1");
     // La suppression réussie redirige : aucun message à afficher.
     await waitFor(() => expect(deleteMock).toHaveResolved());
     expect(onResult).not.toHaveBeenCalled();

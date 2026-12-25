@@ -2,10 +2,10 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
+import { useFormContext, useWatch } from "react-hook-form";
 import { AdminFeedback } from "@/core/admin/admin-page";
 import { DeleteButton } from "@/core/admin/delete-button";
 import { AdminForm } from "@/core/admin/form/admin-form";
-import { ImageField } from "@/core/admin/form/content-blocks";
 import {
   CheckboxField,
   FormBlock,
@@ -14,8 +14,10 @@ import {
   TWO_COLUMNS,
 } from "@/core/admin/form/fields";
 import type { ActionState } from "@/core/auth/admin-action";
+import { ImageUpload } from "@/core/media/components/image-upload";
 import { createTeamMemberAction, deleteTeamMemberAction, updateTeamMemberAction } from "../actions";
 import {
+  imagePreviewUrl,
   teamMemberInputSchema,
   toTeamMemberFormValues,
   type TeamMemberAdmin,
@@ -30,6 +32,38 @@ type TeamMemberFormProps = {
   /** `media:upload` : envoi de la photo depuis l'appareil. */
   canUpload?: boolean;
 };
+
+function PhotoField({ canUpload }: Readonly<{ canUpload: boolean }>) {
+  const t = useTranslations("Admin.site.team");
+  const { setValue } = useFormContext<TeamMemberFormValues>();
+  const src = imagePreviewUrl(useWatch<TeamMemberFormValues, "photoUrl">({ name: "photoUrl" }));
+
+  return (
+    <>
+      {canUpload && (
+        <ImageUpload
+          onUploaded={(url) =>
+            setValue("photoUrl", url, { shouldDirty: true, shouldValidate: true })
+          }
+        />
+      )}
+      <TextInput
+        name="photoUrl"
+        label={t("photoUrl")}
+        help={t("photoUrlHelp")}
+        placeholder="https://"
+      />
+      {src && (
+        <figure className="flex items-center gap-3">
+          {/* Adresse saisie par l'équipe, sur n'importe quel hôte : pas d'optimisation next/image. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={src} alt="" className="size-16 rounded-full border object-cover" />
+          <figcaption className="text-muted-foreground text-sm">{t("photoPreview")}</figcaption>
+        </figure>
+      )}
+    </>
+  );
+}
 
 /** Fiche d'un membre de l'équipe, nouvelle ou existante. */
 export function TeamMemberForm({
@@ -74,14 +108,7 @@ export function TeamMemberForm({
             label={t("linkedinUrl")}
             placeholder="https://"
           />
-          <ImageField
-            name="photoUrl"
-            label={t("photoUrl")}
-            help={t("photoUrlHelp")}
-            previewLabel={t("photoPreview")}
-            canUpload={canUpload}
-            shape="avatar"
-          />
+          <PhotoField canUpload={canUpload} />
         </FormBlock>
         <FormBlock legend={t("sections.display")}>
           <TextInput

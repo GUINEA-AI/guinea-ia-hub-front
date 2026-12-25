@@ -5,7 +5,7 @@ import { getEventCounts, getEvents } from "../api";
 import { eventsHref, parseEventsQuery } from "../period";
 import { EventAgenda } from "./event-agenda";
 import { EventTabs } from "./event-tabs";
-import { Pagination } from "@/components/common/pagination";
+import { Pagination } from "./pagination";
 import { EventListSkeleton } from "./upcoming-events";
 
 export const EVENTS_PAGE_SIZE = 10;

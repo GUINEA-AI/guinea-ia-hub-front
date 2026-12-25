@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { mockSiteSettings } from "@/core/site/mock";
 import {
   aboutSectionInputSchema,
+  imagePreviewUrl,
   keyFigureInputSchema,
   settingsInputSchema,
   teamMemberInputSchema,
@@ -113,6 +114,11 @@ describe("équipe", () => {
       photoUrl: "imageUrl",
       position: "positionInvalid",
     });
+  });
+
+  it("donne l'aperçu d'une photo valide seulement", () => {
+    expect(imagePreviewUrl("/media/a.webp")).toBe("http://localhost:8000/media/a.webp");
+    expect(imagePreviewUrl("a.webp")).toBeUndefined();
   });
 });
 

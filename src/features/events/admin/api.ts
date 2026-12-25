@@ -11,8 +11,7 @@ import { authorizedRequest } from "@/core/auth/dal";
 import type { EventPeriod } from "../period";
 import type { EventCategory } from "../schema";
 import { ADMIN_PAGE_SIZE } from "./query";
-import type { StatusAction } from "@/core/admin/content/status";
-import { eventAdminSchema, type EventAdmin, type EventInput } from "./schema";
+import { eventAdminSchema, type EventAdmin, type EventInput, type StatusAction } from "./schema";
 
 // Événements du back-office : appels authentifiés, jamais mis en cache, depuis le serveur Next.
 

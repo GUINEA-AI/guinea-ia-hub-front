@@ -23,12 +23,6 @@ export const PUBLIC_PAGES = [
     path: "/fr/evenements/atelier-prompting",
     title: "Bien formuler ses demandes à un assistant IA",
   },
-  { path: "/fr/actualites", title: "Actualités" },
-  { path: "/fr/actualites?categorie=partenariats", title: "Actualités" },
-  {
-    path: "/fr/actualites/hackathon-annonce",
-    title: "Notre premier hackathon portera sur l'agriculture",
-  },
 ] as const;
 
 /** Pages du back-office accessibles sans session. */

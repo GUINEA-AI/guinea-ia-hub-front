@@ -8,7 +8,6 @@ import {
   HashIcon,
   InfoIcon,
   LayoutDashboardIcon,
-  NewspaperIcon,
   SettingsIcon,
   UsersIcon,
   type LucideIcon,
@@ -29,7 +28,6 @@ export type AdminNavSection = { title: string; items: readonly AdminNavEntry[] }
 const ICONS: Record<AdminNavIcon, LucideIcon> = {
   dashboard: LayoutDashboardIcon,
   events: CalendarDaysIcon,
-  news: NewspaperIcon,
   about: InfoIcon,
   team: UsersIcon,
   figures: HashIcon,

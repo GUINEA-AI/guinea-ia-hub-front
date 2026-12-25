@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { pickChanges } from "@/core/admin/form/changes";
 import { makeEventAdminPayload } from "@/test/factories";
 import {
+  canDelete,
   eventAdminSchema,
   eventInputSchema,
-  LINKED_FIELDS,
+  pickChanges,
+  STATUS_ACTIONS,
   toEventFormValues,
   type EventFormValues,
 } from "./schema";
@@ -45,6 +46,22 @@ describe("eventAdminSchema", () => {
   it("refuse un statut inconnu", () => {
     const payload = { ...makeEventAdminPayload(), status: "Supprimé" };
     expect(eventAdminSchema.safeParse(payload).success).toBe(false);
+  });
+});
+
+describe("statuts", () => {
+  it("propose les transitions du backend", () => {
+    expect(STATUS_ACTIONS).toEqual({
+      draft: ["publish", "archive"],
+      published: ["unpublish", "archive"],
+      unpublished: ["publish", "archive"],
+      archived: ["restore"],
+    });
+  });
+
+  it("ne permet de supprimer qu'un événement jamais publié", () => {
+    expect(canDelete({ publishedAt: null })).toBe(true);
+    expect(canDelete({ publishedAt: "2026-11-02T09:00:00Z" })).toBe(false);
   });
 });
 
@@ -210,7 +227,7 @@ describe("eventInputSchema", () => {
     ["/uploads/a.webp", false],
     [`https://cdn.example.org/${"a".repeat(480)}`, false],
   ])("contrôle l'image de couverture « %s »", (coverImageUrl, valid) => {
-    expect(errorsOf({ coverImageUrl })).toEqual(valid ? {} : { coverImageUrl: "imageUrl" });
+    expect(errorsOf({ coverImageUrl })).toEqual(valid ? {} : { coverImageUrl: "coverImageUrl" });
   });
 
   it("refuse un code inconnu", () => {
@@ -225,14 +242,12 @@ describe("pickChanges", () => {
   );
 
   it("ne garde que les champs modifiés", () => {
-    expect(pickChanges(input, ["summary", "inconnu"], LINKED_FIELDS)).toEqual({
-      summary: "Résumé",
-    });
-    expect(pickChanges(input, "illisible", LINKED_FIELDS)).toEqual({});
+    expect(pickChanges(input, ["summary", "inconnu"])).toEqual({ summary: "Résumé" });
+    expect(pickChanges(input, [])).toEqual({});
   });
 
   it("envoie le lien et la capacité avec le mode d'inscription", () => {
-    expect(pickChanges(input, ["registrationMode"], LINKED_FIELDS)).toEqual({
+    expect(pickChanges(input, ["registrationMode"])).toEqual({
       registrationMode: "Formulaire interne",
       registrationUrl: null,
       capacity: 40,

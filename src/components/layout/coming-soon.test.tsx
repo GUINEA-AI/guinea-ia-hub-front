@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { createTranslator } from "next-intl";
 import { describe, expect, it, vi } from "vitest";
 import { renderWithProviders } from "@/test/render";
@@ -17,6 +17,25 @@ describe("ComingSoon", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Contact" })).toBeVisible();
     expect(screen.getByText("Bientôt disponible")).toBeVisible();
     expect(screen.getByText(/Cette rubrique est en préparation/)).toBeVisible();
+    expect(screen.queryByRole("link", { name: /Voir la rubrique/ })).not.toBeInTheDocument();
+  });
+
+  it("présente une fiche de la rubrique et renvoie vers la rubrique", () => {
+    renderWithProviders(
+      <ComingSoon
+        section="news"
+        item={{ title: "Bilan du hackathon", eyebrow: "Activités", description: "Résumé" }}
+      />,
+    );
+
+    expect(screen.getByRole("heading", { level: 1, name: "Bilan du hackathon" })).toBeVisible();
+    const trail = within(screen.getByRole("navigation", { name: "Fil d'Ariane" }));
+    expect(trail.getByRole("link", { name: "Actualités" })).toHaveAttribute(
+      "href",
+      "/fr/actualites",
+    );
+    expect(screen.getByRole("link", { name: "Voir la rubrique Actualités" })).toBeVisible();
+    expect(screen.getByText(/La fiche complète/)).toBeVisible();
   });
 });
 

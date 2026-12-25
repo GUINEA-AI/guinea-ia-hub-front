@@ -1,24 +1,29 @@
 import { z } from "zod";
 import { adminRoutes } from "@/config/navigation";
-import {
-  pageQuerySchema,
-  searchQuerySchema,
-  statusParam,
-  statusQuerySchema,
-} from "@/core/admin/content/status";
 import type { Status } from "@/core/api/types";
 import type { EventPeriod } from "../period";
 
 // Filtres de la liste du back-office, dans l'URL et en français, comme l'agenda public :
 // /fr/admin/evenements?statut=brouillon&periode=a-venir&q=atelier&page=2.
 
+export const STATUS_PARAMS = {
+  brouillon: "draft",
+  publie: "published",
+  depublie: "unpublished",
+  archive: "archived",
+} as const satisfies Record<string, Status>;
+
 const PERIOD_PARAMS = { "a-venir": "upcoming", passes: "past" } as const satisfies Record<
   string,
   EventPeriod
 >;
 
-export { ADMIN_PAGE_SIZE } from "@/core/admin/content/status";
+export const ADMIN_PAGE_SIZE = 20;
 
+/** Longueur maximale de la recherche acceptée par l'API. */
+const MAX_SEARCH = 100;
+
+type StatusParam = keyof typeof STATUS_PARAMS;
 type PeriodParam = keyof typeof PERIOD_PARAMS;
 
 const invert = <Param extends string, Value extends string>(params: Record<Param, Value>) =>
@@ -26,20 +31,30 @@ const invert = <Param extends string, Value extends string>(params: Record<Param
     Value,
     Param
   >;
+const STATUS_TO_PARAM = invert(STATUS_PARAMS);
 const PERIOD_TO_PARAM = invert(PERIOD_PARAMS);
 
+/** Valeur de `?statut=` pour un statut : `brouillon` pour `draft`. */
+export const statusParam = (status: Status) => STATUS_TO_PARAM[status];
 /** Valeur de `?periode=` pour une période : `a-venir` pour `upcoming`. */
 export const periodParam = (when: EventPeriod) => PERIOD_TO_PARAM[when];
 
 // Un paramètre inconnu ou mal formé retombe sur la valeur par défaut, sans erreur.
 const querySchema = z.object({
-  statut: statusQuerySchema,
+  statut: z
+    .enum(Object.keys(STATUS_PARAMS) as [StatusParam])
+    .optional()
+    .catch(undefined),
   periode: z
     .enum(Object.keys(PERIOD_PARAMS) as [PeriodParam])
     .optional()
     .catch(undefined),
-  q: searchQuerySchema,
-  page: pageQuerySchema,
+  q: z
+    .string()
+    .trim()
+    .transform((q) => q.slice(0, MAX_SEARCH))
+    .catch(""),
+  page: z.coerce.number().int().min(1).catch(1),
 });
 
 export type AdminEventsQuery = {
@@ -54,7 +69,7 @@ export function parseAdminEventsQuery(
 ): AdminEventsQuery {
   const { statut, periode, q, page } = querySchema.parse(searchParams);
   return {
-    status: statut,
+    status: statut && STATUS_PARAMS[statut],
     when: periode && PERIOD_PARAMS[periode],
     q,
     page,
