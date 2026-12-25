@@ -27,4 +27,17 @@ describe("pageMetadata", () => {
     expect(metadata.alternates?.canonical).toBe("/fr");
     expect(metadata.openGraph?.title).toBe("Guinea AI");
   });
+
+  it("partage la grande taille de la couverture", () => {
+    const metadata = pageMetadata({
+      title: "Hackathon",
+      href: "/actualites/hackathon",
+      image: "http://localhost:8000/media/2026/12/a1b2-medium.webp",
+    });
+
+    expect(metadata.openGraph?.images).toEqual([
+      "http://localhost:8000/media/2026/12/a1b2-large.webp",
+    ]);
+    expect(pageMetadata({ href: "/", image: null }).openGraph).not.toHaveProperty("images");
+  });
 });

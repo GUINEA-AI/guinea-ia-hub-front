@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { Suspense } from "react";
+import { AsyncSection } from "@/components/common/async-section";
 import { Container } from "@/components/common/container";
 import { CtaBand } from "@/components/common/cta-band";
 import { Section } from "@/components/common/section";
@@ -31,9 +31,9 @@ export default function HomePage() {
   return (
     <>
       <Hero>
-        <Suspense fallback={<NextEventLinkSkeleton />}>
+        <AsyncSection fallback={<NextEventLinkSkeleton />} onError="hidden">
           <NextEvent />
-        </Suspense>
+        </AsyncSection>
       </Hero>
 
       <Section title={t("paths.title")}>
@@ -45,15 +45,15 @@ export default function HomePage() {
         title={t("events.title")}
         action={{ href: "/evenements", label: t("events.all") }}
       >
-        <Suspense fallback={<EventListSkeleton count={LIST_SIZE} />}>
+        <AsyncSection fallback={<EventListSkeleton count={LIST_SIZE} />}>
           <UpcomingEvents limit={LIST_SIZE} />
-        </Suspense>
+        </AsyncSection>
       </Section>
 
       <Section title={t("news.title")} action={{ href: "/actualites", label: t("news.all") }}>
-        <Suspense fallback={<NewsGridSkeleton count={LIST_SIZE} />}>
+        <AsyncSection fallback={<NewsGridSkeleton count={LIST_SIZE} />}>
           <LatestNews limit={LIST_SIZE} />
-        </Suspense>
+        </AsyncSection>
       </Section>
 
       <Container className="py-16">

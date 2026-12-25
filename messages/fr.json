@@ -22,18 +22,13 @@
     "zindi": "Zindi",
     "facebook": "Facebook",
     "whatsapp": "WhatsApp",
-    "youtube": "YouTube"
+    "youtube": "YouTube",
+    "x": "X"
   },
   "ComingSoon": {
     "title": "Bientôt disponible",
     "description": "Cette rubrique est en préparation. Elle sera en ligne dans les prochaines semaines.",
-    "itemDescription": "La fiche complète sera en ligne dans les prochaines semaines.",
-    "backToSection": "Voir la rubrique {section}",
     "sections": {
-      "news": {
-        "title": "Actualités",
-        "description": "Ce qui se passe dans la communauté."
-      },
       "join": {
         "title": "Devenir membre",
         "description": "L'adhésion est gratuite et ouverte à toute personne qui s'intéresse à l'IA en Guinée."
@@ -49,7 +44,9 @@
     "notFoundDescription": "Cette page n'existe pas ou a été déplacée.",
     "title": "Une erreur est survenue",
     "description": "Le contenu n'a pas pu être chargé. Réessayez dans un instant.",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "sectionTitle": "Cette section n'a pas pu être chargée.",
+    "sectionDescription": "Le reste de la page reste disponible. Réessayez dans un instant."
   },
   "Logo": {
     "name": "Guinea AI",
@@ -78,6 +75,7 @@
     "participate": "Participer",
     "contact": "Contact",
     "follow": "Nous suivre",
+    "details": "Coordonnées",
     "copyright": "© {year} Guinea AI, Conakry (Guinée)"
   },
   "Events": {
@@ -120,67 +118,20 @@
     "toggle": "Changer de thème"
   },
   "News": {
-    "empty": "Aucune actualité pour le moment."
-  },
-  "Values": {
-    "accessible": {
-      "title": "Accessible",
-      "description": "Expliquer l'IA sans jargon, pour que chacun puisse s'en servir."
-    },
-    "useful": {
-      "title": "Utile",
-      "description": "Partir d'un besoin réel, rencontré ici, avant de choisir un outil."
-    },
-    "ethical": {
-      "title": "Éthique",
-      "description": "Respecter les personnes et leurs données."
-    },
-    "responsible": {
-      "title": "Responsable",
-      "description": "Être honnête sur les limites et les risques des outils."
-    },
-    "performance": {
-      "title": "Performance",
-      "description": "Un projet compte s'il améliore vraiment le travail de quelqu'un."
-    }
+    "empty": "Aucune actualité pour le moment.",
+    "title": "Actualités",
+    "description": "Ce qui se passe dans la communauté : annonces, partenariats, projets et retours d'événements.",
+    "categories": "Catégories",
+    "allCategories": "Toutes",
+    "publishedOn": "Publié le {date}",
+    "by": "Par {author}",
+    "related": "À lire aussi",
+    "all": "Toutes les actualités"
   },
   "About": {
     "metadata": {
       "title": "À propos",
       "description": "Qui est Guinea AI, ce que nous voulons faire et comment nous sommes organisés."
-    },
-    "header": {
-      "title": "Qui sommes-nous ?",
-      "description": "Guinea AI est une communauté de personnes qui s'intéressent à l'intelligence artificielle en Guinée, débutants comme spécialistes. Nous nous retrouvons pour apprendre et pour monter des projets."
-    },
-    "vision": {
-      "title": "Notre vision",
-      "text": "L'IA ne doit pas rester l'affaire de quelques spécialistes. En Guinée, n'importe qui devrait pouvoir la comprendre et s'en servir dans son travail."
-    },
-    "mission": {
-      "title": "Notre mission",
-      "text": "Former les gens aux outils d'IA et aider ceux qui ont un projet à le mener jusqu'au bout. Pour y arriver, nous mettons en contact étudiants, entreprises et universités."
-    },
-    "values": {
-      "title": "Nos valeurs"
-    },
-    "goals": {
-      "title": "Nos objectifs",
-      "items": {
-        "train": "Former le plus de monde possible aux outils d'IA",
-        "projects": "Accompagner des projets qui répondent à des besoins locaux",
-        "regions": "Ouvrir des antennes hors de Conakry",
-        "languages": "Produire des ressources en langues nationales"
-      }
-    },
-    "activities": {
-      "title": "Nos activités",
-      "items": {
-        "workshops": "Ateliers et formations, en salle ou en ligne",
-        "hackathons": "Hackathons et appels à projets",
-        "support": "Aide technique aux porteurs de projets",
-        "outreach": "Articles et séances de sensibilisation"
-      }
     },
     "team": {
       "title": "Notre organisation"
@@ -271,11 +222,17 @@
       "expand": "Déplier le menu",
       "groups": {
         "overview": "Vue d'ensemble",
-        "content": "Contenus"
+        "content": "Contenus",
+        "site": "Site"
       },
       "items": {
         "dashboard": "Tableau de bord",
-        "events": "Événements"
+        "events": "Événements",
+        "news": "Actualités",
+        "about": "À propos",
+        "team": "Équipe",
+        "keyFigures": "Chiffres clés",
+        "settings": "Paramètres du site"
       }
     },
     "header": {
@@ -300,36 +257,45 @@
       "unpublished": "Dépublié",
       "archived": "Archivé"
     },
+    "filters": {
+      "status": "Filtrer par statut",
+      "allStatuses": "Tous",
+      "statuses": {
+        "draft": "Brouillons",
+        "published": "Publiés",
+        "unpublished": "Dépubliés",
+        "archived": "Archivés"
+      },
+      "search": "Rechercher"
+    },
+    "content": {
+      "updatedAt": "Modifié le {date} à {time}",
+      "viewPublic": "Voir la page publique",
+      "viewPublicLabel": "Voir la page publique (nouvel onglet)",
+      "list": {
+        "title": "Titre",
+        "status": "Statut",
+        "actions": "Actions",
+        "viewOnSite": "Voir sur le site",
+        "viewOnSiteLabel": "Voir sur le site : {title} (nouvel onglet)"
+      }
+    },
     "events": {
       "title": "Événements",
       "description": "Créez les événements, complétez-les, puis publiez-les sur le site.",
       "new": "Nouvel événement",
       "filters": {
-        "status": "Filtrer par statut",
-        "allStatuses": "Tous",
-        "statuses": {
-          "draft": "Brouillons",
-          "published": "Publiés",
-          "unpublished": "Dépubliés",
-          "archived": "Archivés"
-        },
         "period": "Période",
         "allPeriods": "Toutes les dates",
         "upcoming": "À venir",
         "past": "Passés",
-        "search": "Rechercher",
         "searchPlaceholder": "Titre, lieu ou organisateur"
       },
       "list": {
         "caption": "Événements, page {page}",
         "results": "{count, plural, =1 {# événement} other {# événements}}",
-        "title": "Titre",
         "date": "Date",
         "category": "Catégorie",
-        "status": "Statut",
-        "actions": "Actions",
-        "viewOnSite": "Voir sur le site",
-        "viewOnSiteLabel": "Voir sur le site : {title} (nouvel onglet)",
         "dateTime": "{date} à {time}"
       },
       "empty": {
@@ -342,8 +308,6 @@
         "noneDescription": "Les événements créés par l'équipe apparaîtront ici."
       },
       "errors": {
-        "invalid": "Valeur invalide.",
-        "required": "Ce champ est obligatoire.",
         "titleLength": "Le titre doit faire entre 3 et 160 caractères.",
         "titleText": "Le titre doit contenir au moins une lettre ou un chiffre.",
         "summaryLength": "Le résumé fait 300 caractères au plus.",
@@ -354,15 +318,11 @@
         "locationLength": "Le lieu fait 200 caractères au plus.",
         "locationRequired": "Indiquez le lieu : il est obligatoire en présentiel et en hybride.",
         "registrationUrlRequired": "Indiquez le lien d'inscription.",
-        "urlInvalid": "Saisissez une adresse complète, qui commence par https://.",
         "capacityRange": "La capacité va de 1 à 100 000 places.",
         "speakerName": "Le nom doit faire entre 2 et 120 caractères.",
         "speakerRole": "La fonction fait 160 caractères au plus.",
         "speakersCount": "30 intervenants au plus.",
-        "descriptionLength": "La présentation fait 50 000 caractères au plus.",
-        "coverImageUrl": "Saisissez une adresse qui commence par https:// ou par /media/.",
-        "metaTitleLength": "Le titre de référencement fait 70 caractères au plus.",
-        "metaDescriptionLength": "La description de référencement fait 170 caractères au plus."
+        "descriptionLength": "La présentation fait 50 000 caractères au plus."
       },
       "form": {
         "sections": {
@@ -370,9 +330,7 @@
           "schedule": "Date et lieu",
           "registration": "Inscription",
           "speakers": "Intervenants",
-          "description": "Présentation",
-          "cover": "Image de couverture",
-          "seo": "Référencement"
+          "description": "Présentation"
         },
         "title": "Titre",
         "summary": "Résumé",
@@ -412,34 +370,82 @@
         "moveUp": "Monter l'intervenant {index}",
         "moveDown": "Descendre l'intervenant {index}",
         "description": "Présentation de l'événement",
-        "coverImageUrl": "Adresse de l'image",
-        "coverImageUrlHelp": "Remplie par l'envoi d'une image, ou collez une adresse qui commence par https:// ou par /media/. Sans image, la fiche affiche une couverture générée.",
-        "coverPreview": "Aperçu de l'image de couverture",
-        "metaTitle": "Titre pour les moteurs de recherche",
         "metaTitleHelp": "Laissé vide, le titre de l'événement est utilisé.",
-        "metaDescription": "Description pour les moteurs de recherche",
         "metaDescriptionHelp": "Laissée vide, le résumé est utilisé.",
-        "counter": "{count} / {max}",
         "create": "Créer le brouillon",
         "creating": "Création…",
-        "save": "Enregistrer",
-        "saving": "Enregistrement…",
-        "unsaved": "Modifications non enregistrées.",
-        "readOnly": "Lecture seule : votre compte ne peut pas modifier les événements."
+        "coverHelp": "Remplie par l'envoi d'une image, ou collez une adresse qui commence par https:// ou par /media/. Sans image, la fiche affiche une couverture générée."
       },
       "editor": {
         "back": "Tous les événements",
         "newTitle": "Nouvel événement",
         "newDescription": "L'événement est créé en brouillon : vous le publierez quand il sera prêt.",
-        "viewPublic": "Voir la fiche",
-        "viewPublicLabel": "Voir la fiche publique (nouvel onglet)",
-        "updatedAt": "Modifié le {date} à {time}",
         "notFoundTitle": "Événement introuvable.",
         "notFoundDescription": "Il a peut-être été supprimé. Retrouvez les autres dans la liste."
       }
     },
+    "news": {
+      "title": "Actualités",
+      "description": "Rédigez les articles, relisez-les, puis publiez-les sur le site.",
+      "new": "Nouvel article",
+      "filters": {
+        "category": "Catégorie",
+        "allCategories": "Toutes les catégories",
+        "searchPlaceholder": "Titre, accroche ou auteur"
+      },
+      "list": {
+        "caption": "Articles, page {page}",
+        "results": "{count, plural, =1 {# article} other {# articles}}",
+        "publishedAt": "Publication",
+        "notPublished": "Jamais publié",
+        "category": "Catégorie"
+      },
+      "empty": {
+        "filteredTitle": "Aucun article pour ces filtres.",
+        "filteredDescription": "Changez de statut ou de catégorie, ou effacez la recherche.",
+        "clearFilters": "Effacer les filtres",
+        "firstTitle": "Rédigez votre premier article.",
+        "firstDescription": "Il sera enregistré en brouillon : vous le publierez quand il sera prêt.",
+        "noneTitle": "Aucun article pour le moment.",
+        "noneDescription": "Les articles rédigés par l'équipe apparaîtront ici."
+      },
+      "errors": {
+        "titleLength": "Le titre doit faire entre 3 et 180 caractères.",
+        "excerptLength": "L'accroche fait 300 caractères au plus.",
+        "authorLength": "L'auteur doit faire entre 2 et 120 caractères.",
+        "contentLength": "Le contenu fait 100 000 caractères au plus."
+      },
+      "form": {
+        "sections": {
+          "info": "Informations",
+          "content": "Contenu"
+        },
+        "title": "Titre",
+        "excerpt": "Accroche",
+        "excerptHelp": "Une ou deux phrases, affichées sur les cartes et sous le titre de l'article.",
+        "category": "Catégorie",
+        "categoryPlaceholder": "Choisir une catégorie",
+        "authorName": "Auteur affiché",
+        "authorNameHelp": "Une personne ou l'équipe.",
+        "isFeatured": "Mettre à la une",
+        "isFeaturedHelp": "L'article est signalé comme important.",
+        "content": "Texte de l'article",
+        "coverHelp": "Remplie par l'envoi d'une image, ou collez une adresse qui commence par https:// ou par /media/. Sans image, l'article affiche une couverture générée.",
+        "metaTitleHelp": "Laissé vide, le titre de l'article est utilisé.",
+        "metaDescriptionHelp": "Laissée vide, l'accroche est utilisée.",
+        "create": "Créer le brouillon",
+        "creating": "Création…"
+      },
+      "editor": {
+        "back": "Tous les articles",
+        "newTitle": "Nouvel article",
+        "newDescription": "L'article est créé en brouillon : vous le publierez quand il sera prêt.",
+        "notFoundTitle": "Article introuvable.",
+        "notFoundDescription": "Il a peut-être été supprimé. Retrouvez les autres dans la liste."
+      }
+    },
     "actions": {
-      "label": "Actions sur l'événement",
+      "label": "Actions sur {kind, select, article {l'article} other {l'événement}}",
       "publish": "Publier",
       "unpublish": "Dépublier",
       "archive": "Archiver",
@@ -448,13 +454,13 @@
     },
     "confirm": {
       "cancel": "Annuler",
-      "archiveTitle": "Archiver cet événement ?",
+      "archiveTitle": "Archiver {kind, select, article {cet article} other {cet événement}} ?",
       "archiveDescription": "Il n'apparaîtra plus sur le site. Vous pourrez le remettre en brouillon plus tard.",
       "deleteTitle": "Supprimer ce brouillon ?",
       "deleteDescription": "Le brouillon sera supprimé définitivement. Cette action ne peut pas être annulée.",
       "deleteConfirm": "Supprimer définitivement",
       "leaveTitle": "Quitter sans enregistrer ?",
-      "leaveDescription": "Vos modifications de cet événement seront perdues.",
+      "leaveDescription": "Vos modifications seront perdues.",
       "leaveConfirm": "Quitter sans enregistrer",
       "stay": "Rester sur la page"
     },
@@ -491,10 +497,135 @@
       "invalid": "Certains champs sont à corriger.",
       "saved": "Modifications enregistrées.",
       "unchanged": "Aucune modification à enregistrer.",
-      "publish": "Événement publié : il est en ligne.",
-      "unpublish": "Événement dépublié : il n'est plus sur le site.",
-      "archive": "Événement archivé.",
-      "restore": "Événement remis en brouillon."
+      "publish": "{kind, select, article {Article publié} other {Événement publié}} : il est en ligne.",
+      "unpublish": "{kind, select, article {Article dépublié} other {Événement dépublié}} : il n'est plus sur le site.",
+      "archive": "{kind, select, article {Article archivé} other {Événement archivé}}.",
+      "restore": "{kind, select, article {Article remis} other {Événement remis}} en brouillon.",
+      "deleted": "Suppression enregistrée."
+    },
+    "form": {
+      "counter": "{count} / {max}",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…",
+      "unsaved": "Modifications non enregistrées.",
+      "readOnly": "Lecture seule : votre compte ne peut pas modifier ce contenu.",
+      "errors": {
+        "invalid": "Valeur invalide.",
+        "required": "Ce champ est obligatoire.",
+        "urlInvalid": "Saisissez une adresse complète, qui commence par https://.",
+        "imageUrl": "Saisissez une adresse qui commence par https:// ou par /media/.",
+        "metaTitleLength": "Le titre de référencement fait 70 caractères au plus.",
+        "metaDescriptionLength": "La description de référencement fait 170 caractères au plus."
+      },
+      "cover": {
+        "legend": "Image de couverture",
+        "url": "Adresse de l'image",
+        "preview": "Aperçu de l'image de couverture"
+      },
+      "seo": {
+        "legend": "Référencement",
+        "metaTitle": "Titre pour les moteurs de recherche",
+        "metaDescription": "Description pour les moteurs de recherche"
+      }
+    },
+    "site": {
+      "about": {
+        "title": "À propos",
+        "description": "Les six sections de la page À propos. Une section vide n'apparaît pas sur le site.",
+        "sectionTitle": "Titre",
+        "content": "Texte",
+        "empty": "Pas encore rédigée : la section n'apparaît pas sur le site.",
+        "viewPublic": "Voir la page sur le site"
+      },
+      "team": {
+        "title": "Équipe",
+        "description": "Les membres affichés dans « Notre organisation », sur la page À propos.",
+        "new": "Nouveau membre",
+        "newTitle": "Nouveau membre",
+        "back": "Toute l'équipe",
+        "empty": "Aucun membre pour le moment.",
+        "emptyDescription": "Ajoutez les responsables des pôles : ils apparaîtront sur la page À propos.",
+        "hidden": "Masqué",
+        "edit": "Modifier",
+        "position": "Ordre",
+        "fullName": "Nom complet",
+        "positionTitle": "Fonction",
+        "positionTitleHelp": "Par exemple : Responsable du pôle Formation.",
+        "teamName": "Pôle ou bureau",
+        "photoUrl": "Adresse de la photo",
+        "photoUrlHelp": "Remplie par l'envoi d'une image, ou collez une adresse qui commence par https:// ou par /media/. Sans photo, les initiales s'affichent.",
+        "photoPreview": "Aperçu de la photo",
+        "shortBio": "Courte présentation",
+        "linkedinUrl": "Profil LinkedIn",
+        "positionHelp": "Les membres s'affichent du plus petit au plus grand.",
+        "isVisible": "Afficher sur le site",
+        "isVisibleHelp": "Décochez pour retirer le membre de la page sans le supprimer.",
+        "create": "Ajouter le membre",
+        "creating": "Ajout…",
+        "delete": "Supprimer le membre",
+        "deleteTitle": "Supprimer ce membre ?",
+        "deleteDescription": "Il disparaîtra de la page À propos. Cette action ne peut pas être annulée.",
+        "sections": {
+          "identity": "Identité",
+          "display": "Affichage"
+        }
+      },
+      "keyFigures": {
+        "title": "Chiffres clés",
+        "description": "Les chiffres mis en avant sur l'accueil, par exemple « 1 240 membres inscrits ».",
+        "label": "Libellé",
+        "value": "Valeur",
+        "valueHelp": "Texte libre : « 1 240 », « 8 régions ».",
+        "position": "Ordre",
+        "add": "Ajouter un chiffre",
+        "addTitle": "Nouveau chiffre",
+        "adding": "Ajout…",
+        "figure": "Chiffre {index}",
+        "delete": "Supprimer",
+        "deleteTitle": "Supprimer ce chiffre ?",
+        "deleteDescription": "Il disparaîtra de l'accueil. Cette action ne peut pas être annulée.",
+        "empty": "Aucun chiffre pour le moment."
+      },
+      "settings": {
+        "title": "Paramètres du site",
+        "description": "Repris dans le pied de page de toutes les pages et sur la page Contact.",
+        "sections": {
+          "identity": "Présentation",
+          "contact": "Coordonnées",
+          "social": "Réseaux sociaux"
+        },
+        "slogan": "Slogan",
+        "shortPresentation": "Courte présentation",
+        "shortPresentationHelp": "Affichée dans le pied de page. Laissée vide, le texte par défaut du site est utilisé.",
+        "contactEmail": "E-mail de contact",
+        "contactPhone": "Téléphone",
+        "contactPhoneHelp": "Par exemple : +224 620 12 34 56.",
+        "address": "Adresse",
+        "socialHelp": "Adresse complète de la page, qui commence par https://. Laissez vide pour ne pas afficher le réseau. Hugging Face et Zindi sont réglés dans le code du site.",
+        "networks": {
+          "facebook": "Facebook",
+          "linkedin": "LinkedIn",
+          "whatsapp": "WhatsApp",
+          "x": "X",
+          "youtube": "YouTube"
+        }
+      },
+      "errors": {
+        "sloganLength": "Le slogan fait 160 caractères au plus.",
+        "presentationLength": "La présentation fait 600 caractères au plus.",
+        "emailInvalid": "Saisissez une adresse e-mail valide.",
+        "phoneLength": "Le téléphone fait 32 caractères au plus.",
+        "addressLength": "L'adresse fait 200 caractères au plus.",
+        "titleLength": "Le titre doit faire entre 2 et 120 caractères.",
+        "contentLength": "Le texte fait 20 000 caractères au plus.",
+        "nameLength": "Le nom doit faire entre 2 et 150 caractères.",
+        "positionTitleLength": "La fonction doit faire entre 2 et 150 caractères.",
+        "teamLength": "Le pôle fait 100 caractères au plus.",
+        "bioLength": "La présentation fait 500 caractères au plus.",
+        "labelLength": "Le libellé doit faire entre 2 et 80 caractères.",
+        "valueLength": "La valeur fait 20 caractères au plus.",
+        "positionInvalid": "Saisissez un nombre entier, 0 ou plus."
+      }
     }
   }
 }

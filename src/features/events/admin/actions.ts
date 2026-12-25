@@ -1,41 +1,23 @@
 "use server";
 
 import { updateTag } from "next/cache";
-import type { Locale } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { z } from "zod";
 import { adminRoutes } from "@/config/navigation";
-import type { FieldErrors } from "@/core/api/client";
+import { changeContentStatus } from "@/core/admin/content/status-action";
+import type { StatusAction } from "@/core/admin/content/status";
+import { pickChanges } from "@/core/admin/form/changes";
+import { invalidForm } from "@/core/admin/form/invalid-form";
 import { adminAction, type ActionState } from "@/core/auth/admin-action";
 import { redirect } from "@/i18n/navigation";
 import { EVENTS_CACHE_TAG } from "../api";
 import { changeEventStatus, createEvent, deleteEvent, updateEvent } from "./api";
-import {
-  eventInputSchema,
-  pickChanges,
-  statusActionSchema,
-  type EventErrorKey,
-  type EventFormValues,
-  type StatusAction,
-} from "./schema";
+import { eventInputSchema, LINKED_FIELDS, type EventFormValues } from "./schema";
 
 // Une Server Action par opération. Chacune est un point d'entrée public : `adminAction` revérifie la
 // session et la permission, et le formulaire est validé de nouveau ici. La langue est liée par le
 // formulaire (`action.bind(null, locale)`), comme pour `login`.
 
-/**
- * Formulaire refusé côté serveur (le navigateur l'avait pourtant validé) : un message par champ, au
- * format des noms de `react-hook-form` (`speakers.0.name`).
- */
-async function invalidForm(error: z.ZodError, locale: Locale): Promise<ActionState> {
-  const t = await getTranslations({ locale, namespace: "Admin" });
-  const fieldErrors: FieldErrors = {};
-  for (const { path, message } of error.issues) {
-    const key = `events.errors.${message}` as `events.errors.${EventErrorKey}`;
-    fieldErrors[path.join(".")] ??= t.has(key) ? t(key) : t("events.errors.invalid");
-  }
-  return { ok: false, message: t("feedback.invalid"), fieldErrors };
-}
+const ERRORS_NAMESPACE = "Admin.events.errors";
 
 /** Crée l'événement en brouillon, puis ouvre sa page. */
 export async function createEventAction(
@@ -45,14 +27,12 @@ export async function createEventAction(
 ): Promise<ActionState> {
   return adminAction(locale, "events:write", async (context) => {
     const input = eventInputSchema.safeParse(values);
-    if (!input.success) return invalidForm(input.error, context.locale);
+    if (!input.success) return invalidForm(input.error, context.locale, ERRORS_NAMESPACE);
     const event = await createEvent(input.data);
     updateTag(EVENTS_CACHE_TAG);
     return redirect({ href: adminRoutes.event(event.id), locale: context.locale });
   });
 }
-
-const dirtySchema = z.array(z.string()).catch([]);
 
 /** Enregistre les champs modifiés (`dirty` : leurs noms, d'après `dirtyFields`). */
 export async function updateEventAction(
@@ -64,8 +44,8 @@ export async function updateEventAction(
   return adminAction(locale, "events:write", async (context) => {
     const t = await getTranslations({ locale: context.locale, namespace: "Admin.feedback" });
     const input = eventInputSchema.safeParse(values);
-    if (!input.success) return invalidForm(input.error, context.locale);
-    const changes = pickChanges(input.data, dirtySchema.parse(dirty));
+    if (!input.success) return invalidForm(input.error, context.locale, ERRORS_NAMESPACE);
+    const changes = pickChanges(input.data, dirty, LINKED_FIELDS);
     if (Object.keys(changes).length === 0) return { ok: true, message: t("unchanged") };
     await updateEvent(id, changes);
     updateTag(EVENTS_CACHE_TAG);
@@ -82,13 +62,13 @@ export async function changeEventStatusAction(
   id: string,
   action: StatusAction,
 ): Promise<ActionState> {
-  return adminAction(locale, "events:publish", async (context) => {
-    const t = await getTranslations({ locale: context.locale, namespace: "Admin.feedback" });
-    const parsed = statusActionSchema.safeParse(action);
-    if (!parsed.success) return { ok: false, message: t("unavailable") };
-    await changeEventStatus(id, parsed.data);
-    updateTag(EVENTS_CACHE_TAG);
-    return { ok: true, message: t(parsed.data) };
+  return changeContentStatus({
+    locale,
+    permission: "events:publish",
+    kind: "event",
+    action,
+    run: (valid) => changeEventStatus(id, valid),
+    cacheTag: EVENTS_CACHE_TAG,
   });
 }
 

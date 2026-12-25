@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useFieldArray, useFormContext, useFormState } from "react-hook-form";
 import { Input } from "@/components/ui/input";
 import { MAX_SPEAKERS, type EventFormValues } from "../schema";
-import { CONTROL_CLASS, FormField, useErrorMessage } from "./form-field";
+import { CONTROL_CLASS, FormField, useErrorMessage } from "@/core/admin/form/form-field";
 
 const ICON_BUTTON =
   "text-muted-foreground hover:text-foreground hover:bg-secondary focus-visible:ring-ring/50 inline-flex size-9 items-center justify-center rounded-md outline-none focus-visible:ring-3 disabled:pointer-events-none disabled:opacity-40";

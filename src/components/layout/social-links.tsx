@@ -3,11 +3,12 @@ import {
   faHuggingFace,
   faLinkedinIn,
   faWhatsapp,
+  faXTwitter,
   faYoutube,
   type IconDefinition,
 } from "@fortawesome/free-brands-svg-icons";
 import { useTranslations } from "next-intl";
-import { getEnabledChannels, type ChannelId } from "@/config/channels";
+import { getEnabledChannels, type ChannelId, type ChannelLinks } from "@/config/channels";
 import { cn } from "@/lib/utils";
 
 type Glyph = { width: number; height: number; path: string };
@@ -50,6 +51,10 @@ const BRANDS: Record<ChannelId, { glyph: Glyph; hover: string }> = {
     glyph: fromFontAwesome(faYoutube),
     hover: "hover:border-[#ff0000] hover:bg-[#ff0000] hover:text-white",
   },
+  x: {
+    glyph: fromFontAwesome(faXTwitter),
+    hover: "hover:border-black hover:bg-black hover:text-white",
+  },
 };
 
 function BrandIcon({ glyph }: Readonly<{ glyph: Glyph }>) {
@@ -65,10 +70,13 @@ function BrandIcon({ glyph }: Readonly<{ glyph: Glyph }>) {
   );
 }
 
-/** Canaux activés dans `config/channels`. Rien n'est affiché si aucun ne l'est. */
-export function SocialLinks() {
+/**
+ * Canaux de la communauté : liens du back-office (`links`), complétés par `config/channels`.
+ * Rien n'est affiché si aucun canal n'a de lien.
+ */
+export function SocialLinks({ links }: Readonly<{ links?: ChannelLinks }>) {
   const t = useTranslations();
-  const enabled = getEnabledChannels();
+  const enabled = getEnabledChannels(links);
 
   if (enabled.length === 0) return null;
   return (

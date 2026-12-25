@@ -1,6 +1,6 @@
 import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { makeNews } from "@/test/factories";
+import { makeNews, makeNewsCategory } from "@/test/factories";
 import { renderWithProviders } from "@/test/render";
 import { NewsCard } from "./news-card";
 
@@ -12,7 +12,7 @@ describe("NewsCard", () => {
           slug: "bilan-lancement",
           title: "Retour sur le lancement",
           excerpt: "Plus de 300 participants.",
-          category: "Activités",
+          category: makeNewsCategory(),
           publishedAt: "2026-06-16T09:00:00Z",
         })}
       />,
@@ -26,6 +26,12 @@ describe("NewsCard", () => {
     expect(screen.getByText("Plus de 300 participants.")).toBeVisible();
     expect(screen.getByText("Activités")).toBeVisible();
     expect(container.querySelector("linearGradient")).toBeInTheDocument();
+  });
+
+  it("se passe de date et d'extrait absents", () => {
+    renderWithProviders(<NewsCard news={makeNews({ excerpt: null, publishedAt: null })} />);
+    expect(screen.queryByRole("time")).not.toBeInTheDocument();
+    expect(screen.queryByText("Extrait")).not.toBeInTheDocument();
   });
 
   it("donne la même couverture à la même actualité", () => {

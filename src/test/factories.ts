@@ -1,7 +1,7 @@
 import type { EventAdminPayload } from "@/features/events/admin/schema";
 import type { MockEvent } from "@/features/events/mock";
 import { eventSchema, type Event, type EventPayload } from "@/features/events/schema";
-import type { News } from "@/features/news/schema";
+import type { ArticleAdminPayload, News, NewsCategory } from "@/features/news/schema";
 
 let sequence = 0;
 const nextId = () => ++sequence;
@@ -63,6 +63,11 @@ export function makeEvent(overrides: Partial<Event> = {}): Event {
   return { ...eventSchema.parse(makeEventPayload()), ...overrides };
 }
 
+export function makeNewsCategory(overrides: Partial<NewsCategory> = {}): NewsCategory {
+  return { id: 1, name: "Activités", slug: "activites", ...overrides };
+}
+
+/** Article au format de l'API publique (`ArticleDetail`), sans adresse de média relative. */
 export function makeNews(overrides: Partial<News> = {}): News {
   const id = nextId();
   return {
@@ -70,12 +75,30 @@ export function makeNews(overrides: Partial<News> = {}): News {
     slug: `actualite-${id}`,
     title: `Actualité ${id}`,
     excerpt: "Extrait",
-    body: "Corps",
+    coverImageUrl: null,
+    category: makeNewsCategory(),
+    authorName: "Équipe Guinea IA",
     publishedAt: "2026-10-28T09:00:00Z",
-    category: "Activités",
-    author: "Équipe Guinea AI",
-    cover: null,
-    status: "published",
+    isFeatured: false,
+    content: "<p>Corps</p>",
+    metaTitle: null,
+    metaDescription: null,
+    related: [],
+    ...overrides,
+  };
+}
+
+/** Article du back-office, au format exact de l'API (`ArticleAdminOut`, statut en libellé). */
+export function makeArticlePayload(
+  overrides: Partial<ArticleAdminPayload> = {},
+): ArticleAdminPayload {
+  const news: Partial<News> = makeNews();
+  delete news.related;
+  return {
+    ...(news as Omit<News, "related">),
+    status: "Publié",
+    createdAt: "2026-10-20T09:00:00Z",
+    updatedAt: "2026-10-28T09:00:00Z",
     ...overrides,
   };
 }

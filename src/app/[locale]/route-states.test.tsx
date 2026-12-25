@@ -5,6 +5,7 @@ import { renderWithProviders } from "@/test/render";
 import PublicError from "./(public)/error";
 import Loading from "./(public)/loading";
 import AdminSpaceError from "./admin/(espace)/error";
+import ArticleNotFound from "./admin/(espace)/actualites/[id]/not-found";
 import EventNotFound from "./admin/(espace)/evenements/[id]/not-found";
 import AdminLoading from "./admin/(espace)/loading";
 import AdminRootError from "./admin/error";
@@ -67,6 +68,18 @@ describe("EventNotFound", () => {
     expect(screen.getByRole("link", { name: "Tous les événements" })).toHaveAttribute(
       "href",
       "/fr/admin/evenements",
+    );
+  });
+});
+
+describe("ArticleNotFound", () => {
+  it("reste dans le back-office et renvoie vers la liste", () => {
+    renderWithProviders(<ArticleNotFound />);
+
+    expect(screen.getByRole("heading", { level: 1, name: "Article introuvable." })).toBeVisible();
+    expect(screen.getByRole("link", { name: "Tous les articles" })).toHaveAttribute(
+      "href",
+      "/fr/admin/actualites",
     );
   });
 });

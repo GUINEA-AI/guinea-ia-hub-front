@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { AsyncSection } from "@/components/common/async-section";
 import { getEventBySlug } from "@/features/events/api";
 import { EventDetailsSkeleton, EventDetailsView } from "@/features/events/components/event-details";
 import { RelatedEvents } from "@/features/events/components/related-events";
@@ -15,6 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({
     title: event.metaTitle ?? event.title,
     description: event.metaDescription ?? event.summary ?? undefined,
+    image: event.coverImageUrl,
     href: `/evenements/${slug}`,
   });
 }
@@ -28,17 +29,17 @@ async function EventContent({ params }: Pick<Props, "params">) {
   return (
     <>
       <EventDetailsView event={event} />
-      <Suspense fallback={null}>
+      <AsyncSection fallback={null} onError="hidden">
         <RelatedEvents slug={event.slug} />
-      </Suspense>
+      </AsyncSection>
     </>
   );
 }
 
 export default function EventPage({ params }: Props) {
   return (
-    <Suspense fallback={<EventDetailsSkeleton />}>
+    <AsyncSection fallback={<EventDetailsSkeleton />}>
       <EventContent params={params} />
-    </Suspense>
+    </AsyncSection>
   );
 }

@@ -13,7 +13,8 @@ import {
   deleteEventAction,
   updateEventAction,
 } from "./actions";
-import { toEventFormValues, type EventFormValues, type StatusAction } from "./schema";
+import type { StatusAction } from "@/core/admin/content/status";
+import { toEventFormValues, type EventFormValues } from "./schema";
 
 vi.mock("next/headers", () => import("@/test/request").then((m) => m.nextHeaders));
 vi.mock("@/i18n/navigation", () => import("@/test/request").then((m) => m.i18nNavigation));
