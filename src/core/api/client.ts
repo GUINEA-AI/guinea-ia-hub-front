@@ -150,6 +150,35 @@ export async function apiRequest(
   return result.data;
 }
 
+/** Fichier renvoyé par l'API (export CSV) : son nom et son contenu, tels quels. */
+export type ApiFile = { filename: string; contentType: string; content: string };
+
+const FILENAME = /filename="([^"]+)"/;
+
+/** Télécharge un fichier de l'API (export), avec le jeton de l'équipe. */
+export async function apiDownload(
+  path: string,
+  { token, clientIp }: Pick<RequestOptions, "token" | "clientIp">,
+): Promise<ApiFile> {
+  const label = `GET ${path}`;
+  const headers: Record<string, string> = {};
+  if (token) headers.Authorization = `Bearer ${token}`;
+  if (clientIp) headers["X-Forwarded-For"] = clientIp;
+  let response: Response;
+  try {
+    response = await fetch(apiUrl(path), { headers, cache: "no-store" });
+  } catch (error) {
+    throw new ApiError(`${label} : API injoignable`, undefined, { cause: error });
+  }
+  if (!response.ok) throw await errorFromResponse(label, response);
+  const disposition = response.headers.get("Content-Disposition") ?? "";
+  return {
+    filename: FILENAME.exec(disposition)?.[1] ?? "export.csv",
+    contentType: response.headers.get("Content-Type") ?? "text/csv; charset=utf-8",
+    content: await response.text(),
+  };
+}
+
 /** Comme apiGet, mais une 404 renvoie `null` (fiche introuvable). */
 export async function apiGetOrNull<T extends z.ZodType>(
   path: string,

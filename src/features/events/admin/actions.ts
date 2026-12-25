@@ -6,7 +6,7 @@ import { adminRoutes } from "@/config/navigation";
 import { changeContentStatus } from "@/core/admin/content/status-action";
 import type { StatusAction } from "@/core/admin/content/status";
 import { pickChanges } from "@/core/admin/form/changes";
-import { invalidForm } from "@/core/admin/form/invalid-form";
+import { invalidForm } from "@/core/form/invalid-form";
 import { adminAction, type ActionState } from "@/core/auth/admin-action";
 import { redirect } from "@/i18n/navigation";
 import { EVENTS_CACHE_TAG } from "../api";

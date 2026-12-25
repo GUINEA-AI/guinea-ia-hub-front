@@ -1,6 +1,7 @@
 import type { EventAdminPayload } from "@/features/events/admin/schema";
 import type { MockEvent } from "@/features/events/mock";
 import { eventSchema, type Event, type EventPayload } from "@/features/events/schema";
+import type { MembershipRequestPayload } from "@/features/membership/schema";
 import type { ArticleAdminPayload, News, NewsCategory } from "@/features/news/schema";
 
 let sequence = 0;
@@ -109,4 +110,29 @@ export function jsonResponse(body: unknown, status = 200): Response {
     status,
     headers: { "Content-Type": "application/json" },
   });
+}
+
+/** Demande d'adhésion au format exact de l'API (statut en libellé). */
+export function makeMembershipPayload(
+  overrides: Partial<MembershipRequestPayload> = {},
+): MembershipRequestPayload {
+  const id = nextId();
+  return {
+    id: `adh-${id}`,
+    lastName: "Camara",
+    firstName: "Awa",
+    email: "awa.camara@example.org",
+    phone: "+224 620 12 34 56",
+    city: "Conakry",
+    profession: "Étudiante",
+    interestDomain: "Data",
+    aiLevel: "Débutant",
+    skills: null,
+    motivation: "Je veux apprendre l'IA avec la communauté.",
+    status: "Nouvelle",
+    internalNote: null,
+    createdAt: "2026-12-24T12:41:00Z",
+    processedAt: null,
+    ...overrides,
+  };
 }

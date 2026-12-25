@@ -1,18 +1,17 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Controller, useFormContext } from "react-hook-form";
+import { useFormContext, useFormState } from "react-hook-form";
 import { FieldLegend, FieldSet } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { CONTROL_CLASS, FormField, type FormFieldProps } from "./form-field";
-import { RichTextEditor } from "./rich-text-editor";
+import { CONTROL_CLASS, FormField, useErrorMessage, type FormFieldProps } from "./form-field";
 
-// Champs courants d'un formulaire du back-office, enregistrés auprès du formulaire englobant
-// (`AdminForm`). Une ressource assemble ses blocs avec eux ; un champ particulier (intervenants)
-// s'écrit avec `FormField`.
+// Champs courants des formulaires (site public et back-office), enregistrés auprès du formulaire
+// englobant (`react-hook-form`). Une ressource assemble ses blocs avec eux ; un champ particulier
+// (intervenants) s'écrit avec `FormField`.
 
-type FieldProps = Omit<FormFieldProps, "children">;
+export type FieldProps = Omit<FormFieldProps, "children">;
 
 /** Groupe de champs titré. `disabled` désactive tous ses champs (lecture seule). */
 export function FormBlock({
@@ -65,20 +64,24 @@ export function TextArea({ name, rows = 3, ...field }: Readonly<FieldProps & { r
   );
 }
 
-/** Une case à cocher, avec son aide sous le libellé. */
+/** Une case à cocher, avec son aide sous le libellé et son erreur (accord obligatoire). */
 export function CheckboxField({
   name,
   label,
   help,
 }: Readonly<{ name: string; label: string; help?: string }>) {
   const { register } = useFormContext();
-  const helpId = help ? `${name}-help` : undefined;
+  const { errors } = useFormState({ name, exact: true });
+  const errorMessage = useErrorMessage();
+  const error = errorMessage(errors[name] as { type?: string; message?: string } | undefined);
+  const ids = [help && `${name}-help`, error && `${name}-error`].filter(Boolean).join(" ");
   return (
     <div className="flex items-start gap-3">
       <input
         id={name}
         type="checkbox"
-        aria-describedby={helpId}
+        aria-describedby={ids || undefined}
+        aria-invalid={error ? true : undefined}
         {...register(name)}
         className="accent-primary mt-0.5 size-5 shrink-0"
       />
@@ -87,44 +90,16 @@ export function CheckboxField({
           {label}
         </label>
         {help && (
-          <p id={helpId} className="text-muted-foreground text-sm">
+          <p id={`${name}-help`} className="text-muted-foreground text-sm">
             {help}
+          </p>
+        )}
+        {error && (
+          <p id={`${name}-error`} className="text-destructive text-sm font-medium">
+            {error}
           </p>
         )}
       </div>
     </div>
-  );
-}
-
-/** Texte riche (titres, gras, listes, liens), enregistré en HTML. */
-export function RichTextField({
-  name,
-  readOnly = false,
-  ...field
-}: Readonly<FieldProps & { readOnly?: boolean }>) {
-  const { control } = useFormContext();
-  const id = field.id ?? name;
-  return (
-    <FormField name={name} {...field} id={id}>
-      {(props) => (
-        <Controller
-          control={control}
-          name={name}
-          render={({ field: control }) => (
-            <RichTextEditor
-              id={props.id}
-              labelledBy={`${id}-label`}
-              describedBy={props["aria-describedby"]}
-              invalid={props["aria-invalid"]}
-              value={control.value}
-              onChange={control.onChange}
-              onBlur={control.onBlur}
-              editable={!readOnly}
-              ref={control.ref}
-            />
-          )}
-        />
-      )}
-    </FormField>
   );
 }

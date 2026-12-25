@@ -13,9 +13,21 @@ describe("parseEnv", () => {
     expect(parseEnv(validSource)).toEqual({
       NEXT_PUBLIC_SITE_URL: "https://guinea-ia.org",
       NEXT_PUBLIC_API_URL: "https://api.guinea-ia.org",
+      NEXT_PUBLIC_CAPTCHA_PROVIDER: "none",
+      NEXT_PUBLIC_CAPTCHA_SITE_KEY: "",
       MOCK_MODULES: ["news", "home"],
       TRUSTED_PROXY_COUNT: 1,
     });
+  });
+
+  it("exige la clé de site quand un captcha est configuré", () => {
+    const turnstile = { ...validSource, NEXT_PUBLIC_CAPTCHA_PROVIDER: "turnstile" };
+    expect(() => parseEnv(turnstile)).toThrow(/NEXT_PUBLIC_CAPTCHA_SITE_KEY/);
+    expect(parseEnv({ ...turnstile, NEXT_PUBLIC_CAPTCHA_SITE_KEY: "0x4AAA" })).toMatchObject({
+      NEXT_PUBLIC_CAPTCHA_PROVIDER: "turnstile",
+      NEXT_PUBLIC_CAPTCHA_SITE_KEY: "0x4AAA",
+    });
+    expect(() => parseEnv({ ...validSource, NEXT_PUBLIC_CAPTCHA_PROVIDER: "recaptcha" })).toThrow();
   });
 
   it("exige un nombre explicite de proxys de confiance", () => {

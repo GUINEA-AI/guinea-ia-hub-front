@@ -24,9 +24,9 @@ export const eventAdminSchema = eventSchema.extend({
 export type EventAdmin = z.output<typeof eventAdminSchema>;
 export type EventAdminPayload = z.input<typeof eventAdminSchema>;
 
-/** Clé d'un message d'erreur : sous `Admin.events.errors`, ou commun (`Admin.form.errors`). */
+/** Clé d'un message d'erreur : sous `Admin.events.errors`, ou commun (`Forms.errors`). */
 export type EventErrorKey =
-  keyof Messages["Admin"]["events"]["errors"] | keyof Messages["Admin"]["form"]["errors"];
+  keyof Messages["Admin"]["events"]["errors"] | keyof Messages["Forms"]["errors"];
 
 export const DEFAULT_ORGANIZER = "Guinea AI";
 const MAX_DURATION_MS = 31 * 86_400_000;

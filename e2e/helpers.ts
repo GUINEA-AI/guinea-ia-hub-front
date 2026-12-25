@@ -24,6 +24,7 @@ export const PUBLIC_PAGES = [
     title: "Bien formuler ses demandes à un assistant IA",
   },
   { path: "/fr/actualites", title: "Actualités" },
+  { path: "/fr/rejoindre", title: "Devenir membre" },
   { path: "/fr/actualites?categorie=partenariats", title: "Actualités" },
   {
     path: "/fr/actualites/hackathon-annonce",

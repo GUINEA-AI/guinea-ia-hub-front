@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { FilterLinks, SearchForm, StatusTabs } from "@/core/admin/content/list-filters";
+import { FilterLinks, SearchForm, StatusTabs } from "@/core/admin/list-filters";
 import { statusParam } from "@/core/admin/content/status";
 import type { EventPeriod } from "../../period";
 import { adminEventsHref, periodParam, type AdminEventsQuery } from "../query";

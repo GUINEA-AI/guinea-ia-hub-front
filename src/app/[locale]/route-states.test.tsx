@@ -6,6 +6,7 @@ import PublicError from "./(public)/error";
 import Loading from "./(public)/loading";
 import AdminSpaceError from "./admin/(espace)/error";
 import ArticleNotFound from "./admin/(espace)/actualites/[id]/not-found";
+import MembershipNotFound from "./admin/(espace)/adhesions/[id]/not-found";
 import EventNotFound from "./admin/(espace)/evenements/[id]/not-found";
 import AdminLoading from "./admin/(espace)/loading";
 import AdminRootError from "./admin/error";
@@ -80,6 +81,18 @@ describe("ArticleNotFound", () => {
     expect(screen.getByRole("link", { name: "Tous les articles" })).toHaveAttribute(
       "href",
       "/fr/admin/actualites",
+    );
+  });
+});
+
+describe("MembershipNotFound", () => {
+  it("reste dans le back-office et renvoie vers la liste", () => {
+    renderWithProviders(<MembershipNotFound />);
+
+    expect(screen.getByRole("heading", { level: 1, name: "Demande introuvable." })).toBeVisible();
+    expect(screen.getByRole("link", { name: "Toutes les demandes" })).toHaveAttribute(
+      "href",
+      "/fr/admin/adhesions",
     );
   });
 });

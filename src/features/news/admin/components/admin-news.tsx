@@ -2,7 +2,7 @@ import { FilePlusIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { adminRoutes } from "@/config/navigation";
 import { ContentListPage } from "@/core/admin/content/content-list";
-import { FilterLinks, SearchForm, StatusTabs } from "@/core/admin/content/list-filters";
+import { FilterLinks, SearchForm, StatusTabs } from "@/core/admin/list-filters";
 import { statusParam } from "@/core/admin/content/status";
 import { ContentTable } from "@/core/admin/content/content-table";
 import type { Paginated } from "@/core/api/types";

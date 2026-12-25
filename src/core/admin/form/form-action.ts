@@ -2,7 +2,7 @@ import "server-only";
 import type { z } from "zod";
 import { adminAction, type ActionState, type AdminActionContext } from "@/core/auth/admin-action";
 import type { Permission } from "@/core/auth/user";
-import { invalidForm } from "./invalid-form";
+import { invalidForm } from "@/core/form/invalid-form";
 
 type FormActionOptions<Schema extends z.ZodType> = {
   locale: string;

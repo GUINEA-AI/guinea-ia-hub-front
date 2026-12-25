@@ -8,7 +8,7 @@ import { AdminPageHeader } from "../admin-page";
 import { ADMIN_PAGE_SIZE } from "./status";
 
 /** Ressources dont les textes suivent le même modèle : `title`, `description`, `new`, `list.results`, `empty.*`. */
-export type ContentNamespace = "Admin.events" | "Admin.news";
+export type ContentNamespace = "Admin.events" | "Admin.news" | "Admin.membership";
 
 type ContentListPageProps = {
   namespace: ContentNamespace;

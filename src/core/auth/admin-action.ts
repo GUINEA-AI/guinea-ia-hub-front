@@ -1,20 +1,14 @@
 import type { Locale } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { ApiError, type FieldErrors } from "@/core/api/client";
+import { ApiError } from "@/core/api/client";
+import type { ActionState } from "@/core/form/action-state";
 import { toLocale } from "@/i18n/locale";
 import { redirect } from "@/i18n/navigation";
 import { getCurrentUser } from "./dal";
 import { SESSION_ENDED_PATH } from "./paths";
 import { can, type CurrentUser, type Permission } from "./user";
 
-/** Résultat d'une Server Action du back-office, lu par `useActionState`. */
-export type ActionState = {
-  ok?: boolean;
-  /** Message pour la région `aria-live` : succès, ou erreur affichable telle quelle. */
-  message?: string;
-  /** Erreurs à afficher sous les champs, `{ startsAt: "…" }`. */
-  fieldErrors?: FieldErrors;
-};
+export type { ActionState } from "@/core/form/action-state";
 
 export type AdminActionContext = { user: CurrentUser; locale: Locale };
 

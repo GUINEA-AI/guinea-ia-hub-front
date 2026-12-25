@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Input } from "@/components/ui/input";
 import type { Status } from "@/core/api/types";
 import { Link } from "@/i18n/navigation";
-import { STATUS_PARAMS } from "./status";
+import { STATUS_PARAMS } from "./content/status";
 
 const STATUSES: readonly Status[] = Object.values(STATUS_PARAMS);
 
@@ -19,33 +19,58 @@ export const FILTER_LINK =
 
 export const currentPage = (active: boolean) => (active ? "page" : undefined);
 
-type StatusTabsProps = {
-  status: Status | undefined;
-  hrefFor: (status: Status | undefined) => string;
+type TabLinksProps<Value extends string> = {
+  label: string;
+  /** Les valeurs du filtre ; « tous » est ajouté en tête. */
+  values: readonly Value[];
+  current: Value | undefined;
+  hrefFor: (value: Value | undefined) => string;
+  labelFor: (value: Value | undefined) => string;
 };
 
-/** Filtre par statut de publication des listes du back-office. */
-export function StatusTabs({ status, hrefFor }: Readonly<StatusTabsProps>) {
-  const t = useTranslations("Admin.filters");
-
+/** Filtre principal d'une liste du back-office (statut) : des onglets soulignés. */
+export function TabLinks<Value extends string>({
+  label,
+  values,
+  current,
+  hrefFor,
+  labelFor,
+}: Readonly<TabLinksProps<Value>>) {
   return (
-    // Sur mobile, les cinq onglets se répartissent la largeur : ils tiennent à 360 px. Plus
-    // étroit, la bande défile.
-    <nav aria-label={t("status")} className="-mx-1 overflow-x-auto px-1">
+    // Sur mobile, les onglets se répartissent la largeur ; plus étroit, la bande défile.
+    <nav aria-label={label} className="-mx-1 overflow-x-auto px-1">
       <ul className="flex justify-between gap-3 border-b sm:justify-start sm:gap-6">
-        {[undefined, ...STATUSES].map((value) => (
+        {[undefined, ...values].map((value) => (
           <li key={value ?? "all"}>
             <Link
               href={hrefFor(value)}
-              aria-current={currentPage(value === status)}
+              aria-current={currentPage(value === current)}
               className={STATUS_LINK}
             >
-              {value ? t(`statuses.${value}`) : t("allStatuses")}
+              {labelFor(value)}
             </Link>
           </li>
         ))}
       </ul>
     </nav>
+  );
+}
+
+/** Filtre par statut de publication des contenus (événements, actualités). */
+export function StatusTabs({
+  status,
+  hrefFor,
+}: Readonly<{ status: Status | undefined; hrefFor: (status: Status | undefined) => string }>) {
+  const t = useTranslations("Admin.filters");
+
+  return (
+    <TabLinks
+      label={t("status")}
+      values={STATUSES}
+      current={status}
+      hrefFor={hrefFor}
+      labelFor={(value) => (value ? t(`statuses.${value}`) : t("allStatuses"))}
+    />
   );
 }
 

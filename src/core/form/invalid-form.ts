@@ -18,9 +18,9 @@ export async function invalidForm(
   const t = await getTranslations({ locale });
   const fieldErrors: FieldErrors = {};
   for (const { path, message } of error.issues) {
-    const keys = [`${errorsNamespace}.${message}`, `Admin.form.errors.${message}`];
+    const keys = [`${errorsNamespace}.${message}`, `Forms.errors.${message}`];
     const key = keys.find((candidate) => t.has(candidate as never));
-    fieldErrors[path.join(".")] ??= t((key ?? "Admin.form.errors.invalid") as never);
+    fieldErrors[path.join(".")] ??= t((key ?? "Forms.errors.invalid") as never);
   }
-  return { ok: false, message: t("Admin.feedback.invalid"), fieldErrors };
+  return { ok: false, message: t("Forms.invalid"), fieldErrors };
 }

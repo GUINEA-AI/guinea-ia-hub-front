@@ -14,11 +14,11 @@ import { cn } from "@/lib/utils";
 export const SERVER_ERROR = "server";
 
 /** Espace des messages d'erreur de la ressource (`Admin.events.errors`), fourni par `AdminForm`. */
-export const FormErrorsContext = createContext<string>("Admin.form.errors");
+export const FormErrorsContext = createContext<string>("Forms.errors");
 
 /**
  * Message d'une erreur. Côté navigateur, `message` est une clé : cherchée dans l'espace de la
- * ressource, puis dans les messages communs (`Admin.form.errors`). Côté serveur, le texte tel quel.
+ * ressource, puis dans les messages communs (`Forms.errors`). Côté serveur, le texte tel quel.
  */
 export function useErrorMessage() {
   const t = useTranslations();
@@ -26,10 +26,10 @@ export function useErrorMessage() {
   return (error: Pick<Partial<RhfFieldError>, "type" | "message"> | undefined) => {
     if (!error?.message) return undefined;
     if (error.type === SERVER_ERROR) return error.message;
-    for (const key of [`${namespace}.${error.message}`, `Admin.form.errors.${error.message}`]) {
+    for (const key of [`${namespace}.${error.message}`, `Forms.errors.${error.message}`]) {
       if (t.has(key as never)) return t(key as never);
     }
-    return t("Admin.form.errors.invalid");
+    return t("Forms.errors.invalid");
   };
 }
 
@@ -52,7 +52,7 @@ export function RequiredMark() {
 }
 
 function Counter({ name, max, id }: Readonly<{ name: string; max: number; id: string }>) {
-  const t = useTranslations("Admin.form");
+  const t = useTranslations("Forms");
   const value: unknown = useWatch({ name });
   const count = typeof value === "string" ? value.length : 0;
   return (

@@ -11,7 +11,7 @@ import {
 import { ImageUpload } from "@/core/media/components/image-upload";
 import { imagePreviewUrl } from "@/core/media/schema";
 import { cn } from "@/lib/utils";
-import { FormBlock, TextArea, TextInput } from "./fields";
+import { FormBlock, TextArea, TextInput } from "@/core/form/fields";
 import { SEO_LENGTHS } from "./seo";
 
 type ImageFieldProps = {
