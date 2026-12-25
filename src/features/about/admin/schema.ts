@@ -1,6 +1,6 @@
 import type { Messages } from "next-intl";
 import { z } from "zod";
-import { mediaUrlSchema } from "@/core/api/types";
+import { optionalImageUrlSchema } from "@/core/media/schema";
 import { aboutSectionKeySchema } from "../schema";
 import type { siteSettingsSchema } from "@/core/site/schema";
 
@@ -25,8 +25,6 @@ const optionalText = (max: number, key: SiteErrorKey) =>
     .max(max, issue(key))
     .transform((value) => value || null);
 
-// Même règle que `ImageUrl` du backend : image téléversée (/media/…) ou adresse http(s).
-const IMAGE_URL = /^(https?:\/\/[^\s"'<>()\\]+|\/media\/[^\s"'<>()\\]+)$/;
 const optionalUrl = z
   .string()
   .trim()
@@ -34,12 +32,6 @@ const optionalUrl = z
     (value) => value === "" || z.url({ protocol: /^https?$/ }).safeParse(value).success,
     issue("urlInvalid"),
   )
-  .transform((value) => value || null);
-const optionalImage = z
-  .string()
-  .trim()
-  .max(500, issue("imageUrl"))
-  .refine((value) => value === "" || IMAGE_URL.test(value), issue("imageUrl"))
   .transform((value) => value || null);
 const position = z.coerce.number().int(issue("positionInvalid")).min(0, issue("positionInvalid"));
 
@@ -110,7 +102,7 @@ export const teamMemberInputSchema = z.object({
   fullName: text(2, 150, "nameLength"),
   positionTitle: text(2, 150, "positionTitleLength"),
   team: optionalText(100, "teamLength"),
-  photoUrl: optionalImage,
+  photoUrl: optionalImageUrlSchema,
   shortBio: optionalText(500, "bioLength"),
   linkedinUrl: optionalUrl,
   position,
@@ -133,12 +125,6 @@ export function toTeamMemberFormValues(
     position: member?.position ?? nextPosition,
     isVisible: member?.isVisible ?? true,
   };
-}
-
-/** Aperçu d'une photo : adresse absolue, ou rien si elle n'est pas (encore) valide. */
-export function imagePreviewUrl(url: string): string | undefined {
-  const value = url.trim();
-  return IMAGE_URL.test(value) ? mediaUrlSchema.safeParse(value).data : undefined;
 }
 
 // ── Chiffres clés ───────────────────────────────────────────────────────────────────────────────

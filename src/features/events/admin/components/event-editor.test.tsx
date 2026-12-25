@@ -55,7 +55,7 @@ describe("EventEditor", () => {
     expect(screen.getByText("Publié")).toBeInTheDocument();
     expect(screen.getByText("Modifié le 5 décembre 2026 à 14h04")).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "Voir la fiche publique (nouvel onglet)" }),
+      screen.getByRole("link", { name: "Voir la page publique (nouvel onglet)" }),
     ).toHaveAttribute("href", "/fr/evenements/atelier-vision");
     expect(screen.getByRole("button", { name: "Dépublier" })).toBeInTheDocument();
   });

@@ -28,13 +28,7 @@
   "ComingSoon": {
     "title": "Bientôt disponible",
     "description": "Cette rubrique est en préparation. Elle sera en ligne dans les prochaines semaines.",
-    "itemDescription": "La fiche complète sera en ligne dans les prochaines semaines.",
-    "backToSection": "Voir la rubrique {section}",
     "sections": {
-      "news": {
-        "title": "Actualités",
-        "description": "Ce qui se passe dans la communauté."
-      },
       "join": {
         "title": "Devenir membre",
         "description": "L'adhésion est gratuite et ouverte à toute personne qui s'intéresse à l'IA en Guinée."
@@ -124,7 +118,15 @@
     "toggle": "Changer de thème"
   },
   "News": {
-    "empty": "Aucune actualité pour le moment."
+    "empty": "Aucune actualité pour le moment.",
+    "title": "Actualités",
+    "description": "Ce qui se passe dans la communauté : annonces, partenariats, projets et retours d'événements.",
+    "categories": "Catégories",
+    "allCategories": "Toutes",
+    "publishedOn": "Publié le {date}",
+    "by": "Par {author}",
+    "related": "À lire aussi",
+    "all": "Toutes les actualités"
   },
   "About": {
     "metadata": {
@@ -226,6 +228,7 @@
       "items": {
         "dashboard": "Tableau de bord",
         "events": "Événements",
+        "news": "Actualités",
         "about": "À propos",
         "team": "Équipe",
         "keyFigures": "Chiffres clés",
@@ -254,36 +257,45 @@
       "unpublished": "Dépublié",
       "archived": "Archivé"
     },
+    "filters": {
+      "status": "Filtrer par statut",
+      "allStatuses": "Tous",
+      "statuses": {
+        "draft": "Brouillons",
+        "published": "Publiés",
+        "unpublished": "Dépubliés",
+        "archived": "Archivés"
+      },
+      "search": "Rechercher"
+    },
+    "content": {
+      "updatedAt": "Modifié le {date} à {time}",
+      "viewPublic": "Voir la page publique",
+      "viewPublicLabel": "Voir la page publique (nouvel onglet)",
+      "list": {
+        "title": "Titre",
+        "status": "Statut",
+        "actions": "Actions",
+        "viewOnSite": "Voir sur le site",
+        "viewOnSiteLabel": "Voir sur le site : {title} (nouvel onglet)"
+      }
+    },
     "events": {
       "title": "Événements",
       "description": "Créez les événements, complétez-les, puis publiez-les sur le site.",
       "new": "Nouvel événement",
       "filters": {
-        "status": "Filtrer par statut",
-        "allStatuses": "Tous",
-        "statuses": {
-          "draft": "Brouillons",
-          "published": "Publiés",
-          "unpublished": "Dépubliés",
-          "archived": "Archivés"
-        },
         "period": "Période",
         "allPeriods": "Toutes les dates",
         "upcoming": "À venir",
         "past": "Passés",
-        "search": "Rechercher",
         "searchPlaceholder": "Titre, lieu ou organisateur"
       },
       "list": {
         "caption": "Événements, page {page}",
         "results": "{count, plural, =1 {# événement} other {# événements}}",
-        "title": "Titre",
         "date": "Date",
         "category": "Catégorie",
-        "status": "Statut",
-        "actions": "Actions",
-        "viewOnSite": "Voir sur le site",
-        "viewOnSiteLabel": "Voir sur le site : {title} (nouvel onglet)",
         "dateTime": "{date} à {time}"
       },
       "empty": {
@@ -310,10 +322,7 @@
         "speakerName": "Le nom doit faire entre 2 et 120 caractères.",
         "speakerRole": "La fonction fait 160 caractères au plus.",
         "speakersCount": "30 intervenants au plus.",
-        "descriptionLength": "La présentation fait 50 000 caractères au plus.",
-        "coverImageUrl": "Saisissez une adresse qui commence par https:// ou par /media/.",
-        "metaTitleLength": "Le titre de référencement fait 70 caractères au plus.",
-        "metaDescriptionLength": "La description de référencement fait 170 caractères au plus."
+        "descriptionLength": "La présentation fait 50 000 caractères au plus."
       },
       "form": {
         "sections": {
@@ -321,9 +330,7 @@
           "schedule": "Date et lieu",
           "registration": "Inscription",
           "speakers": "Intervenants",
-          "description": "Présentation",
-          "cover": "Image de couverture",
-          "seo": "Référencement"
+          "description": "Présentation"
         },
         "title": "Titre",
         "summary": "Résumé",
@@ -363,29 +370,82 @@
         "moveUp": "Monter l'intervenant {index}",
         "moveDown": "Descendre l'intervenant {index}",
         "description": "Présentation de l'événement",
-        "coverImageUrl": "Adresse de l'image",
-        "coverImageUrlHelp": "Remplie par l'envoi d'une image, ou collez une adresse qui commence par https:// ou par /media/. Sans image, la fiche affiche une couverture générée.",
-        "coverPreview": "Aperçu de l'image de couverture",
-        "metaTitle": "Titre pour les moteurs de recherche",
         "metaTitleHelp": "Laissé vide, le titre de l'événement est utilisé.",
-        "metaDescription": "Description pour les moteurs de recherche",
         "metaDescriptionHelp": "Laissée vide, le résumé est utilisé.",
         "create": "Créer le brouillon",
-        "creating": "Création…"
+        "creating": "Création…",
+        "coverHelp": "Remplie par l'envoi d'une image, ou collez une adresse qui commence par https:// ou par /media/. Sans image, la fiche affiche une couverture générée."
       },
       "editor": {
         "back": "Tous les événements",
         "newTitle": "Nouvel événement",
         "newDescription": "L'événement est créé en brouillon : vous le publierez quand il sera prêt.",
-        "viewPublic": "Voir la fiche",
-        "viewPublicLabel": "Voir la fiche publique (nouvel onglet)",
-        "updatedAt": "Modifié le {date} à {time}",
         "notFoundTitle": "Événement introuvable.",
         "notFoundDescription": "Il a peut-être été supprimé. Retrouvez les autres dans la liste."
       }
     },
+    "news": {
+      "title": "Actualités",
+      "description": "Rédigez les articles, relisez-les, puis publiez-les sur le site.",
+      "new": "Nouvel article",
+      "filters": {
+        "category": "Catégorie",
+        "allCategories": "Toutes les catégories",
+        "searchPlaceholder": "Titre, accroche ou auteur"
+      },
+      "list": {
+        "caption": "Articles, page {page}",
+        "results": "{count, plural, =1 {# article} other {# articles}}",
+        "publishedAt": "Publication",
+        "notPublished": "Jamais publié",
+        "category": "Catégorie"
+      },
+      "empty": {
+        "filteredTitle": "Aucun article pour ces filtres.",
+        "filteredDescription": "Changez de statut ou de catégorie, ou effacez la recherche.",
+        "clearFilters": "Effacer les filtres",
+        "firstTitle": "Rédigez votre premier article.",
+        "firstDescription": "Il sera enregistré en brouillon : vous le publierez quand il sera prêt.",
+        "noneTitle": "Aucun article pour le moment.",
+        "noneDescription": "Les articles rédigés par l'équipe apparaîtront ici."
+      },
+      "errors": {
+        "titleLength": "Le titre doit faire entre 3 et 180 caractères.",
+        "excerptLength": "L'accroche fait 300 caractères au plus.",
+        "authorLength": "L'auteur doit faire entre 2 et 120 caractères.",
+        "contentLength": "Le contenu fait 100 000 caractères au plus."
+      },
+      "form": {
+        "sections": {
+          "info": "Informations",
+          "content": "Contenu"
+        },
+        "title": "Titre",
+        "excerpt": "Accroche",
+        "excerptHelp": "Une ou deux phrases, affichées sur les cartes et sous le titre de l'article.",
+        "category": "Catégorie",
+        "categoryPlaceholder": "Choisir une catégorie",
+        "authorName": "Auteur affiché",
+        "authorNameHelp": "Une personne ou l'équipe.",
+        "isFeatured": "Mettre à la une",
+        "isFeaturedHelp": "L'article est signalé comme important.",
+        "content": "Texte de l'article",
+        "coverHelp": "Remplie par l'envoi d'une image, ou collez une adresse qui commence par https:// ou par /media/. Sans image, l'article affiche une couverture générée.",
+        "metaTitleHelp": "Laissé vide, le titre de l'article est utilisé.",
+        "metaDescriptionHelp": "Laissée vide, l'accroche est utilisée.",
+        "create": "Créer le brouillon",
+        "creating": "Création…"
+      },
+      "editor": {
+        "back": "Tous les articles",
+        "newTitle": "Nouvel article",
+        "newDescription": "L'article est créé en brouillon : vous le publierez quand il sera prêt.",
+        "notFoundTitle": "Article introuvable.",
+        "notFoundDescription": "Il a peut-être été supprimé. Retrouvez les autres dans la liste."
+      }
+    },
     "actions": {
-      "label": "Actions sur l'événement",
+      "label": "Actions sur {kind, select, article {l'article} other {l'événement}}",
       "publish": "Publier",
       "unpublish": "Dépublier",
       "archive": "Archiver",
@@ -394,7 +454,7 @@
     },
     "confirm": {
       "cancel": "Annuler",
-      "archiveTitle": "Archiver cet événement ?",
+      "archiveTitle": "Archiver {kind, select, article {cet article} other {cet événement}} ?",
       "archiveDescription": "Il n'apparaîtra plus sur le site. Vous pourrez le remettre en brouillon plus tard.",
       "deleteTitle": "Supprimer ce brouillon ?",
       "deleteDescription": "Le brouillon sera supprimé définitivement. Cette action ne peut pas être annulée.",
@@ -437,10 +497,10 @@
       "invalid": "Certains champs sont à corriger.",
       "saved": "Modifications enregistrées.",
       "unchanged": "Aucune modification à enregistrer.",
-      "publish": "Événement publié : il est en ligne.",
-      "unpublish": "Événement dépublié : il n'est plus sur le site.",
-      "archive": "Événement archivé.",
-      "restore": "Événement remis en brouillon.",
+      "publish": "{kind, select, article {Article publié} other {Événement publié}} : il est en ligne.",
+      "unpublish": "{kind, select, article {Article dépublié} other {Événement dépublié}} : il n'est plus sur le site.",
+      "archive": "{kind, select, article {Article archivé} other {Événement archivé}}.",
+      "restore": "{kind, select, article {Article remis} other {Événement remis}} en brouillon.",
       "deleted": "Suppression enregistrée."
     },
     "form": {
@@ -452,7 +512,20 @@
       "errors": {
         "invalid": "Valeur invalide.",
         "required": "Ce champ est obligatoire.",
-        "urlInvalid": "Saisissez une adresse complète, qui commence par https://."
+        "urlInvalid": "Saisissez une adresse complète, qui commence par https://.",
+        "imageUrl": "Saisissez une adresse qui commence par https:// ou par /media/.",
+        "metaTitleLength": "Le titre de référencement fait 70 caractères au plus.",
+        "metaDescriptionLength": "La description de référencement fait 170 caractères au plus."
+      },
+      "cover": {
+        "legend": "Image de couverture",
+        "url": "Adresse de l'image",
+        "preview": "Aperçu de l'image de couverture"
+      },
+      "seo": {
+        "legend": "Référencement",
+        "metaTitle": "Titre pour les moteurs de recherche",
+        "metaDescription": "Description pour les moteurs de recherche"
       }
     },
     "site": {
@@ -549,7 +622,6 @@
         "positionTitleLength": "La fonction doit faire entre 2 et 150 caractères.",
         "teamLength": "Le pôle fait 100 caractères au plus.",
         "bioLength": "La présentation fait 500 caractères au plus.",
-        "imageUrl": "Saisissez une adresse qui commence par https:// ou par /media/.",
         "labelLength": "Le libellé doit faire entre 2 et 80 caractères.",
         "valueLength": "La valeur fait 20 caractères au plus.",
         "positionInvalid": "Saisissez un nombre entier, 0 ou plus."

@@ -5,7 +5,7 @@ import { RichText } from "@/components/common/rich-text";
 import { PageHeader } from "@/components/common/page-header";
 import { PageSkeleton } from "@/components/layout/page-skeleton";
 import { Skeleton } from "@/components/ui/skeleton";
-import { eventCover } from "../cover";
+import { slugCover } from "@/lib/cover";
 import type { Event, Speaker } from "../schema";
 import { EventInfoPanel } from "./event-info-panel";
 import { EventJsonLd } from "./event-json-ld";
@@ -50,7 +50,7 @@ export function EventDetailsView({ event }: Readonly<{ event: Event }>) {
         />
         <div className="flex min-w-0 flex-col gap-10 lg:col-start-1 lg:row-start-1">
           <GeneratedCover
-            {...eventCover(event.slug)}
+            {...slugCover(event.slug)}
             className="aspect-[21/9] overflow-hidden rounded-[14px]"
           />
           {event.description && (

@@ -12,8 +12,7 @@ type PaginationProps = {
 const LINK =
   "text-primary inline-flex items-center gap-1 font-semibold underline underline-offset-4 hover:no-underline";
 
-// Générique, mais seul l'agenda l'utilise : il passera dans components/common/ en S5, avec les
-// actualités comme second usage (règle n° 3).
+// Pagination des listes publiques (agenda, actualités) et du back-office.
 export function Pagination({ page, totalPages, hrefFor }: Readonly<PaginationProps>) {
   const t = useTranslations("Common.pagination");
 
