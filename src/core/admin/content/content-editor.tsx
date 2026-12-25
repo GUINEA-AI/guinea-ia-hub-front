@@ -1,6 +1,6 @@
 "use client";
 
-import { ExternalLinkIcon } from "lucide-react";
+import { ExternalLinkIcon, UsersIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import type { ActionState } from "@/core/auth/admin-action";
@@ -25,6 +25,8 @@ type StatusBarProps = {
   item: PublishableContent;
   /** Page publique du contenu, ouverte dans un nouvel onglet quand il est publié. */
   publicHref: string;
+  /** Lien de plus dans la barre de statut (les inscrits d'un événement). */
+  extraLink?: { href: string; label: string };
   canWrite: boolean;
   canPublish: boolean;
   onChange: (action: StatusAction) => Promise<ActionState>;
@@ -33,7 +35,7 @@ type StatusBarProps = {
 };
 
 /** Où en est le contenu : statut, dernière modification, page publique et actions. */
-function StatusBar({ item, publicHref, ...actions }: Readonly<StatusBarProps>) {
+function StatusBar({ item, publicHref, extraLink, ...actions }: Readonly<StatusBarProps>) {
   const t = useTranslations("Admin.content");
 
   return (
@@ -53,6 +55,12 @@ function StatusBar({ item, publicHref, ...actions }: Readonly<StatusBarProps>) {
           >
             <ExternalLinkIcon aria-hidden className="size-4" />
             {t("viewPublic")}
+          </Link>
+        )}
+        {extraLink && (
+          <Link href={extraLink.href} className={ADMIN_LINK}>
+            <UsersIcon aria-hidden className="size-4" />
+            {extraLink.label}
           </Link>
         )}
       </div>

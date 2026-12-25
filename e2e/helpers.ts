@@ -25,6 +25,8 @@ export const PUBLIC_PAGES = [
   },
   { path: "/fr/actualites", title: "Actualités" },
   { path: "/fr/rejoindre", title: "Devenir membre" },
+  { path: "/fr/contact", title: "Contact" },
+  { path: "/fr/contact?demande=partenariat", title: "Contact" },
   { path: "/fr/actualites?categorie=partenariats", title: "Actualités" },
   {
     path: "/fr/actualites/hackathon-annonce",

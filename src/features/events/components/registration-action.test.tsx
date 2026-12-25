@@ -29,13 +29,40 @@ describe("RegistrationAction", () => {
   });
 
   it.each([
-    ["le formulaire interne n'est pas encore prêt", { registrationMode: "internal" as const }],
+    [
+      "le formulaire interne est fermé",
+      { registrationMode: "internal" as const, canRegister: false },
+    ],
     ["le lien externe manque", { registrationUrl: null }],
     ["le backend ferme les inscriptions", { canRegister: false }],
   ])("annonce l'ouverture prochaine des inscriptions quand %s", (_, override) => {
     renderWithProviders(<RegistrationAction event={{ ...open, ...override }} />);
 
     expect(screen.getByText("Les inscriptions ne sont pas encore ouvertes.")).toBeVisible();
+    expectNoAction();
+  });
+
+  it("mène au formulaire du site sous la présentation", () => {
+    renderWithProviders(
+      <RegistrationAction
+        event={{ ...open, registrationMode: "internal", registrationUrl: null }}
+      />,
+    );
+
+    expect(screen.getByRole("link", { name: "S'inscrire" })).toHaveAttribute(
+      "href",
+      "#inscription",
+    );
+  });
+
+  it("annonce un événement complet", () => {
+    renderWithProviders(
+      <RegistrationAction
+        event={{ ...open, registrationMode: "internal", canRegister: false, remainingPlaces: 0 }}
+      />,
+    );
+
+    expect(screen.getByText("Cet événement est complet.")).toBeVisible();
     expectNoAction();
   });
 

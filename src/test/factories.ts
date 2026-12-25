@@ -1,6 +1,7 @@
 import type { EventAdminPayload } from "@/features/events/admin/schema";
 import type { MockEvent } from "@/features/events/mock";
 import { eventSchema, type Event, type EventPayload } from "@/features/events/schema";
+import type { ContactMessagePayload } from "@/features/contact/schema";
 import type { MembershipRequestPayload } from "@/features/membership/schema";
 import type { ArticleAdminPayload, News, NewsCategory } from "@/features/news/schema";
 
@@ -133,6 +134,29 @@ export function makeMembershipPayload(
     internalNote: null,
     createdAt: "2026-12-24T12:41:00Z",
     processedAt: null,
+    ...overrides,
+  };
+}
+
+/** Message de contact au format exact de l'API (type et statut en libellés). */
+export function makeContactMessagePayload(
+  overrides: Partial<ContactMessagePayload> = {},
+): ContactMessagePayload {
+  const id = nextId();
+  return {
+    id: `msg-${id}`,
+    kind: "Contact",
+    fullName: "Mamadou Bah",
+    email: "mamadou@example.org",
+    phone: null,
+    organization: null,
+    jobTitle: null,
+    subject: "Formation",
+    partnershipType: null,
+    message: "Bonjour, proposez-vous des formations en entreprise ?",
+    status: "Nouveau",
+    internalNote: null,
+    createdAt: "2026-12-24T13:05:00Z",
     ...overrides,
   };
 }

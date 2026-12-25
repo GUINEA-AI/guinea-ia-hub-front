@@ -17,7 +17,14 @@ type PageOptions = { page?: number; pageSize?: number };
 // Données simulées : ce que l'API enverrait, avec les champs qu'elle calcule.
 function toPayload(event: MockEvent, now: number) {
   const isPast = isEventPast(event, now);
-  return { ...event, isPast, canRegister: !isPast && event.registrationMode !== "Aucune" };
+  // Aucun inscrit dans les données simulées : toutes les places restent libres.
+  const remainingPlaces = event.registrationMode === "Formulaire interne" ? event.capacity : null;
+  return {
+    ...event,
+    isPast,
+    remainingPlaces,
+    canRegister: !isPast && event.registrationMode !== "Aucune" && remainingPlaces !== 0,
+  };
 }
 
 const publishedMocks = (now: number) =>
