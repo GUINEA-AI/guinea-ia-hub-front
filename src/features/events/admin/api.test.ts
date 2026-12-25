@@ -7,8 +7,10 @@ import {
   changeEventStatus,
   createEvent,
   deleteEvent,
+  exportRegistrations,
   getAdminEvent,
   listAdminEvents,
+  listRegistrations,
   updateEvent,
 } from "./api";
 import { eventInputSchema, toEventFormValues } from "./schema";
@@ -120,5 +122,39 @@ describe("API des événements du back-office", () => {
       status: "published",
     });
     expect(lastCall()).toMatchObject({ url: `${API}/evt-1/publish`, method: "POST" });
+  });
+
+  it("liste les inscrits et télécharge leur export", async () => {
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse({
+        items: [
+          {
+            id: "ins-1",
+            eventId: "evt-1",
+            fullName: "Aminata Touré",
+            email: "a@example.org",
+            phone: null,
+            createdAt: "2026-12-24T13:16:00Z",
+          },
+        ],
+        total: 1,
+        offset: 20,
+        limit: 20,
+      }),
+    );
+    fetchMock.mockResolvedValueOnce(
+      new Response("Nom\nTouré", {
+        headers: { "Content-Disposition": 'attachment; filename="i.csv"' },
+      }),
+    );
+
+    const page = await listRegistrations("evt-1", 2);
+    expect(page.items[0]).toMatchObject({ fullName: "Aminata Touré" });
+    expect(fetchMock.mock.calls[0][0]).toBe(`${API}/evt-1/registrations?offset=20&limit=20`);
+    await expect(exportRegistrations("evt-1")).resolves.toMatchObject({ filename: "i.csv" });
+    expect(fetchMock.mock.calls[1][0]).toBe(`${API}/evt-1/registrations/export`);
+    fetchMock.mockResolvedValueOnce(jsonResponse({ items: [], total: 0, offset: 0, limit: 20 }));
+    await listRegistrations("evt-1");
+    expect(fetchMock.mock.calls[2][0]).toBe(`${API}/evt-1/registrations?offset=0&limit=20`);
   });
 });

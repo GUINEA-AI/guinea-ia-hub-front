@@ -11,7 +11,7 @@ import { membershipRequestSchema } from "../schema";
 import { updateMembershipAction } from "./actions";
 import { getMembershipRequest, listMembershipRequests } from "./api";
 import { adminMembershipHref, membershipExportHref, parseAdminMembershipQuery } from "./query";
-import { toMembershipUpdateValues } from "./schema";
+import { toProcessingValues as toMembershipUpdateValues } from "@/core/admin/request/processing";
 
 vi.mock("next/headers", () => import("@/test/request").then((m) => m.nextHeaders));
 vi.mock("@/i18n/navigation", () => import("@/test/request").then((m) => m.i18nNavigation));

@@ -23,6 +23,9 @@ export function EventInfoPanel({ event, className }: Readonly<EventInfoPanelProp
     },
     ...(event.location ? [{ label: t("details.location"), value: event.location }] : []),
     { label: t("details.format"), value: t(`formats.${event.format}`) },
+    ...(event.remainingPlaces === null || event.isPast
+      ? []
+      : [{ label: t("details.places"), value: t("places", { count: event.remainingPlaces }) }]),
   ];
 
   return (

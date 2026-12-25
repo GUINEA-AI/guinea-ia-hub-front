@@ -8,6 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import type { Event, Speaker } from "../schema";
 import { EventInfoPanel } from "./event-info-panel";
 import { EventJsonLd } from "./event-json-ld";
+import { RegistrationForm } from "./registration-form";
 
 // Contenu à gauche, informations pratiques à droite sur 340 px, une seule colonne sous lg.
 const LAYOUT = "grid items-start gap-x-12 gap-y-10 py-16 lg:grid-cols-[minmax(0,1fr)_340px]";
@@ -72,6 +73,9 @@ export function EventDetailsView({ event }: Readonly<{ event: Event }>) {
           <DetailBlock title={t("details.organizer")}>
             <p>{event.organizer}</p>
           </DetailBlock>
+          {event.canRegister && event.registrationMode === "internal" && (
+            <RegistrationForm slug={event.slug} title={event.title} />
+          )}
         </div>
       </Container>
       <EventJsonLd event={event} />

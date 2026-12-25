@@ -7,6 +7,7 @@ import Loading from "./(public)/loading";
 import AdminSpaceError from "./admin/(espace)/error";
 import ArticleNotFound from "./admin/(espace)/actualites/[id]/not-found";
 import MembershipNotFound from "./admin/(espace)/adhesions/[id]/not-found";
+import MessageNotFound from "./admin/(espace)/messages/[id]/not-found";
 import EventNotFound from "./admin/(espace)/evenements/[id]/not-found";
 import AdminLoading from "./admin/(espace)/loading";
 import AdminRootError from "./admin/error";
@@ -93,6 +94,18 @@ describe("MembershipNotFound", () => {
     expect(screen.getByRole("link", { name: "Toutes les demandes" })).toHaveAttribute(
       "href",
       "/fr/admin/adhesions",
+    );
+  });
+});
+
+describe("MessageNotFound", () => {
+  it("reste dans le back-office et renvoie vers la liste", () => {
+    renderWithProviders(<MessageNotFound />);
+
+    expect(screen.getByRole("heading", { level: 1, name: "Message introuvable." })).toBeVisible();
+    expect(screen.getByRole("link", { name: "Tous les messages" })).toHaveAttribute(
+      "href",
+      "/fr/admin/messages",
     );
   });
 });

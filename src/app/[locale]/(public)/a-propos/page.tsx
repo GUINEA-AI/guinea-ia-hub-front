@@ -1,3 +1,4 @@
+import { contactHref } from "@/features/contact/components/contact-page";
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
@@ -61,7 +62,7 @@ export default function AboutPage() {
           title={t("cta.title")}
           description={t("cta.description")}
           actions={[
-            { href: "/contact", label: t("cta.contact") },
+            { href: contactHref("partnership"), label: t("cta.contact") },
             { href: "/rejoindre", label: t("cta.join") },
           ]}
         />

@@ -8,6 +8,7 @@ export const PERMISSIONS = [
   "events:read",
   "events:write",
   "events:publish",
+  "registrations:read",
   "news:read",
   "news:write",
   "news:publish",
@@ -16,6 +17,8 @@ export const PERMISSIONS = [
   "contact:read",
   "contact:manage",
   "personal-data:export",
+  "users:manage",
+  "audit:read",
 ] as const;
 export type Permission = (typeof PERMISSIONS)[number];
 

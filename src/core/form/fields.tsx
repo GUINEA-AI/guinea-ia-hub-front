@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { useFormContext, useFormState } from "react-hook-form";
 import { FieldLegend, FieldSet } from "@/components/ui/field";
@@ -100,6 +101,17 @@ export function CheckboxField({
           </p>
         )}
       </div>
+    </div>
+  );
+}
+
+/** Adresse e-mail (obligatoire) et téléphone (facultatif), côte à côte. */
+export function EmailAndPhoneFields() {
+  const t = useTranslations("Forms");
+  return (
+    <div className={TWO_COLUMNS}>
+      <TextInput name="email" type="email" label={t("email")} required />
+      <TextInput name="phone" type="tel" label={t("phone")} help={t("phoneHelp")} />
     </div>
   );
 }

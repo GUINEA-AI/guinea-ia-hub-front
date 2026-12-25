@@ -59,11 +59,15 @@ test.describe("fiche événement", () => {
     await expect(page.getByRole("region", { name: "Prochains rendez-vous" })).toBeVisible();
   });
 
-  test("annonce l'ouverture prochaine des inscriptions sans lien", async ({ page }) => {
+  test("propose le formulaire d'inscription du site", async ({ page }) => {
     await page.goto("/fr/evenements/webinaire-ia-generative");
 
-    await expect(page.getByText("Les inscriptions ne sont pas encore ouvertes.")).toBeVisible();
-    await expect(page.getByRole("link", { name: /S'inscrire/ })).toHaveCount(0);
+    const panel = page.getByRole("region", { name: "En pratique" });
+    await expect(panel.getByRole("link", { name: "S'inscrire" })).toHaveAttribute(
+      "href",
+      "#inscription",
+    );
+    await expect(page.getByRole("button", { name: "Confirmer mon inscription" })).toBeVisible();
   });
 
   test("indique qu'un événement passé est terminé", async ({ page }) => {

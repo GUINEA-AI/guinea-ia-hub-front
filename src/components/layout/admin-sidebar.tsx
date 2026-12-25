@@ -6,11 +6,15 @@ import {
   ChevronsLeftIcon,
   ChevronsRightIcon,
   HashIcon,
+  InboxIcon,
   InfoIcon,
   LayoutDashboardIcon,
   NewspaperIcon,
   UserPlusIcon,
+  ScrollTextIcon,
   SettingsIcon,
+  ShieldCheckIcon,
+  UserCogIcon,
   UsersIcon,
   type LucideIcon,
 } from "lucide-react";
@@ -32,10 +36,14 @@ const ICONS: Record<AdminNavIcon, LucideIcon> = {
   events: CalendarDaysIcon,
   news: NewspaperIcon,
   memberships: UserPlusIcon,
+  messages: InboxIcon,
   about: InfoIcon,
   team: UsersIcon,
   figures: HashIcon,
   settings: SettingsIcon,
+  users: UserCogIcon,
+  roles: ShieldCheckIcon,
+  audit: ScrollTextIcon,
 };
 
 // Barre réduite ou non : une préférence du navigateur, gardée dans localStorage. La mémoire prend

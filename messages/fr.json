@@ -25,16 +25,6 @@
     "youtube": "YouTube",
     "x": "X"
   },
-  "ComingSoon": {
-    "title": "Bientôt disponible",
-    "description": "Cette rubrique est en préparation. Elle sera en ligne dans les prochaines semaines.",
-    "sections": {
-      "contact": {
-        "title": "Contact",
-        "description": "Une question ou une idée ? Écrivez-nous."
-      }
-    }
-  },
   "Errors": {
     "notFoundTitle": "Page introuvable",
     "notFoundDescription": "Cette page n'existe pas ou a été déplacée.",
@@ -95,12 +85,24 @@
       "format": "Format",
       "presentation": "Présentation",
       "speakers": "Intervenants",
-      "organizer": "Organisateur"
+      "organizer": "Organisateur",
+      "places": "Places"
     },
     "registration": {
       "soon": "Les inscriptions ne sont pas encore ouvertes.",
       "none": "Aucune inscription n'est demandée pour cet événement.",
-      "ended": "Cet événement a déjà eu lieu."
+      "ended": "Cet événement a déjà eu lieu.",
+      "full": "Cet événement est complet.",
+      "formTitle": "S'inscrire",
+      "formDescription": "Réservez votre place pour « {title} ». Vous recevrez une confirmation par e-mail.",
+      "fullName": "Nom complet",
+      "consent": "J'accepte que Guinea AI utilise ces informations pour gérer mon inscription.",
+      "consentHelp": "Elles servent à vous envoyer les informations pratiques de l'événement.",
+      "submit": "Confirmer mon inscription",
+      "errors": {
+        "nameLength": "Entre 2 et 150 caractères.",
+        "consentRequired": "Cochez cette case pour vous inscrire."
+      }
     },
     "related": "Prochains rendez-vous",
     "all": "Tous les événements",
@@ -108,7 +110,8 @@
       "onsite": "Présentiel",
       "online": "En ligne",
       "hybrid": "Hybride"
-    }
+    },
+    "places": "{count, plural, =0 {Complet} =1 {# place restante} other {# places restantes}}"
   },
   "Theme": {
     "toggle": "Changer de thème"
@@ -153,9 +156,6 @@
     "form": {
       "firstName": "Prénom",
       "lastName": "Nom",
-      "email": "Adresse e-mail",
-      "phone": "Téléphone",
-      "phoneHelp": "Facultatif. Par exemple : 620 12 34 56, ou +33 6 12 34 56 78 hors de Guinée.",
       "city": "Ville",
       "choose": "Choisir",
       "profession": "Profession ou études",
@@ -172,12 +172,39 @@
     },
     "errors": {
       "nameLength": "Entre 2 et 80 caractères.",
-      "emailInvalid": "Saisissez une adresse e-mail valide.",
-      "phoneInvalid": "Le numéro fait 32 caractères au plus.",
       "professionLength": "Entre 2 et 120 caractères.",
       "skillsLength": "500 caractères au plus.",
       "motivationLength": "Entre 20 et 2 000 caractères.",
       "consentRequired": "Cochez cette case pour envoyer votre demande."
+    }
+  },
+  "Contact": {
+    "title": "Contact",
+    "description": "Une question, une idée, une proposition de partenariat ? Écrivez-nous, nous vous répondrons.",
+    "tabs": {
+      "label": "Type de demande",
+      "contact": "Une question",
+      "partnership": "Un partenariat"
+    },
+    "detailsTitle": "Nos coordonnées",
+    "responseTime": "Nous répondons en général sous quelques jours ouvrés.",
+    "form": {
+      "fullName": "Nom complet",
+      "subject": "Sujet",
+      "choose": "Choisir",
+      "message": "Votre message",
+      "messageHelp": "10 caractères au moins.",
+      "organization": "Organisation",
+      "jobTitle": "Fonction",
+      "partnershipType": "Type de partenariat",
+      "partnershipMessageHelp": "Présentez votre organisation et ce que vous aimeriez faire avec nous.",
+      "submitPartnership": "Envoyer la proposition"
+    },
+    "errors": {
+      "nameLength": "Entre 2 et 150 caractères.",
+      "messageLength": "Entre 10 et 5 000 caractères.",
+      "organizationLength": "Entre 2 et 160 caractères.",
+      "jobTitleLength": "Entre 2 et 120 caractères."
     }
   },
   "Home": {
@@ -237,12 +264,17 @@
       "urlInvalid": "Saisissez une adresse complète, qui commence par https://.",
       "imageUrl": "Saisissez une adresse qui commence par https:// ou par /media/.",
       "metaTitleLength": "Le titre de référencement fait 70 caractères au plus.",
-      "metaDescriptionLength": "La description de référencement fait 170 caractères au plus."
+      "metaDescriptionLength": "La description de référencement fait 170 caractères au plus.",
+      "emailInvalid": "Saisissez une adresse e-mail valide.",
+      "phoneInvalid": "Le numéro fait 32 caractères au plus."
     },
     "captcha": "Vérification anti-robot",
     "successTitle": "Merci !",
     "sendAnother": "Envoyer une autre demande",
-    "requiredNote": "Les champs marqués d'un astérisque sont obligatoires."
+    "requiredNote": "Les champs marqués d'un astérisque sont obligatoires.",
+    "email": "Adresse e-mail",
+    "phone": "Téléphone",
+    "phoneHelp": "Facultatif. Par exemple : 620 12 34 56, ou +33 6 12 34 56 78 hors de Guinée."
   },
   "Admin": {
     "metadata": {
@@ -280,17 +312,22 @@
         "overview": "Vue d'ensemble",
         "content": "Contenus",
         "site": "Site",
-        "requests": "Demandes"
+        "requests": "Demandes",
+        "administration": "Administration"
       },
       "items": {
         "dashboard": "Tableau de bord",
         "events": "Événements",
         "news": "Actualités",
         "memberships": "Adhésions",
+        "messages": "Messages",
         "about": "À propos",
         "team": "Équipe",
         "keyFigures": "Chiffres clés",
-        "settings": "Paramètres du site"
+        "settings": "Paramètres du site",
+        "users": "Utilisateurs",
+        "roles": "Rôles",
+        "audit": "Journal d'audit"
       }
     },
     "header": {
@@ -439,7 +476,23 @@
         "newTitle": "Nouvel événement",
         "newDescription": "L'événement est créé en brouillon : vous le publierez quand il sera prêt.",
         "notFoundTitle": "Événement introuvable.",
-        "notFoundDescription": "Il a peut-être été supprimé. Retrouvez les autres dans la liste."
+        "notFoundDescription": "Il a peut-être été supprimé. Retrouvez les autres dans la liste.",
+        "registrations": "Voir les inscrits"
+      },
+      "registrations": {
+        "title": "Inscrits : {title}",
+        "back": "Retour à l'événement",
+        "count": "{count, plural, =0 {Aucun inscrit} =1 {# inscrit} other {# inscrits}} sur {capacity} places.",
+        "countUnlimited": "{count, plural, =0 {Aucun inscrit} =1 {# inscrit} other {# inscrits}}, sans limite de places.",
+        "export": "Exporter en CSV",
+        "caption": "Inscrits, page {page}",
+        "name": "Nom",
+        "email": "E-mail",
+        "phone": "Téléphone",
+        "createdAt": "Inscrit le",
+        "dateTime": "{date} à {time}",
+        "emptyTitle": "Aucun inscrit pour le moment.",
+        "emptyDescription": "Les inscriptions faites sur la fiche de l'événement apparaîtront ici."
       }
     },
     "news": {
@@ -712,25 +765,181 @@
         "noneTitle": "Aucune demande pour le moment.",
         "noneDescription": "Les demandes envoyées depuis le site apparaîtront ici."
       },
-      "errors": {
-        "noteLength": "La note fait 1 000 caractères au plus."
-      },
       "detail": {
         "back": "Toutes les demandes",
-        "createdAt": "Reçue le {date} à {time}",
         "city": "Ville",
         "profession": "Profession",
         "interestDomain": "Domaine d'intérêt",
         "aiLevel": "Niveau en IA",
         "skills": "Compétences",
         "motivation": "Motivation",
-        "processing": "Traitement",
-        "status": "Statut",
-        "internalNote": "Note interne",
-        "internalNoteHelp": "Visible seulement par l'équipe.",
         "notFoundTitle": "Demande introuvable.",
         "notFoundDescription": "Retrouvez les autres demandes dans la liste."
       }
+    },
+    "request": {
+      "createdAt": "Reçue le {date} à {time}",
+      "processing": "Traitement",
+      "status": "Statut",
+      "internalNote": "Note interne",
+      "internalNoteHelp": "Visible seulement par l'équipe.",
+      "errors": {
+        "noteLength": "La note fait 1 000 caractères au plus."
+      }
+    },
+    "messages": {
+      "title": "Messages",
+      "description": "Les messages de la page Contact et les propositions de partenariat.",
+      "new": "Nouveau message",
+      "kinds": {
+        "contact": "Contact",
+        "partnership": "Partenariat"
+      },
+      "statuses": {
+        "new": "Nouveau",
+        "inProgress": "En cours",
+        "done": "Traité",
+        "archived": "Archivé"
+      },
+      "filters": {
+        "status": "Filtrer par statut",
+        "all": "Tous",
+        "statuses": {
+          "new": "Nouveaux",
+          "inProgress": "En cours",
+          "done": "Traités",
+          "archived": "Archivés"
+        },
+        "kind": "Type",
+        "allKinds": "Tous les types",
+        "searchPlaceholder": "Nom, e-mail, organisation ou message"
+      },
+      "list": {
+        "caption": "Messages, page {page}",
+        "results": "{count, plural, =1 {# message} other {# messages}}",
+        "from": "De",
+        "kind": "Type",
+        "subject": "Sujet",
+        "createdAt": "Reçu le"
+      },
+      "empty": {
+        "filteredTitle": "Aucun message pour ces filtres.",
+        "filteredDescription": "Changez de statut ou de type, ou effacez la recherche.",
+        "clearFilters": "Effacer les filtres",
+        "firstTitle": "Aucun message pour le moment.",
+        "firstDescription": "Les messages envoyés depuis la page Contact apparaîtront ici.",
+        "noneTitle": "Aucun message pour le moment.",
+        "noneDescription": "Les messages envoyés depuis la page Contact apparaîtront ici."
+      },
+      "detail": {
+        "back": "Tous les messages",
+        "kind": "Type",
+        "fullName": "Contact",
+        "jobTitle": "Fonction",
+        "subject": "Sujet",
+        "partnershipType": "Type de partenariat",
+        "message": "Message",
+        "notFoundTitle": "Message introuvable.",
+        "notFoundDescription": "Retrouvez les autres messages dans la liste."
+      }
+    },
+    "users": {
+      "title": "Utilisateurs",
+      "description": "Les comptes de l'équipe et leur rôle. Désactivez un compte plutôt que de le supprimer.",
+      "new": "Nouveau compte",
+      "newTitle": "Nouveau compte",
+      "newDescription": "Choisissez un mot de passe provisoire et transmettez-le à la personne par un canal sûr : elle le changera ensuite.",
+      "back": "Tous les comptes",
+      "active": "Actif",
+      "inactive": "Désactivé",
+      "sections": {
+        "account": "Compte"
+      },
+      "fullName": "Nom complet",
+      "email": "Adresse e-mail",
+      "role": "Rôle",
+      "choose": "Choisir un rôle",
+      "password": "Mot de passe provisoire",
+      "passwordHelp": "Au moins {min} caractères, avec une lettre et un chiffre.",
+      "isActive": "Compte actif",
+      "isActiveHelp": "Décochez pour bloquer la connexion sans supprimer le compte.",
+      "create": "Créer le compte",
+      "creating": "Création…",
+      "list": {
+        "caption": "Comptes, page {page}",
+        "results": "{count, plural, =1 {# compte} other {# comptes}}",
+        "name": "Nom",
+        "email": "E-mail",
+        "role": "Rôle",
+        "lastLogin": "Dernière connexion",
+        "never": "Jamais"
+      },
+      "empty": {
+        "filteredTitle": "Aucun compte.",
+        "filteredDescription": "Effacez les filtres.",
+        "clearFilters": "Effacer les filtres",
+        "firstTitle": "Créez le premier compte de l'équipe.",
+        "firstDescription": "Chaque membre de l'équipe se connecte avec son propre compte.",
+        "noneTitle": "Aucun compte.",
+        "noneDescription": "Les comptes de l'équipe apparaîtront ici."
+      },
+      "errors": {
+        "nameLength": "Entre 2 et 150 caractères.",
+        "passwordWeak": "Au moins 12 caractères, avec une lettre et un chiffre."
+      }
+    },
+    "roles": {
+      "title": "Rôles",
+      "pageDescription": "Ce que chaque rôle permet de faire. Les rôles prévus se règlent, ceux de l'équipe se créent et se suppriment.",
+      "new": "Nouveau rôle",
+      "newTitle": "Nouveau rôle",
+      "newDescription": "Donnez-lui un nom clair et cochez seulement les permissions nécessaires.",
+      "back": "Tous les rôles",
+      "caption": "Rôles",
+      "name": "Rôle",
+      "permissionsCount": "Permissions",
+      "users": "Comptes",
+      "usersCount": "{count, plural, =0 {Aucun compte} =1 {# compte} other {# comptes}}",
+      "system": "Prévu",
+      "custom": "Créé par l'équipe",
+      "sections": {
+        "identity": "Rôle",
+        "permissions": "Permissions"
+      },
+      "description": "Description",
+      "systemNote": "Rôle prévu par le cahier des charges : son nom ne change pas.",
+      "lockedNote": "Le Super-administrateur a toutes les permissions : elles ne se modifient pas.",
+      "sensitive": "Sensible",
+      "reserved": "Réservée au Super-administrateur.",
+      "reset": "Rétablir les permissions par défaut",
+      "resetDone": "Permissions par défaut rétablies.",
+      "delete": "Supprimer le rôle",
+      "deleteTitle": "Supprimer ce rôle ?",
+      "deleteDescription": "Un rôle encore attribué à un compte ne peut pas être supprimé. Cette action ne peut pas être annulée.",
+      "create": "Créer le rôle",
+      "creating": "Création…",
+      "errors": {
+        "nameLength": "Entre 2 et 60 caractères.",
+        "descriptionLength": "255 caractères au plus."
+      }
+    },
+    "audit": {
+      "title": "Journal d'audit",
+      "description": "Les actions sensibles faites dans le back-office : connexions, publications, exports, changements de droits.",
+      "searchPlaceholder": "Nom de l'auteur",
+      "level": "Niveau",
+      "allLevels": "Tous les niveaux",
+      "moduleFilter": "Module : {module}.",
+      "clearModule": "Voir tous les modules",
+      "caption": "Journal d'audit, page {page}",
+      "action": "Action",
+      "module": "Module",
+      "actor": "Auteur",
+      "at": "Date",
+      "result": "Résultat",
+      "dateTime": "{date} à {time}",
+      "emptyTitle": "Aucune entrée pour ces critères.",
+      "emptyDescription": "Changez de niveau ou effacez la recherche."
     }
   }
 }

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { modules, type ModuleId } from "@/config/modules";
-import { publicEnvSchema } from "./public-env";
+import { publicEnvSchema, SITE_URL } from "./public-env";
 
 const MODULE_IDS = Object.keys(modules) as [ModuleId, ...ModuleId[]];
 
@@ -49,7 +49,7 @@ export function parseEnv(source: Readonly<Record<string, string | undefined>>): 
 }
 
 export const env = parseEnv({
-  NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
+  NEXT_PUBLIC_SITE_URL: SITE_URL,
   NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
   NEXT_PUBLIC_CAPTCHA_PROVIDER: process.env.NEXT_PUBLIC_CAPTCHA_PROVIDER || undefined,
   NEXT_PUBLIC_CAPTCHA_SITE_KEY: process.env.NEXT_PUBLIC_CAPTCHA_SITE_KEY || undefined,

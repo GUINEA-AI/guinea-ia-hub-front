@@ -74,12 +74,24 @@ export const adminRoutes = {
   events: `${ADMIN_HOME}/evenements`,
   newEvent: `${ADMIN_HOME}/evenements/nouveau`,
   event: (id: string) => `${ADMIN_HOME}/evenements/${encodeURIComponent(id)}`,
+  registrations: (id: string) => `${ADMIN_HOME}/evenements/${encodeURIComponent(id)}/inscrits`,
+  registrationsExport: (id: string) =>
+    `${ADMIN_HOME}/evenements/${encodeURIComponent(id)}/inscrits/export`,
   news: `${ADMIN_HOME}/actualites`,
   newArticle: `${ADMIN_HOME}/actualites/nouveau`,
   article: (id: string) => `${ADMIN_HOME}/actualites/${encodeURIComponent(id)}`,
   memberships: `${ADMIN_HOME}/adhesions`,
   membership: (id: string) => `${ADMIN_HOME}/adhesions/${encodeURIComponent(id)}`,
   membershipsExport: `${ADMIN_HOME}/adhesions/export`,
+  messages: `${ADMIN_HOME}/messages`,
+  users: `${ADMIN_HOME}/utilisateurs`,
+  newUser: `${ADMIN_HOME}/utilisateurs/nouveau`,
+  user: (id: string) => `${ADMIN_HOME}/utilisateurs/${encodeURIComponent(id)}`,
+  roles: `${ADMIN_HOME}/roles`,
+  newRole: `${ADMIN_HOME}/roles/nouveau`,
+  role: (id: number) => `${ADMIN_HOME}/roles/${id}`,
+  audit: `${ADMIN_HOME}/journal`,
+  message: (id: string) => `${ADMIN_HOME}/messages/${encodeURIComponent(id)}`,
   about: `${ADMIN_HOME}/a-propos`,
   team: `${ADMIN_HOME}/equipe`,
   newTeamMember: `${ADMIN_HOME}/equipe/nouveau`,
@@ -93,7 +105,18 @@ export const adminRoutes = {
  * recevoir de composant React en prop depuis le serveur.
  */
 export type AdminNavIcon =
-  "dashboard" | "events" | "news" | "memberships" | "about" | "team" | "figures" | "settings";
+  | "dashboard"
+  | "events"
+  | "news"
+  | "memberships"
+  | "messages"
+  | "about"
+  | "team"
+  | "figures"
+  | "settings"
+  | "users"
+  | "roles"
+  | "audit";
 
 export type AdminNavItem = {
   href: string;
@@ -150,6 +173,12 @@ export const adminNav: readonly AdminNavGroup[] = [
         icon: "memberships",
         permission: "membership:read",
       },
+      {
+        href: adminRoutes.messages,
+        labelKey: "Admin.nav.items.messages",
+        icon: "messages",
+        permission: "contact:read",
+      },
     ],
   },
   {
@@ -178,6 +207,29 @@ export const adminNav: readonly AdminNavGroup[] = [
         labelKey: "Admin.nav.items.settings",
         icon: "settings",
         permission: "site:manage",
+      },
+    ],
+  },
+  {
+    titleKey: "Admin.nav.groups.administration",
+    items: [
+      {
+        href: adminRoutes.users,
+        labelKey: "Admin.nav.items.users",
+        icon: "users",
+        permission: "users:manage",
+      },
+      {
+        href: adminRoutes.roles,
+        labelKey: "Admin.nav.items.roles",
+        icon: "roles",
+        permission: "users:manage",
+      },
+      {
+        href: adminRoutes.audit,
+        labelKey: "Admin.nav.items.audit",
+        icon: "audit",
+        permission: "audit:read",
       },
     ],
   },

@@ -14,12 +14,12 @@ type RecordTableProps<Item extends { id: string }> = {
   /** Intitulé de la première colonne (« Titre », « Nom »). */
   titleHeader: string;
   titleOf: (item: Item) => string;
-  /** Page de l'élément dans le back-office. */
-  hrefFor: (item: Item) => string;
+  /** Page de l'élément dans le back-office ; sans page, l'intitulé reste du texte. */
+  hrefFor?: (item: Item) => string;
   /** Colonnes entre l'intitulé et le statut ; sur mobile, leurs valeurs séparées par « · ». */
   columns: readonly RecordColumn<Item>[];
-  /** Badge de statut. */
-  badge: (item: Item) => ReactNode;
+  /** Badge de statut ; sans statut, pas de colonne. */
+  badge?: (item: Item) => ReactNode;
   /** Dernière colonne, sans intitulé visible (lien vers le site…). */
   trailing?: (item: Item) => ReactNode;
 };
@@ -33,6 +33,19 @@ const CELL = "px-5 py-4 align-middle";
  * (896 px), des lignes empilées en dessous. Le seuil suit la largeur de la liste, pas celle de
  * l'écran : à 1024 px, la barre latérale ne laisse qu'environ 700 px. Pas de défilement horizontal.
  */
+function Title<Item>({
+  item,
+  titleOf,
+  hrefFor,
+}: Readonly<{ item: Item; titleOf: (item: Item) => string; hrefFor?: (item: Item) => string }>) {
+  if (!hrefFor) return <span className="font-semibold">{titleOf(item)}</span>;
+  return (
+    <Link href={hrefFor(item)} className={TITLE_LINK}>
+      {titleOf(item)}
+    </Link>
+  );
+}
+
 export function RecordTable<Item extends { id: string }>({
   items,
   caption,
@@ -59,9 +72,11 @@ export function RecordTable<Item extends { id: string }>({
                 {column.header}
               </th>
             ))}
-            <th scope="col" className={HEAD}>
-              {t("status")}
-            </th>
+            {badge && (
+              <th scope="col" className={HEAD}>
+                {t("status")}
+              </th>
+            )}
             {trailing && (
               <th scope="col" className={HEAD}>
                 <span className="sr-only">{t("actions")}</span>
@@ -73,9 +88,7 @@ export function RecordTable<Item extends { id: string }>({
           {items.map((item) => (
             <tr key={item.id} className="hover:bg-secondary/50 border-t">
               <th scope="row" className={`${CELL} text-left`}>
-                <Link href={hrefFor(item)} className={TITLE_LINK}>
-                  {titleOf(item)}
-                </Link>
+                <Title item={item} titleOf={titleOf} hrefFor={hrefFor} />
               </th>
               {columns.map((column) => (
                 <td
@@ -85,7 +98,7 @@ export function RecordTable<Item extends { id: string }>({
                   {column.cell(item)}
                 </td>
               ))}
-              <td className={CELL}>{badge(item)}</td>
+              {badge && <td className={CELL}>{badge(item)}</td>}
               {trailing && <td className={`${CELL} text-right`}>{trailing(item)}</td>}
             </tr>
           ))}
@@ -95,9 +108,7 @@ export function RecordTable<Item extends { id: string }>({
       <ul aria-label={caption} className="divide-y @4xl:hidden">
         {items.map((item) => (
           <li key={item.id} className="flex flex-col gap-2 p-4">
-            <Link href={hrefFor(item)} className={TITLE_LINK}>
-              {titleOf(item)}
-            </Link>
+            <Title item={item} titleOf={titleOf} hrefFor={hrefFor} />
             <p className="text-muted-foreground text-sm">
               {columns.map((column, index) => (
                 <span key={column.header}>
@@ -106,10 +117,12 @@ export function RecordTable<Item extends { id: string }>({
                 </span>
               ))}
             </p>
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              {badge(item)}
-              {trailing?.(item)}
-            </div>
+            {(badge || trailing) && (
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                {badge?.(item)}
+                {trailing?.(item)}
+              </div>
+            )}
           </li>
         ))}
       </ul>
