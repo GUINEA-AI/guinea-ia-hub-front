@@ -84,6 +84,13 @@ export const adminRoutes = {
   membership: (id: string) => `${ADMIN_HOME}/adhesions/${encodeURIComponent(id)}`,
   membershipsExport: `${ADMIN_HOME}/adhesions/export`,
   messages: `${ADMIN_HOME}/messages`,
+  users: `${ADMIN_HOME}/utilisateurs`,
+  newUser: `${ADMIN_HOME}/utilisateurs/nouveau`,
+  user: (id: string) => `${ADMIN_HOME}/utilisateurs/${encodeURIComponent(id)}`,
+  roles: `${ADMIN_HOME}/roles`,
+  newRole: `${ADMIN_HOME}/roles/nouveau`,
+  role: (id: number) => `${ADMIN_HOME}/roles/${id}`,
+  audit: `${ADMIN_HOME}/journal`,
   message: (id: string) => `${ADMIN_HOME}/messages/${encodeURIComponent(id)}`,
   about: `${ADMIN_HOME}/a-propos`,
   team: `${ADMIN_HOME}/equipe`,
@@ -106,7 +113,10 @@ export type AdminNavIcon =
   | "about"
   | "team"
   | "figures"
-  | "settings";
+  | "settings"
+  | "users"
+  | "roles"
+  | "audit";
 
 export type AdminNavItem = {
   href: string;
@@ -197,6 +207,29 @@ export const adminNav: readonly AdminNavGroup[] = [
         labelKey: "Admin.nav.items.settings",
         icon: "settings",
         permission: "site:manage",
+      },
+    ],
+  },
+  {
+    titleKey: "Admin.nav.groups.administration",
+    items: [
+      {
+        href: adminRoutes.users,
+        labelKey: "Admin.nav.items.users",
+        icon: "users",
+        permission: "users:manage",
+      },
+      {
+        href: adminRoutes.roles,
+        labelKey: "Admin.nav.items.roles",
+        icon: "roles",
+        permission: "users:manage",
+      },
+      {
+        href: adminRoutes.audit,
+        labelKey: "Admin.nav.items.audit",
+        icon: "audit",
+        permission: "audit:read",
       },
     ],
   },
